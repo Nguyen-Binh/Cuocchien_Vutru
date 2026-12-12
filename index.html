@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuộc đua vũ trụ – CLB AI THCS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Lobster&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* =====================================================================
+   CẤU HÌNH FIREBASE – THẦY CÔ DÁN CẤU HÌNH CỦA MÌNH VÀO ĐÂY
+   (Firebase console → Project settings → Your apps → Web app → firebaseConfig)
+   Phải có dòng databaseURL (bật Realtime Database trước).
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB127rnX-KK6d3L6litd0NBf3R6QMQdFBM",
+  authDomain: "game-6789.firebaseapp.com",
+  databaseURL: "https://game-6789-default-rtdb.firebaseio.com",   // vùng United States (us-central1)
+  projectId: "game-6789",
+  storageBucket: "game-6789.firebasestorage.app",
+  messagingSenderId: "979512982422",
+  appId: "1:979512982422:web:6cdba872645ddcd84bbbb7"
+};
+</script>
+<style>
+  :root { --giay: #f6e7c8; --go: #6b3a1e; --go2: #4a2410; --son: #b3261e; --son2: #8c1a14; --vang: #f2b134; --vang2: #ffe8a3; --muc: #3b2414; --muc2: #6b4a2e; }
+  * { box-sizing: border-box; }
+  html { background: #0b0a24; }
+  body { margin: 0; min-height: 100vh; font-family: "Baloo 2", Tahoma, sans-serif; color: var(--vang2);
+    background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 72% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 46% 35%, #fff 50%, transparent 51%), linear-gradient(180deg, #0b0a24, #1d1446 60%, #3a1f4f); background-attachment: fixed; overflow-x: hidden; }
+  .khung { max-width: 1200px; margin: 0 auto; padding: 8px 14px 16px; }
+  .an { display: none !important; }
+  .dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: linear-gradient(180deg, #2b3a8a, #1b2560 60%, #11173f); border: 3px solid #74c0fc; border-radius: 14px; padding: 5px 14px; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+  .logo { font-family: Lobster, cursive; font-size: 26px; color: #e7f5ff; text-shadow: 2px 2px 0 #1864ab; }
+  .chip { background: rgba(0,0,0,.4); border: 1px solid #74c0fc; border-radius: 12px; padding: 1px 12px; font-weight: 800; font-size: 17px; color: #e7f5ff; }
+  button { font: inherit; cursor: pointer; }
+  .nut { background: linear-gradient(#d23a2a, var(--son2)); color: var(--vang2); border: 2px solid var(--vang); border-radius: 30px; padding: 8px 22px; font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 #5e120c; }
+  .nut:active { transform: translateY(3px); box-shadow: 0 1px 0 #5e120c; }
+  .nut:disabled { opacity: .5; cursor: not-allowed; }
+  .nut.xanh { background: linear-gradient(#3fbf86, #1f7a50); box-shadow: 0 4px 0 #0f4a2f; }
+  .nut.lam { background: linear-gradient(#4dabf7, #1864ab); box-shadow: 0 4px 0 #0b3d6e; border-color: #a5d8ff; color: #fff; }
+  .nut.nho { font-size: 15px; padding: 4px 14px; font-weight: 700; }
+  .giay { background: var(--giay); color: var(--muc); border-radius: 8px; padding: 22px 26px; margin: 16px 4px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .giay h1 { font-family: Lobster, cursive; font-weight: 400; color: #1864ab; font-size: 38px; margin: 0 0 6px; text-align: center; }
+  .giay input, .giay select, .giay textarea { font: inherit; font-size: 17px; color: var(--muc); background: #fffdf6; border: 2px solid #b98a4a; border-radius: 10px; padding: 7px 12px; }
+  .giay textarea { width: 100%; min-height: 120px; font-family: Consolas, monospace; font-size: 14px; }
+  .giua { text-align: center; }
+  .goi { font-size: 14px; color: var(--muc2); }
+  .loi { color: var(--son); font-weight: 700; min-height: 24px; }
+  .hang-nut { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .ma-phong { font-size: 72px; font-weight: 800; letter-spacing: 12px; color: #1864ab; font-family: Consolas, monospace; line-height: 1.1; }
+  .o-ma { font-size: 40px !important; width: 220px; text-align: center; letter-spacing: 10px; font-family: Consolas, monospace !important; }
+  .luat { text-align: left; max-width: 720px; margin: 8px auto; line-height: 1.6; }
+  /* ĐƯỜNG ĐUA */
+  .dau-truong { position: relative; margin: 8px 0; border: 1px solid rgba(116,192,252,.45); border-radius: 16px; overflow: hidden; background: #070618; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  canvas.dua { display: block; width: 100%; height: clamp(280px, 44vh, 560px); }
+  .nut-chieu { position: absolute; top: 8px; right: 8px; z-index: 5; opacity: .85; }
+  /* CÂU HỎI + KHUNG CHÉM */
+  .cau { background: var(--giay); color: var(--muc); border-radius: 10px; padding: 8px 16px; font-size: clamp(18px, 2vw, 26px); font-weight: 800; line-height: 1.3; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
+  canvas.chem { display: block; width: 100%; height: max(260px, calc(56vh - 190px)); margin-top: 8px; border: 3px solid #74c0fc; border-radius: 14px; touch-action: none; cursor: crosshair; background: linear-gradient(180deg, #1d1446, #3a1f4f 70%, #4a2350); }
+  /* MÀN CHIẾU */
+  body.xem .khung { max-width: none; padding: 1vh 2vw; }
+  canvas.dua.n4 { height: min(44vh, calc((min(100vw, 1200px) - 70px) * .1875 + 26px)); min-height: 150px; }
+  @media (max-width: 700px) { canvas.dua.n4 { height: 64vw; } }
+  body.xem canvas.dua { height: 68vh; }
+  .xem-cau { background: var(--giay); color: var(--muc); border-radius: 12px; padding: 1.2vh 2vw; font-size: 3.6vh; font-weight: 800; line-height: 1.25; display: flex; justify-content: space-between; gap: 2vw; align-items: center; }
+  .xem-cau .gio { color: var(--son); font-size: 5vh; }
+  .xem-lc { display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 1.4vw; margin-top: 1vh; }
+  .xem-lc div { background: rgba(255,248,230,.95); color: var(--muc); border-radius: 12px; padding: .8vh 1.4vw; font-size: 3vh; font-weight: 700; border-left: 1.2vh solid var(--m); transition: .3s; }
+  .xem-lc div.dung { box-shadow: 0 0 0 .6vh #8ff0b8, 0 0 3vh #8ff0b8; }
+  .xem-lc div.mo { opacity: .35; }
+  .hop { position: fixed; inset: 0; background: rgba(5,4,20,.72); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .hop-noi { background: var(--giay); color: var(--muc); border: 4px solid #74c0fc; border-radius: 16px; padding: 22px 26px; max-width: 520px; text-align: center; font-size: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .hop-noi p { margin: 0 0 8px; line-height: 1.5; }
+  .bxh { margin: 10px auto 4px; border-collapse: separate; border-spacing: 0 6px; font-size: 19px; min-width: min(640px, 100%); }
+  .bxh th { font-size: 14px; color: var(--muc2); font-weight: 700; padding: 0 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .bxh td { background: #fffdf6; padding: 8px 14px; border-top: 2px solid #e8d3a8; border-bottom: 2px solid #e8d3a8; }
+  .bxh td:first-child { border-left: 2px solid #e8d3a8; border-radius: 12px 0 0 12px; font-size: 24px; text-align: center; }
+  .bxh td:last-child { border-right: 2px solid #e8d3a8; border-radius: 0 12px 12px 0; }
+  .bxh td:nth-child(2) { text-align: left; font-weight: 800; }
+  .bxh tr.toi td { background: #fff3bf; border-color: #f2b134; }
+  @media (max-width: 560px) { .bxh { font-size: 15px; } .bxh th { font-size: 11px; padding: 0 4px; } .bxh td { padding: 6px 6px; } }
+  .nut-toan { position: fixed; right: 12px; bottom: 12px; z-index: 9; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="khung">
+  <div class="dau">
+    <div class="logo">🚀 Cuộc đua vũ trụ</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="chip an" id="chip-phong">Phòng <b id="chip-ma"></b></span>
+      <span class="chip an" id="chip-ket-noi">🟢 Đã kết nối</span>
+      <button class="nut lam nho an" id="nut-chieu" title="Mở cuộc đua thành cửa sổ lớn để chiếu lên máy chiếu (HDMI)">📺 Chiếu lên máy chiếu</button>
+      <button class="nut nho lam" id="nut-am">🔊</button>
+      <button class="nut nho an" id="nut-dung" title="Đề nghị dừng trận đấu">⏹ Dừng trận</button>
+    </div>
+  </div>
+
+  <div id="man-cau-hinh" class="giay an">
+    <h1>Cần cấu hình Firebase</h1>
+    <p>Trò chơi dùng <b>Firebase Realtime Database</b> để hai máy nói chuyện với nhau. Thầy cô mở tệp <b>index.html</b>, tìm dòng <code>const FIREBASE_CONFIG</code> ở đầu tệp, dán cấu hình Firebase của mình vào rồi tải lại lên GitHub.</p>
+    <p>Muốn thử ngay trên máy này (không cần sửa tệp), dán cấu hình vào ô dưới – chỉ máy này nhớ:</p>
+    <textarea id="o-cau-hinh" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", databaseURL: "https://...firebasedatabase.app", projectId: "...", appId: "..." };'></textarea>
+    <p class="loi" id="loi-cau-hinh"></p>
+    <div class="hang-nut"><button class="nut xanh" id="nut-luu-cau-hinh">💾 Lưu và dùng thử trên máy này</button></div>
+  </div>
+
+  <div id="man-dau" class="giay giua an">
+    <h1>Cuộc đua vũ trụ</h1>
+    <ul class="luat">
+      <li><b>3 chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>. Ai <b>chém đúng trước</b> thì thắng câu đó.</li>
+      <li>Lúc đầu mọi người cùng được chém. Chém <b>sai</b> thì quả không vỡ, và bạn phải <b>chờ tất cả các bạn còn lại mỗi người chém một lượt</b> rồi mới được chém tiếp (chơi 1 người thì thử lại ngay).</li>
+      <li>Thắng câu: <b>đạn phi thuyền được nâng cấp</b> (nhiều tia hơn, to hơn). Đúng nhanh: nâng 2 cấp ⚡. Lên cấp 4 và cấp 8: <b>phi thuyền to hơn</b>.</li>
+      <li>Phi thuyền tự bay, tự bắn tinh thạch 💎 và quái vật vũ trụ 👾 để ghi điểm. Đạn càng mạnh, bắn hạ càng nhanh.</li>
+      <li>Bị tinh thạch hoặc quái vật va phải: <b>mất nửa cấp sức mạnh</b>. Hết số câu, phi thuyền nhiều điểm hơn thắng!</li>
+    </ul>
+    <p><input type="text" id="o-ten" maxlength="16" placeholder="Tên gọi của bạn" style="text-align:center;width:260px"></p>
+    <p class="loi" id="loi-dau"></p>
+    <div class="hang-nut">
+      <button class="nut xanh" id="nut-mot">🎯 Chơi 1 người</button>
+      <button class="nut" id="nut-tao">⚔️ Tạo trận 2 người</button>
+      <button class="nut" id="nut-tao4">👥 Tạo trận 4 người</button>
+      <button class="nut lam" id="nut-vao-hien">🔑 Vào trận bằng mã</button>
+    </div>
+    <div id="o-vao" class="an" style="margin-top:14px">
+      <p style="margin:4px">Nhập mã phòng 4 số do người tạo trận đọc cho bạn:</p>
+      <input type="text" id="o-ma" class="o-ma" maxlength="4" inputmode="numeric" placeholder="____">
+      <div class="hang-nut"><button class="nut lam" id="nut-vao">Vào trận ▶</button></div>
+    </div>
+    <p class="goi" style="margin-top:18px">📺 Chiếu cuộc đua ở một máy khác? <a href="#" id="link-xem">Mở màn hình xem trận</a> rồi nhập mã phòng.</p>
+  </div>
+
+  <div id="man-cho" class="giay giua an">
+    <h1 id="cho-tieu-de">Phòng chờ</h1>
+    <div id="cho-chu-phong">
+      <div id="cho-ma-hop"><p style="margin:0">Đọc mã phòng này cho các bạn:</p>
+      <div class="ma-phong" id="cho-ma">----</div></div>
+      <p id="cho-doi-thu" style="font-size:20px;font-weight:800">⏳ Đang chờ đối thủ vào phòng…</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left">
+        <label>Bộ câu hỏi:<br><select id="bo-cau"><option value="toan">Toán 6 (100 câu)</option><option value="van">Ngữ văn 6 (100 câu)</option><option value="su">Lịch sử 6 (100 câu)</option><option value="dia">Địa lí 6 (100 câu)</option><option value="ai">AI &amp; Tin học – CLB (100 câu)</option><option value="tron">🎲 Trộn tất cả (500 câu)</option><option value="tu">✍️ Tự nhập câu hỏi</option></select></label>
+        <label>Số câu mỗi trận:<br><select id="so-cau"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
+        <label>Thời gian mỗi câu:<br><select id="giay-cau"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
+      </div>
+      <div id="o-tu-nhap" class="an" style="text-align:left;margin-top:8px">
+        <p class="goi" style="margin:2px 0">Mỗi dòng một câu: <b>Câu hỏi | Đáp án ĐÚNG | Sai 1 | Sai 2 | Sai 3</b></p>
+        <textarea id="cau-tu" placeholder="7 × 8 = ? | 56 | 54 | 64 | 48"></textarea>
+      </div>
+      <p class="loi" id="loi-cho"></p>
+      <div class="hang-nut"><button class="nut xanh" id="nut-bat-dau" disabled>🚀 Bắt đầu cuộc đua</button></div>
+    </div>
+    <div id="cho-khach" class="an">
+      <p style="font-size:22px;font-weight:800">✅ Đã vào phòng <span id="cho-ma-khach"></span>!</p>
+      <p style="font-size:18px" id="cho-vai"></p>
+      <p style="font-size:18px" id="cho-ds"></p>
+      <p>⏳ Chờ chủ phòng bấm bắt đầu…</p>
+    </div>
+  </div>
+
+  <div id="man-tran" class="an">
+    <div class="dau-truong"><canvas class="dua" id="cv-dua"></canvas></div>
+    <div id="phan-choi">
+      <div class="cau"><span id="cau-de">Chuẩn bị…</span><span class="gio" id="cau-gio"></span></div>
+      <canvas class="chem" id="cv"></canvas>
+    </div>
+    <div id="phan-xem" class="an">
+      <div class="xem-cau"><span id="xem-de">Đang chờ cuộc đua bắt đầu…</span><span class="gio" id="xem-gio"></span></div>
+      <div class="xem-lc" id="xem-lc"></div>
+    </div>
+  </div>
+
+  <div id="man-nhap-xem" class="giay giua an">
+    <h1>📺 Màn hình xem cuộc đua</h1>
+    <p>Nhập mã phòng để chiếu cuộc đua lên máy chiếu:</p>
+    <input type="text" id="o-ma-xem" class="o-ma" maxlength="4" inputmode="numeric" placeholder="____">
+    <div class="hang-nut"><button class="nut lam" id="nut-xem">Xem ▶</button></div>
+    <p class="loi" id="loi-xem"></p>
+  </div>
+
+  <div id="man-ket" class="giay giua an"></div>
+</div>
+<button class="nut nho lam nut-toan an" id="nut-toan">⛶ Toàn màn hình</button>
+<div id="hop" class="hop an"><div class="hop-noi"><p id="hop-chu"></p><div class="hang-nut" id="hop-nut"></div></div></div>
+
+<script>
+/* ================== CÂU HỎI CÓ SẴN: [câu hỏi, đúng, sai, sai, sai] ================== */
+const BO_CAU = {"toan": [["Số liền sau của 75.865 là số nào?", "75.866", "75.864", "75.875", "75.865"], ["Trong số 778.636, chữ số 8 có giá trị bằng bao nhiêu?", "8.000", "800", "80.000", "8"], ["Trong số 207.622, chữ số 7 có giá trị bằng bao nhiêu?", "7.000", "700", "70.000", "7"], ["Trong số 334.130, chữ số 4 có giá trị bằng bao nhiêu?", "4.000", "400", "40.000", "4"], ["Tính: 922 + 706 = ?", "1.628", "1.638", "1.618", "1.728"], ["Tính: 897 − 493 = ?", "404", "414", "394", "1.390"], ["Tính: 40 × 18 = ?", "720", "760", "702", "761"], ["Tính: 12 × 13 = ?", "156", "168", "143", "169"], ["Tính: 342 : 19 = ?", "18", "19", "17", "36"], ["Tính: 16 + 2 × 9 = ?", "34", "162", "41", "27"], ["Tính: 12 + 5 × 8 = ?", "52", "136", "68", "25"], ["Tính: 10 + 7 × 7 = ?", "59", "119", "77", "24"], ["Tính: 14 + 3 × 7 = ?", "35", "119", "49", "24"], ["Tính: (25 − 6) × 6 = ?", "114", "−11", "25", "144"], ["Tính: (49 − 4) × 6 = ?", "270", "25", "51", "290"], ["Tính: 2² + 7 × 2 = ?", "18", "22", "11", "19"], ["Tính: 4² + 9 × 2 = ?", "34", "50", "26", "25"], ["Giá trị của 2⁵ là bao nhiêu?", "32", "10", "16", "34"], ["Giá trị của 3⁴ là bao nhiêu?", "81", "12", "27", "84"], ["Giá trị của 5³ là bao nhiêu?", "125", "15", "25", "130"], ["Giá trị của 10⁴ là bao nhiêu?", "10.000", "40", "1.000", "10.010"], ["Giá trị của 2⁶ là bao nhiêu?", "64", "12", "32", "66"], ["Giá trị của 4³ là bao nhiêu?", "64", "12", "16", "68"], ["Viết gọn tích 2 · 2 · 2 · 2 · 2 dưới dạng lũy thừa:", "2⁵", "5²", "2 · 5", "10"], ["Tính: 3² · 3³ (viết dưới dạng lũy thừa)", "3⁵", "3⁶", "9⁵", "3¹"], ["Số nào sau đây chia hết cho 2?", "532", "699", "667", "219"], ["Số nào sau đây chia hết cho 2?", "618", "921", "987", "507"], ["Số nào sau đây chia hết cho 5?", "530", "677", "924", "689"], ["Số nào sau đây chia hết cho 5?", "150", "821", "786", "834"], ["Số nào sau đây chia hết cho 3?", "741", "817", "790", "580"], ["Số nào sau đây chia hết cho 3?", "831", "658", "673", "511"], ["Số nào sau đây chia hết cho 9?", "918", "762", "613", "815"], ["Số nào sau đây chia hết cho 9?", "711", "569", "922", "635"], ["Số nào sau đây là số nguyên tố?", "89", "63", "45", "51"], ["Số nào sau đây là số nguyên tố?", "89", "75", "81", "77"], ["Số nào sau đây là số nguyên tố?", "79", "85", "95", "25"], ["Số nguyên tố nhỏ nhất là số nào?", "2", "1", "0", "3"], ["Số nguyên tố chẵn duy nhất là số nào?", "2", "4", "0", "6"], ["Phân tích 60 ra thừa số nguyên tố được:", "2² · 3 · 5", "2 · 3 · 10", "4 · 15", "2³ · 3 · 5"], ["ƯCLN(24, 30) bằng bao nhiêu?", "6", "12", "120", "1"], ["ƯCLN(15, 21) bằng bao nhiêu?", "3", "6", "105", "1"], ["ƯCLN(48, 60) bằng bao nhiêu?", "12", "24", "240", "1"], ["ƯCLN(20, 28) bằng bao nhiêu?", "4", "8", "140", "1"], ["ƯCLN(18, 63) bằng bao nhiêu?", "9", "18", "126", "1"], ["BCNN(7, 15) bằng bao nhiêu?", "105", "210", "1", "112"], ["BCNN(6, 11) bằng bao nhiêu?", "66", "132", "1", "72"], ["BCNN(12, 5) bằng bao nhiêu?", "60", "120", "1", "72"], ["BCNN(12, 8) bằng bao nhiêu?", "24", "96", "4", "36"], ["BCNN(9, 6) bằng bao nhiêu?", "18", "54", "3", "27"], ["Tính: (−20) + 13 = ?", "−7", "7", "−33", "33"], ["Tính: (−2) + 21 = ?", "19", "−19", "−23", "23"], ["Tính: (−5) + 25 = ?", "20", "−20", "−30", "30"], ["Tính: 13 − 18 = ?", "−5", "5", "31", "−31"], ["Tính: 10 − 19 = ?", "−9", "9", "29", "−29"], ["Tính: 9 − 25 = ?", "−16", "16", "34", "−34"], ["Tính: (−7) × 6 = ?", "−42", "42", "−1", "−43"], ["Tính: (−8) × 8 = ?", "−64", "64", "0", "−65"], ["Buổi sáng nhiệt độ là −3°C, buổi trưa tăng thêm 7°C. Nhiệt độ buổi trưa là bao nhiêu °C?", "4", "−10", "−4", "7"], ["Số nào lớn nhất trong các số: −7; −2; −10; −5?", "−2", "−7", "−10", "−5"], ["Rút gọn phân số 12/18 đến tối giản được:", "2/3", "1", "6/9", "3/2"], ["Rút gọn phân số 15/25 đến tối giản được:", "3/5", "4/5", "7/12", "5/3"], ["Rút gọn phân số 24/36 đến tối giản được:", "2/3", "1", "12/18", "3/2"], ["Rút gọn phân số 14/21 đến tối giản được:", "2/3", "1", "7/10", "3/2"], ["Tính: 1/4 + 2/4 = ?", "3/4", "3/8", "-1/4", "1"], ["Tính: 1/3 + 1/6 = ?", "1/2", "2/9", "1/6", "1"], ["Tính: 2/5 + 1/10 = ?", "1/2", "3/15", "3/10", "1"], ["Tính: 3/4 + 1/8 = ?", "7/8", "4/12", "5/8", "1"], ["2/3 của 18 là bao nhiêu?", "12", "15", "6", "27"], ["3/4 của 20 là bao nhiêu?", "15", "19", "5", "14"], ["2/5 của 35 là bao nhiêu?", "14", "19", "7", "13"], ["Phân số nào lớn nhất: 1/2; 2/3; 3/5; 1/4?", "2/3", "1/2", "3/5", "1/4"], ["Tính: 2,5 + 1,75 = ?", "4,25", "5,25", "4,15", "4,26"], ["Tính: 3,6 + 4,25 = ?", "7,85", "8,85", "7,75", "7,86"], ["Tính: 10,05 + 2,5 = ?", "12,55", "13,55", "12,45", "12,56"], ["Tính: 1,5 × 4 = ?", "6", "7", "5,5", "0,6"], ["Tính: 0,25 × 8 = ?", "2", "3", "8,25", "0,2"], ["Làm tròn số 3,476 đến hàng phần mười được:", "3,5", "3,4", "3,48", "3"], ["Làm tròn số 12,349 đến hàng phần trăm được:", "12,35", "12,34", "12,3", "12,4"], ["10% của 250 là bao nhiêu?", "25", "50", "225", "260"], ["25% của 80 là bao nhiêu?", "20", "40", "60", "105"], ["50% của 64 là bao nhiêu?", "32", "64", "37", "114"], ["Hình chữ nhật có chiều dài 8 cm, chiều rộng 5 cm. Diện tích là bao nhiêu cm²?", "40", "26", "13", "80"], ["Hình chữ nhật có chiều dài 12 cm, chiều rộng 7 cm. Diện tích là bao nhiêu cm²?", "84", "38", "19", "168"], ["Hình chữ nhật có chiều dài 9 m, chiều rộng 4 m. Chu vi là bao nhiêu m?", "26", "36", "13", "27"], ["Hình vuông có cạnh 6 cm. Diện tích là bao nhiêu cm²?", "36", "24", "12", "42"], ["Hình vuông có cạnh 11 cm. Diện tích là bao nhiêu cm²?", "121", "44", "22", "132"], ["Hình thoi có hai đường chéo dài 6 cm và 8 cm. Diện tích là bao nhiêu cm²?", "24", "48", "14", "28"], ["Hình bình hành có cạnh đáy 10 cm, chiều cao 4 cm. Diện tích là bao nhiêu cm²?", "40", "20", "28", "14"], ["Hình thang có hai đáy 6 cm, 10 cm và chiều cao 5 cm. Diện tích là bao nhiêu cm²?", "40", "80", "21", "300"], ["Hình nào sau đây có tâm đối xứng?", "Hình tròn", "Tam giác đều", "Hình thang cân", "Chữ cái A"], ["Tam giác đều có mấy trục đối xứng?", "3", "1", "2", "0"], ["Hình vuông có mấy trục đối xứng?", "4", "2", "1", "8"], ["Lục giác đều có mấy cạnh?", "6", "5", "8", "4"], ["Nếu M là trung điểm của đoạn AB dài 10 cm thì AM dài bao nhiêu cm?", "5", "10", "20", "2"], ["Tung một đồng xu 20 lần, có 12 lần mặt sấp. Xác suất thực nghiệm mặt sấp là:", "12/20 = 3/5", "8/20", "1/2", "12/8"], ["Điểm kiểm tra 5 bạn: 7, 8, 9, 6, 10. Điểm trung bình là bao nhiêu?", "8", "7", "9", "40"], ["Biểu đồ dùng hình ảnh (ví dụ biểu tượng 🍎) để biểu diễn số liệu gọi là gì?", "Biểu đồ tranh", "Biểu đồ cột kép", "Bảng số liệu", "Sơ đồ tư duy"], ["Góc có số đo 90° gọi là góc gì?", "Góc vuông", "Góc nhọn", "Góc tù", "Góc bẹt"], ["Góc bẹt có số đo bằng bao nhiêu độ?", "180°", "90°", "360°", "100°"], ["Số La Mã XIV biểu diễn số nào?", "14", "16", "9", "41"]], "van": [["Truyện “Thánh Gióng” thuộc thể loại nào?", "Truyền thuyết", "Cổ tích", "Ngụ ngôn", "Truyện cười"], ["Thánh Gióng đánh giặc Ân bằng roi sắt; khi roi gãy, Gióng nhổ vật gì để đánh tiếp?", "Những cụm tre", "Cây đa", "Cây chuối", "Cây lúa"], ["Đánh tan giặc, Thánh Gióng cưỡi ngựa bay về trời từ núi nào?", "Núi Sóc (Sóc Sơn)", "Núi Tản Viên", "Núi Ba Vì", "Núi Nùng"], ["Trong truyện “Sơn Tinh, Thủy Tinh”, Sơn Tinh là chúa vùng nào?", "Núi Tản Viên", "Miền biển Đông", "Núi Sóc", "Đầm Dạ Trạch"], ["Truyện “Sơn Tinh, Thủy Tinh” giải thích hiện tượng tự nhiên nào?", "Lũ lụt hằng năm", "Động đất", "Hạn hán", "Sấm sét"], ["Vua Hùng thách cưới sính lễ “voi chín ngà, gà chín cựa, ngựa chín hồng mao”. Ai mang lễ vật đến trước?", "Sơn Tinh", "Thủy Tinh", "Thánh Gióng", "Lang Liêu"], ["Trong truyền thuyết “Bánh chưng, bánh giầy”, ai được vua Hùng truyền ngôi?", "Lang Liêu", "Lang Lương", "Sơn Tinh", "Thạch Sanh"], ["Theo truyền thuyết, bánh chưng hình vuông tượng trưng cho gì?", "Đất", "Trời", "Mặt Trời", "Nước"], ["Truyện “Thạch Sanh” thuộc thể loại nào?", "Cổ tích", "Truyền thuyết", "Ngụ ngôn", "Thần thoại"], ["Trong truyện “Thạch Sanh”, kẻ nhiều lần lừa gạt, cướp công Thạch Sanh là ai?", "Lý Thông", "Mẹ con mụ dì ghẻ", "Người anh tham lam", "Viên quan"], ["Tiếng đàn thần của Thạch Sanh có tác dụng gì với quân mười tám nước chư hầu?", "Làm quân giặc bủn rủn, xin hàng", "Gọi mưa gió", "Biến ra thành quách", "Chữa bệnh cho nhà vua"], ["Niêu cơm thần của Thạch Sanh có điều gì kì lạ?", "Ăn hết lại đầy", "Nấu không cần lửa", "Biến thành vàng", "Tự bay lên trời"], ["Truyện “Cây khế” khuyên con người điều gì?", "Không nên tham lam", "Phải chăm học", "Phải dậy sớm", "Nên đi xa"], ["Trong truyện “Cây khế”, chim thần bảo người em may túi bao nhiêu gang?", "Ba gang", "Mười gang", "Một gang", "Mười hai gang"], ["Nhân vật chính trong truyện cổ tích “Sọ Dừa” có đặc điểm ngoại hình gì?", "Không chân không tay, tròn như quả dừa", "Rất cao lớn", "Có ba đầu sáu tay", "Mình đầy vảy cá"], ["Truyện cổ tích thường kết thúc theo hướng nào?", "Người tốt được đền đáp, kẻ xấu bị trừng trị", "Kết thúc buồn cho tất cả", "Không có kết thúc", "Người xấu luôn thắng"], ["Truyền thuyết thường gắn với yếu tố nào?", "Nhân vật, sự kiện lịch sử của quá khứ", "Loài vật biết nói để khuyên răn", "Chuyện cười trong đời thường", "Chuyện khoa học viễn tưởng"], ["Truyện ngụ ngôn “Ếch ngồi đáy giếng” phê phán kiểu người nào?", "Hiểu biết hạn hẹp mà huênh hoang", "Lười lao động", "Tham ăn", "Hay nói dối"], ["Truyện “Thầy bói xem voi” rút ra bài học gì?", "Phải xem xét sự vật toàn diện", "Phải tin thầy bói", "Voi là con vật nguy hiểm", "Không nên đi chơi"], ["Yếu tố kì ảo trong truyện cổ tích là gì?", "Những chi tiết phi thường, không có thật", "Những con số chính xác", "Lời bàn của tác giả", "Ngày tháng lịch sử"], ["“Bài học đường đời đầu tiên” được trích từ tác phẩm nào?", "Dế Mèn phiêu lưu kí", "Đất rừng phương Nam", "Tuổi thơ dữ dội", "Quê nội"], ["Tác giả của “Dế Mèn phiêu lưu kí” là ai?", "Tô Hoài", "Nam Cao", "Thạch Lam", "Nguyễn Tuân"], ["Trong “Bài học đường đời đầu tiên”, Dế Mèn trêu ai dẫn đến cái chết của Dế Choắt?", "Chị Cốc", "Chị Cào Cào", "Anh Gọng Vó", "Bác Xén Tóc"], ["“Bài học đường đời đầu tiên” được kể theo ngôi thứ mấy?", "Ngôi thứ nhất", "Ngôi thứ hai", "Ngôi thứ ba", "Không có người kể"], ["Truyện “Cô bé bán diêm” là của nhà văn nào?", "An-đéc-xen (Andersen)", "Lép Tôn-xtôi", "Mác Tuên", "Gri-pơ"], ["Trong “Cô bé bán diêm”, mỗi lần quẹt diêm, em bé nhìn thấy những điều gì?", "Những mộng tưởng đẹp đẽ", "Đường về nhà", "Bầy sói", "Con tàu lớn"], ["Bài thơ “Lượm” là của nhà thơ nào?", "Tố Hữu", "Minh Huệ", "Xuân Quỳnh", "Huy Cận"], ["Trong bài thơ “Lượm”, Lượm làm nhiệm vụ gì?", "Liên lạc", "Nấu ăn", "Lái xe", "Y tá"], ["Bài thơ “Đêm nay Bác không ngủ” là của tác giả nào?", "Minh Huệ", "Tố Hữu", "Nguyễn Duy", "Trần Đăng Khoa"], ["“Gió lạnh đầu mùa” là truyện ngắn của nhà văn nào?", "Thạch Lam", "Tô Hoài", "Nguyễn Nhật Ánh", "Kim Lân"], ["Trong “Gió lạnh đầu mùa”, chị em Sơn đã cho bé Hiên vật gì?", "Chiếc áo bông cũ", "Cái bánh", "Đôi giày", "Quyển vở"], ["Bài kí “Cô Tô” của Nguyễn Tuân miêu tả vùng đảo thuộc tỉnh nào?", "Quảng Ninh", "Hải Phòng", "Khánh Hòa", "Kiên Giang"], ["Bài thơ “Mây và sóng” là của nhà thơ nào?", "Ta-go (Tagore)", "Pu-skin", "Lý Bạch", "Đỗ Phủ"], ["Trong “Mây và sóng”, em bé đã từ chối lời rủ đi chơi vì lí do gì?", "Muốn ở bên mẹ", "Sợ bị lạc", "Phải đi học", "Trời mưa to"], ["“Bức tranh của em gái tôi” là truyện ngắn của nhà văn nào?", "Tạ Duy Anh", "Tô Hoài", "Thạch Lam", "Nguyễn Huy Thiệp"], ["Trong “Bức tranh của em gái tôi”, cô em gái Kiều Phương có tài năng gì?", "Vẽ tranh", "Hát hay", "Đá bóng", "Làm thơ"], ["“Chuyện cổ tích về loài người” là bài thơ của ai?", "Xuân Quỳnh", "Tố Hữu", "Huy Cận", "Hồ Xuân Hương"], ["Trong bài “Chuyện cổ tích về loài người”, ai được sinh ra đầu tiên trên Trái Đất?", "Trẻ con", "Mặt Trời", "Cây cối", "Người mẹ"], ["“Vừa nhắm mắt vừa mở cửa sổ” là tác phẩm của ai?", "Nguyễn Ngọc Thuần", "Nguyễn Nhật Ánh", "Tô Hoài", "Thạch Lam"], ["Tác phẩm “Hang Én” thuộc loại văn bản nào?", "Du kí", "Truyện cổ tích", "Thơ lục bát", "Truyện cười"], ["Từ nào là từ láy?", "Long lanh", "Nhà cửa", "Sách vở", "Bàn ghế"], ["Từ nào là từ ghép?", "Quần áo", "Lấp lánh", "Xinh xắn", "Lom khom"], ["Từ “nhà” là loại từ gì xét theo cấu tạo?", "Từ đơn", "Từ ghép", "Từ láy", "Cụm từ"], ["Từ phức gồm những loại nào?", "Từ ghép và từ láy", "Từ đơn và từ ghép", "Danh từ và động từ", "Từ mượn và từ Hán Việt"], ["Câu “Trẻ em như búp trên cành” sử dụng biện pháp tu từ nào?", "So sánh", "Nhân hóa", "Điệp ngữ", "Nói quá"], ["Câu “Ông trời mặc áo giáp đen ra trận” sử dụng biện pháp tu từ nào?", "Nhân hóa", "So sánh", "Hoán dụ", "Liệt kê"], ["“Áo chàm đưa buổi phân li” – “áo chàm” chỉ người Việt Bắc. Đây là biện pháp gì?", "Hoán dụ", "So sánh", "Nhân hóa", "Điệp ngữ"], ["“Người Cha mái tóc bạc” (chỉ Bác Hồ) sử dụng biện pháp nào?", "Ẩn dụ", "So sánh", "Liệt kê", "Nói giảm nói tránh"], ["Từ nào dùng để so sánh?", "Như", "Và", "Nhưng", "Vì"], ["Thể thơ lục bát gồm các cặp câu có số tiếng như thế nào?", "Câu 6 tiếng và câu 8 tiếng", "Câu 5 tiếng và câu 7 tiếng", "Mỗi câu 4 tiếng", "Mỗi câu 7 tiếng"], ["Trong thơ lục bát, tiếng thứ 6 câu lục vần với tiếng thứ mấy của câu bát?", "Tiếng thứ 6", "Tiếng thứ 2", "Tiếng thứ 8", "Tiếng thứ 4"], ["Thành ngữ “Đứng núi này trông núi nọ” chỉ điều gì?", "Không bằng lòng với cái mình đang có", "Thích leo núi", "Có tầm nhìn xa", "Chăm chỉ làm việc"], ["Thành ngữ “Nước đổ đầu vịt” có nghĩa là gì?", "Nói mãi mà không tiếp thu", "Trời mưa to", "Vịt bơi giỏi", "Làm việc nhanh"], ["Trạng ngữ trong câu “Sáng nay, em đi học sớm” là gì?", "Sáng nay", "Em", "Đi học", "Sớm"], ["Trạng ngữ chỉ thời gian trả lời cho câu hỏi nào?", "Khi nào?", "Ở đâu?", "Vì sao?", "Để làm gì?"], ["Dấu chấm phẩy (;) thường dùng để làm gì?", "Ngăn cách các vế câu, các bộ phận liệt kê phức tạp", "Kết thúc câu hỏi", "Bộc lộ cảm xúc", "Mở đầu lời thoại"], ["Dấu ngoặc kép dùng để làm gì?", "Đánh dấu lời dẫn trực tiếp hoặc từ ngữ đặc biệt", "Kết thúc câu", "Ngăn cách chủ ngữ và vị ngữ", "Thay cho dấu phẩy"], ["Từ nào là từ mượn tiếng Anh?", "Ti vi", "Bàn", "Ghế", "Cửa"], ["Từ “chân” trong “chân bàn” và “chân người” có quan hệ gì?", "Từ nhiều nghĩa", "Từ đồng âm", "Từ trái nghĩa", "Từ láy"], ["Từ trái nghĩa với “siêng năng” là gì?", "Lười biếng", "Chăm chỉ", "Cần cù", "Chịu khó"], ["Từ đồng nghĩa với “tổ quốc” là gì?", "Đất nước", "Quê nhà", "Làng xóm", "Thành phố"], ["Câu “Hoa nở” có chủ ngữ là gì?", "Hoa", "Nở", "Hoa nở", "Không có chủ ngữ"], ["Vị ngữ trong câu “Bạn Lan đang đọc sách” là gì?", "Đang đọc sách", "Bạn Lan", "Sách", "Bạn"], ["“Mở rộng chủ ngữ bằng cụm từ” nghĩa là gì?", "Dùng cụm từ thay cho một từ làm chủ ngữ", "Thêm dấu chấm than", "Bỏ vị ngữ", "Viết hoa chủ ngữ"], ["Điệp ngữ là biện pháp gì?", "Lặp lại từ ngữ để nhấn mạnh", "Gọi vật bằng tên người", "Đối chiếu hai sự vật", "Nói giảm cho nhẹ nhàng"], ["Từ Hán Việt “thiên” trong “thiên nhiên” có nghĩa là gì?", "Trời", "Nghìn", "Dời đi", "Lệch"], ["Từ Hán Việt “sơn hà” có nghĩa là gì?", "Núi sông", "Biển cả", "Rừng cây", "Đồng ruộng"], ["Từ nào viết đúng chính tả?", "Sạch sẽ", "Sạch xẽ", "Xạch sẽ", "Xạch xẽ"], ["Từ nào viết đúng chính tả?", "Chăm chỉ", "Trăm chỉ", "Chăm trỉ", "Trăm trỉ"], ["Từ nào viết đúng chính tả?", "Giản dị", "Dản dị", "Giản gị", "Rản dị"], ["Câu nào là câu hỏi?", "Bạn đã làm bài tập chưa?", "Hôm nay trời đẹp quá!", "Em đi học.", "Hãy đóng cửa lại."], ["Câu cầu khiến thường có những từ nào?", "Hãy, đừng, chớ", "Ai, gì, nào", "Ôi, chao ôi", "Và, với, cùng"], ["Từ “xinh xắn” thuộc loại từ láy nào?", "Láy bộ phận (âm đầu)", "Láy toàn bộ", "Không phải từ láy", "Láy vần"], ["Từ “xanh xanh” thuộc loại nào?", "Từ láy toàn bộ", "Từ ghép", "Từ đơn", "Từ láy vần"], ["Nghĩa của từ “chân thật” là gì?", "Thật thà, ngay thẳng", "Dối trá", "Nóng nảy", "Nhút nhát"], ["Hoán dụ là gì?", "Gọi tên sự vật bằng tên sự vật khác có quan hệ gần gũi", "So sánh hai sự vật giống nhau", "Nói quá sự thật", "Lặp lại từ ngữ"], ["Ẩn dụ là gì?", "Gọi tên sự vật bằng tên sự vật khác có nét tương đồng", "Gọi vật như gọi người", "Liệt kê nhiều sự vật", "Dùng từ trái nghĩa"], ["Câu “Bà như quả ngọt chín rồi” so sánh bà với gì?", "Quả ngọt chín", "Cây cổ thụ", "Mặt trời", "Ngọn núi"], ["Trong câu “Mặt trời xuống biển như hòn lửa”, từ so sánh là từ nào?", "Như", "Xuống", "Biển", "Hòn"], ["Văn bản tự sự là văn bản chủ yếu làm gì?", "Kể lại sự việc", "Tả cảnh vật", "Bày tỏ ý kiến", "Hướng dẫn cách làm"], ["Ngôi kể thứ nhất thì người kể xưng là gì?", "Tôi (hoặc chúng tôi)", "Nó", "Họ", "Anh ấy"], ["Ngôi kể thứ ba thì người kể…", "Giấu mình, gọi nhân vật bằng tên", "Xưng “tôi”", "Xưng “mình”", "Không kể gì"], ["Hồi kí là thể loại ghi chép về điều gì?", "Những gì người viết đã trải qua", "Chuyện hoàn toàn tưởng tượng", "Công thức nấu ăn", "Tin tức thời sự"], ["Văn bản nghị luận nhằm mục đích gì?", "Thuyết phục người đọc về một ý kiến", "Kể chuyện cổ tích", "Tả một con vật", "Ghi lại lịch trình"], ["Truyện đồng thoại có nhân vật chủ yếu là gì?", "Loài vật, đồ vật được nhân hóa", "Các vị vua", "Thần linh", "Nhà khoa học"], ["Biên bản, thông báo thuộc nhóm văn bản nào?", "Văn bản thông tin", "Văn bản văn học", "Thơ", "Truyện"], ["Du kí là thể loại ghi chép về điều gì?", "Những chuyến đi, cảnh vật, con người nơi đã đến", "Giấc mơ", "Bài học toán", "Luật chơi"], ["Văn bản miêu tả giúp người đọc…", "Hình dung đặc điểm của sự vật, con người", "Biết cách giải toán", "Ghi nhớ ngày lễ", "Biết luật giao thông"], ["Khi viết bài văn, phần mở bài có nhiệm vụ gì?", "Giới thiệu đối tượng, vấn đề", "Kết luận", "Kể chi tiết toàn bộ", "Liệt kê tài liệu"], ["Ca dao là gì?", "Lời thơ dân gian, thường theo thể lục bát", "Truyện dài nhiều chương", "Bài báo khoa học", "Kịch nói"], ["Tục ngữ “Có công mài sắt có ngày nên kim” khuyên điều gì?", "Kiên trì sẽ thành công", "Nên làm thợ rèn", "Không nên mài dao", "Sắt quý hơn vàng"], ["Tục ngữ “Uống nước nhớ nguồn” nhắc nhở điều gì?", "Biết ơn người đi trước", "Phải uống đủ nước", "Bảo vệ nguồn nước", "Không uống nước lã"], ["Câu ca dao “Công cha như núi Thái Sơn…” nói về điều gì?", "Công ơn cha mẹ", "Cảnh đẹp núi non", "Tình bạn", "Nghề nông"], ["Nhân vật trong truyện là gì?", "Người, vật được kể trong truyện", "Người in sách", "Bìa sách", "Tên tác giả"], ["Chi tiết tiêu biểu trong truyện là gì?", "Chi tiết quan trọng, góp phần thể hiện chủ đề", "Lỗi chính tả", "Số trang", "Tên nhà xuất bản"], ["Chủ đề của văn bản là gì?", "Vấn đề chính mà văn bản đề cập", "Số câu trong văn bản", "Tên tác giả", "Hình minh họa"], ["Thơ có đặc điểm gì nổi bật?", "Có vần, nhịp, giàu cảm xúc", "Luôn rất dài", "Không có cảm xúc", "Chỉ viết bằng số"], ["Truyện ngắn thường có đặc điểm gì?", "Dung lượng ngắn, ít nhân vật, ít sự việc", "Rất nhiều tập", "Không có nhân vật", "Chỉ có hội thoại"], ["Văn bản thông tin thuật lại một sự kiện cần đảm bảo điều gì?", "Chính xác, khách quan", "Hoàn toàn tưởng tượng", "Nhiều yếu tố kì ảo", "Có vần như thơ"], ["Bài văn kể lại một trải nghiệm thường dùng ngôi kể nào?", "Ngôi thứ nhất", "Ngôi thứ hai", "Không cần ngôi kể", "Ngôi thứ tư"]], "su": [["Lịch sử là gì?", "Những gì đã diễn ra trong quá khứ", "Những gì sẽ xảy ra", "Chuyện tưởng tượng", "Dự báo thời tiết"], ["Một thế kỉ dài bao nhiêu năm?", "100 năm", "10 năm", "1000 năm", "50 năm"], ["Một thiên niên kỉ dài bao nhiêu năm?", "1000 năm", "100 năm", "10 năm", "10 000 năm"], ["Một thập kỉ là bao nhiêu năm?", "10 năm", "100 năm", "5 năm", "12 năm"], ["Năm 2026 thuộc thế kỉ nào?", "Thế kỉ XXI", "Thế kỉ XX", "Thế kỉ XXII", "Thế kỉ XIX"], ["Năm 938 thuộc thế kỉ nào?", "Thế kỉ X", "Thế kỉ IX", "Thế kỉ XI", "Thế kỉ VIII"], ["Âm lịch được tính theo chu kì chuyển động của…", "Mặt Trăng quanh Trái Đất", "Trái Đất quanh Mặt Trời", "Sao Hỏa", "Mặt Trời quanh Trái Đất"], ["Dương lịch được tính theo chu kì chuyển động của…", "Trái Đất quanh Mặt Trời", "Mặt Trăng quanh Trái Đất", "Sao Kim", "Các vì sao"], ["Kí hiệu “TCN” có nghĩa là gì?", "Trước Công nguyên", "Trong Công nguyên", "Thời cổ nhất", "Tây Công nguyên"], ["Tư liệu chữ viết là gì?", "Những bản ghi, sách, văn bia… có chữ", "Đồ gốm, công cụ", "Lời kể truyền miệng", "Hình ảnh vệ tinh"], ["Truyền thuyết, ca dao được xếp vào loại tư liệu nào?", "Tư liệu truyền miệng", "Tư liệu hiện vật", "Tư liệu chữ viết", "Tư liệu số"], ["Trống đồng, rìu đá được xếp vào loại tư liệu nào?", "Tư liệu hiện vật", "Tư liệu truyền miệng", "Tư liệu chữ viết", "Tư liệu nghe nhìn"], ["Loài người có nguồn gốc từ đâu?", "Một loài vượn người", "Loài cá", "Loài chim", "Loài khủng long"], ["Thứ tự tiến hóa đúng là:", "Vượn người → Người tối cổ → Người tinh khôn", "Người tinh khôn → Người tối cổ → Vượn người", "Người tối cổ → Vượn người → Người tinh khôn", "Vượn người → Người tinh khôn → Người tối cổ"], ["Người nguyên thủy đã phát minh ra điều gì giúp nướng chín thức ăn, sưởi ấm?", "Cách tạo ra lửa", "Điện", "Bánh xe", "Chữ viết"], ["Tổ chức xã hội đầu tiên của người nguyên thủy là gì?", "Bầy người nguyên thủy", "Nhà nước", "Làng xã", "Thành bang"], ["Thị tộc là tập hợp những người…", "Có cùng huyết thống", "Cùng một nghề", "Cùng một tôn giáo", "Cùng một trường học"], ["Nhiều thị tộc sống gần nhau, có quan hệ họ hàng hợp thành…", "Bộ lạc", "Quốc gia", "Đế chế", "Công xã nông thôn"], ["Kim loại đầu tiên con người sử dụng là gì?", "Đồng đỏ", "Sắt", "Nhôm", "Thép"], ["Công cụ kim loại ra đời giúp con người…", "Tăng năng suất lao động, có của dư thừa", "Ngừng làm nông nghiệp", "Sống trong hang mãi", "Không cần lao động"], ["Xã hội nguyên thủy tan rã khi xuất hiện…", "Của dư thừa và phân hóa giàu nghèo", "Lửa", "Đồ đá", "Hang động"], ["Ở Việt Nam, dấu tích người tối cổ được tìm thấy ở đâu (ví dụ)?", "Thẩm Khuyên, Thẩm Hai (Lạng Sơn)", "Thành phố Hồ Chí Minh", "Quần đảo Trường Sa", "Đảo Phú Quốc"], ["Ai Cập cổ đại hình thành bên dòng sông nào?", "Sông Nin", "Sông Hằng", "Hoàng Hà", "Sông Ti-grơ"], ["Công trình nổi tiếng nhất của Ai Cập cổ đại là gì?", "Kim tự tháp", "Vạn Lý Trường Thành", "Đền Pác-tê-nông", "Đấu trường Cô-li-dê"], ["Người Ai Cập cổ đại viết chữ trên vật liệu nào?", "Giấy pa-pi-rút (cây sậy)", "Giấy in", "Thẻ tre", "Đá phiến điện tử"], ["Chữ viết của người Ai Cập cổ đại là loại chữ gì?", "Chữ tượng hình", "Chữ hình nêm", "Chữ cái La-tinh", "Chữ Phạn"], ["Người đứng đầu nhà nước Ai Cập cổ đại gọi là gì?", "Pha-ra-ông", "Hoàng đế", "Thiên tử", "Tổng thống"], ["Lưỡng Hà nằm giữa hai con sông nào?", "Ti-grơ và Ơ-phơ-rát", "Nin và Hằng", "Hoàng Hà và Trường Giang", "Ấn và Hằng"], ["Chữ viết của người Lưỡng Hà là loại chữ gì?", "Chữ hình nêm", "Chữ tượng hình trên giấy pa-pi-rút", "Chữ quốc ngữ", "Chữ Hán"], ["Bộ luật thành văn nổi tiếng của Lưỡng Hà cổ đại là…", "Bộ luật Ham-mu-ra-bi", "Bộ luật Hồng Đức", "Bộ luật Gia Long", "Luật Mười hai bảng"], ["Người Lưỡng Hà cổ đại nổi tiếng với hệ đếm cơ số mấy?", "Cơ số 60", "Cơ số 2", "Cơ số 16", "Cơ số 8"], ["Công trình “vườn treo” nổi tiếng thuộc thành nào của Lưỡng Hà?", "Ba-bi-lon", "A-ten", "Rô-ma", "Mem-phít"], ["Ấn Độ cổ đại hình thành bên lưu vực sông nào?", "Sông Ấn và sông Hằng", "Sông Nin", "Hoàng Hà", "Sông Mê Công"], ["Xã hội Ấn Độ cổ đại chia thành các đẳng cấp gọi là gì?", "Chế độ Vác-na", "Chế độ phong kiến", "Chế độ dân chủ", "Chế độ công xã"], ["Tôn giáo nào ra đời ở Ấn Độ cổ đại?", "Phật giáo", "Hồi giáo", "Thiên Chúa giáo", "Đạo giáo"], ["Người Ấn Độ cổ đại có đóng góp gì cho toán học?", "Sáng tạo ra chữ số 0", "Phát minh máy tính", "Định lí Py-ta-go", "Hình học Ơ-clít"], ["Chữ viết phổ biến của Ấn Độ cổ đại là…", "Chữ Phạn", "Chữ Nôm", "Chữ hình nêm", "Chữ La-tinh"], ["Văn minh Trung Quốc cổ đại hình thành bên hai con sông nào?", "Hoàng Hà và Trường Giang", "Nin và Hằng", "Ti-grơ và Ơ-phơ-rát", "Hồng và Mã"], ["Ai thống nhất Trung Quốc năm 221 TCN?", "Tần Thủy Hoàng", "Lưu Bang", "Khổng Tử", "Hán Vũ Đế"], ["Công trình phòng thủ nổi tiếng của Trung Quốc là gì?", "Vạn Lý Trường Thành", "Kim tự tháp", "Đền Ăng-co Vát", "Đấu trường Cô-li-dê"], ["“Tứ đại phát minh” của Trung Quốc gồm: giấy, thuốc súng, la bàn và…", "Kĩ thuật in", "Bóng đèn", "Điện thoại", "Máy hơi nước"], ["Khổng Tử là người sáng lập học thuyết nào?", "Nho giáo", "Phật giáo", "Hồi giáo", "Ấn Độ giáo"], ["Hy Lạp cổ đại tổ chức nhà nước theo kiểu gì?", "Thành bang", "Đế chế tập quyền", "Làng xã", "Bộ lạc"], ["Thành bang nổi tiếng với nền dân chủ ở Hy Lạp cổ đại là…", "A-ten", "Rô-ma", "Ba-bi-lon", "Mem-phít"], ["Đại hội thể thao nổi tiếng bắt nguồn từ Hy Lạp cổ đại là…", "Thế vận hội Ô-lim-pích", "SEA Games", "World Cup", "Asian Games"], ["Đền Pác-tê-nông là công trình kiến trúc của…", "Hy Lạp cổ đại", "Ai Cập cổ đại", "Trung Quốc cổ đại", "Ấn Độ cổ đại"], ["Đấu trường Cô-li-dê là công trình của…", "La Mã cổ đại", "Hy Lạp cổ đại", "Lưỡng Hà", "Ai Cập"], ["Hệ chữ cái La-tinh mà ngày nay nhiều nước dùng bắt nguồn từ…", "La Mã cổ đại", "Trung Quốc cổ đại", "Ai Cập cổ đại", "Ấn Độ cổ đại"], ["Biển nào gắn liền với sự phát triển của Hy Lạp và La Mã cổ đại?", "Địa Trung Hải", "Biển Đông", "Biển Đỏ", "Biển Bắc"], ["Đông Nam Á chịu ảnh hưởng mạnh của hai nền văn minh nào?", "Ấn Độ và Trung Quốc", "Hy Lạp và La Mã", "Ai Cập và Lưỡng Hà", "Anh và Pháp"], ["Đền Ăng-co Vát nằm ở quốc gia nào ngày nay?", "Cam-pu-chia", "Lào", "Thái Lan", "Mi-an-ma"], ["Khu đền tháp Bô-rô-bu-đua nằm ở nước nào?", "In-đô-nê-xi-a", "Ma-lai-xi-a", "Phi-líp-pin", "Xin-ga-po"], ["Vương quốc cổ Phù Nam hình thành ở khu vực nào của Việt Nam ngày nay?", "Nam Bộ", "Bắc Bộ", "Tây Nguyên", "Bắc Trung Bộ"], ["Văn hóa Óc Eo là dấu tích của vương quốc cổ nào?", "Phù Nam", "Chăm-pa", "Văn Lang", "Âu Lạc"], ["Vương quốc Chăm-pa hình thành ở khu vực nào của Việt Nam ngày nay?", "Miền Trung", "Miền Bắc", "Nam Bộ", "Tây Bắc"], ["Khu đền tháp Mỹ Sơn (Quảng Nam) gắn với nền văn hóa nào?", "Chăm-pa", "Phù Nam", "Đông Sơn", "Sa Huỳnh"], ["Cây lương thực chính của cư dân Đông Nam Á cổ là gì?", "Lúa nước", "Lúa mì", "Ngô", "Khoai tây"], ["Nhà nước đầu tiên của người Việt là gì?", "Văn Lang", "Âu Lạc", "Vạn Xuân", "Đại Việt"], ["Người đứng đầu nhà nước Văn Lang là ai?", "Hùng Vương", "An Dương Vương", "Lý Bí", "Ngô Quyền"], ["Kinh đô nước Văn Lang đặt ở đâu?", "Phong Châu (Phú Thọ)", "Cổ Loa (Hà Nội)", "Hoa Lư (Ninh Bình)", "Huế"], ["Giúp vua Hùng cai quản đất nước có…", "Lạc hầu, Lạc tướng", "Tể tướng", "Thái sư", "Quan tri huyện"], ["Hiện vật tiêu biểu của văn hóa Đông Sơn là gì?", "Trống đồng", "Kim tự tháp", "Tượng Phật bằng vàng", "Gốm men lam"], ["Nghề chính của cư dân Văn Lang là gì?", "Trồng lúa nước", "Chăn nuôi cừu", "Buôn bán đường biển xa", "Khai thác dầu"], ["Phong tục nào của cư dân Văn Lang còn đến ngày nay?", "Ăn trầu, làm bánh chưng bánh giầy", "Ăn bánh mì", "Lễ Giáng sinh", "Đón Halloween"], ["Người lập ra nước Âu Lạc là ai?", "An Dương Vương (Thục Phán)", "Hùng Vương", "Triệu Đà", "Lý Bí"], ["Kinh đô nước Âu Lạc là…", "Cổ Loa", "Phong Châu", "Mê Linh", "Hoa Lư"], ["Vũ khí nổi tiếng của quân Âu Lạc là…", "Nỏ liên châu (nỏ thần)", "Súng thần công", "Đại bác", "Cung tên lửa"], ["Thành Cổ Loa có hình dạng đặc biệt gì?", "Hình xoáy trôn ốc", "Hình vuông", "Hình tròn nhỏ", "Hình tam giác"], ["Nước Âu Lạc rơi vào ách đô hộ của Triệu Đà vào năm nào?", "179 TCN", "40", "938", "111 TCN"], ["Cuộc khởi nghĩa Hai Bà Trưng nổ ra năm nào?", "Năm 40", "Năm 248", "Năm 542", "Năm 938"], ["Hai Bà Trưng phất cờ khởi nghĩa ở đâu?", "Hát Môn (Hà Nội)", "Cổ Loa", "Bạch Đằng", "Hoa Lư"], ["Bà Triệu khởi nghĩa chống quân Ngô vào năm nào?", "Năm 248", "Năm 40", "Năm 542", "Năm 722"], ["Câu nói “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ…” là của ai?", "Bà Triệu", "Trưng Trắc", "Lý Bí", "Ngô Quyền"], ["Lý Bí lập ra nước Vạn Xuân vào năm nào?", "Năm 544", "Năm 40", "Năm 938", "Năm 248"], ["Lý Bí lên ngôi, xưng là gì?", "Lý Nam Đế", "Mai Hắc Đế", "Bố Cái Đại Vương", "Tiết độ sứ"], ["Mai Thúc Loan được nhân dân gọi là gì?", "Mai Hắc Đế", "Lý Nam Đế", "Bố Cái Đại Vương", "Triệu Việt Vương"], ["Phùng Hưng được nhân dân tôn là…", "Bố Cái Đại Vương", "Mai Hắc Đế", "Lý Nam Đế", "Hùng Vương"], ["Năm 905, ai giành quyền tự chủ, đặt nền móng độc lập?", "Khúc Thừa Dụ", "Ngô Quyền", "Dương Đình Nghệ", "Lý Bí"], ["Trận Bạch Đằng do Ngô Quyền chỉ huy diễn ra năm nào?", "Năm 938", "Năm 939", "Năm 1288", "Năm 905"], ["Trong trận Bạch Đằng năm 938, Ngô Quyền đánh bại quân nào?", "Quân Nam Hán", "Quân Nguyên", "Quân Minh", "Quân Thanh"], ["Ngô Quyền dùng cách đánh nào trên sông Bạch Đằng?", "Cắm cọc gỗ đầu bịt sắt, lợi dụng thủy triều", "Đốt rừng", "Đào hào quanh thành", "Dùng voi chiến"], ["Ý nghĩa của chiến thắng Bạch Đằng năm 938 là gì?", "Chấm dứt hơn 1000 năm Bắc thuộc", "Lập ra nước Văn Lang", "Thống nhất Trung Quốc", "Mở đầu thời kì Bắc thuộc"], ["Thời kì Bắc thuộc ở nước ta kéo dài khoảng bao lâu?", "Hơn 1000 năm", "100 năm", "50 năm", "10 năm"], ["Trong thời Bắc thuộc, chính quyền phương Bắc thực hiện chính sách gì về văn hóa?", "Đồng hóa người Việt", "Tôn trọng tiếng Việt", "Mở trường dạy chữ Nôm", "Xóa bỏ thuế"], ["Dù bị đô hộ lâu dài, người Việt vẫn giữ được điều gì?", "Tiếng nói và phong tục của mình", "Chữ viết riêng chính thức", "Quân đội riêng", "Vua riêng suốt thời kì"], ["Dương Đình Nghệ đánh đuổi quân Nam Hán lần thứ nhất vào năm nào?", "Năm 931", "Năm 938", "Năm 905", "Năm 40"], ["Kiều Công Tiễn giết Dương Đình Nghệ rồi cầu cứu quân nào?", "Nam Hán", "Nguyên", "Minh", "Tống"], ["Sau chiến thắng Bạch Đằng, Ngô Quyền xưng vương, đóng đô ở đâu?", "Cổ Loa", "Hoa Lư", "Thăng Long", "Phong Châu"], ["Cuộc khởi nghĩa nào gắn với hình ảnh “Đầm Dạ Trạch”?", "Khởi nghĩa Lý Bí (Triệu Quang Phục)", "Khởi nghĩa Hai Bà Trưng", "Khởi nghĩa Bà Triệu", "Khởi nghĩa Phùng Hưng"], ["Ai là người được giao chỉ huy cuộc kháng chiến ở đầm Dạ Trạch?", "Triệu Quang Phục", "Ngô Quyền", "Mai Thúc Loan", "Khúc Hạo"], ["Khởi nghĩa Mai Thúc Loan nổ ra vào khoảng năm nào?", "Năm 713", "Năm 40", "Năm 938", "Năm 248"], ["Lễ hội nào tưởng nhớ các vua Hùng?", "Giỗ Tổ Hùng Vương (10/3 âm lịch)", "Tết Trung thu", "Lễ hội Đền Gióng", "Tết Nguyên đán"], ["Câu “Dù ai đi ngược về xuôi, nhớ ngày giỗ Tổ mùng mười tháng ba” nhắc tới ai?", "Các vua Hùng", "Hai Bà Trưng", "Ngô Quyền", "An Dương Vương"], ["Truyền thuyết “Mị Châu – Trọng Thủy” gắn với nhà nước nào?", "Âu Lạc", "Văn Lang", "Vạn Xuân", "Phù Nam"], ["Trong truyền thuyết, An Dương Vương được thần nào giúp xây thành Cổ Loa?", "Thần Kim Quy (rùa vàng)", "Thần Núi", "Thần Biển", "Thần Mặt Trời"], ["Trận Bạch Đằng năm 938 diễn ra ở vùng cửa sông thuộc tỉnh nào ngày nay?", "Quảng Ninh – Hải Phòng", "Nghệ An", "Thanh Hóa", "Cà Mau"], ["Người Ai Cập cổ đại ướp xác để làm gì?", "Vì tin vào sự sống sau khi chết", "Để làm thuốc", "Để trang trí", "Để bán"], ["Hy Lạp cổ đại có nền văn học nổi tiếng với hai bộ sử thi nào?", "I-li-át và Ô-đi-xê", "Ma-ha-bha-ra-ta và Ra-ma-ya-na", "Tây du kí và Tam quốc", "Kiều và Lục Vân Tiên"], ["Hai bộ sử thi nổi tiếng của Ấn Độ cổ đại là…", "Ma-ha-bha-ra-ta và Ra-ma-ya-na", "I-li-át và Ô-đi-xê", "Đẻ đất đẻ nước", "Đăm Săn"], ["Học sử giúp chúng ta điều gì?", "Hiểu cội nguồn, rút kinh nghiệm từ quá khứ", "Dự báo xổ số", "Học giỏi tiếng Anh ngay", "Không cần học môn khác"]], "dia": [["Kinh tuyến gốc (0°) đi qua đài thiên văn nào?", "Grin-uých (Luân Đôn, Anh)", "Pa-ri (Pháp)", "Hà Nội", "Bắc Kinh"], ["Vĩ tuyến gốc (0°) là đường nào?", "Đường Xích đạo", "Chí tuyến Bắc", "Vòng cực Bắc", "Kinh tuyến gốc"], ["Đường nối hai cực Bắc và Nam trên quả Địa Cầu gọi là gì?", "Kinh tuyến", "Vĩ tuyến", "Xích đạo", "Chí tuyến"], ["Vĩ tuyến là những đường…", "Vòng tròn vuông góc với kinh tuyến", "Nối hai cực", "Song song với kinh tuyến", "Chỉ có ở Bắc bán cầu"], ["Xích đạo chia Trái Đất thành hai nửa nào?", "Bán cầu Bắc và bán cầu Nam", "Bán cầu Đông và bán cầu Tây", "Lục địa và đại dương", "Ngày và đêm"], ["Tọa độ địa lí của một điểm gồm…", "Kinh độ và vĩ độ", "Độ cao và độ sâu", "Nhiệt độ và độ ẩm", "Chiều dài và chiều rộng"], ["Bản đồ có tỉ lệ 1 : 100 000 nghĩa là 1 cm trên bản đồ ứng với bao nhiêu ngoài thực tế?", "1 km", "100 m", "10 km", "100 km"], ["Bản đồ có tỉ lệ 1 : 1 000 000 thì 5 cm trên bản đồ ứng với bao nhiêu km thực tế?", "50 km", "5 km", "500 km", "0,5 km"], ["Bản đồ tỉ lệ càng lớn thì…", "Mức độ chi tiết càng cao", "Càng ít chi tiết", "Càng ít chữ", "Không có kí hiệu"], ["Trên bản đồ, nếu không có mũi tên chỉ hướng thì đầu trên của kinh tuyến chỉ hướng nào?", "Hướng Bắc", "Hướng Nam", "Hướng Đông", "Hướng Tây"], ["Kí hiệu bản đồ dùng để làm gì?", "Thể hiện các đối tượng địa lí trên bản đồ", "Trang trí cho đẹp", "Ghi tên người vẽ", "Đánh số trang"], ["Đường đồng mức trên bản đồ là đường nối những điểm có cùng…", "Độ cao", "Nhiệt độ", "Lượng mưa", "Dân số"], ["Hướng ngược với hướng Đông là hướng nào?", "Tây", "Bắc", "Nam", "Đông Bắc"], ["Hướng nằm giữa Bắc và Đông gọi là gì?", "Đông Bắc", "Tây Bắc", "Đông Nam", "Tây Nam"], ["Lược đồ trí nhớ là gì?", "Hình vẽ đơn giản về một nơi theo hiểu biết của mình", "Bản đồ vệ tinh", "Ảnh chụp", "Quả Địa Cầu"], ["Trái Đất là hành tinh thứ mấy tính từ Mặt Trời?", "Thứ ba", "Thứ nhất", "Thứ năm", "Thứ hai"], ["Trái Đất có dạng hình gì?", "Hình cầu", "Hình vuông", "Hình đĩa phẳng", "Hình trụ"], ["Bán kính Trái Đất tại Xích đạo khoảng bao nhiêu?", "Khoảng 6 378 km", "Khoảng 637 km", "Khoảng 63 780 km", "Khoảng 1 000 km"], ["Trái Đất tự quay quanh trục theo hướng nào?", "Từ Tây sang Đông", "Từ Đông sang Tây", "Từ Bắc xuống Nam", "Từ Nam lên Bắc"], ["Trái Đất tự quay một vòng quanh trục hết bao lâu?", "Khoảng 24 giờ", "Khoảng 12 giờ", "365 ngày", "Một tháng"], ["Hệ quả của sự tự quay quanh trục của Trái Đất là…", "Ngày đêm luân phiên", "Các mùa trong năm", "Động đất", "Núi lửa"], ["Bề mặt Trái Đất được chia thành bao nhiêu khu vực giờ?", "24 khu vực giờ", "12 khu vực giờ", "36 khu vực giờ", "7 khu vực giờ"], ["Việt Nam nằm ở khu vực giờ số mấy?", "Số 7", "Số 0", "Số 12", "Số 9"], ["Khi ở Luân Đôn (khu vực giờ số 0) là 12 giờ thì ở Hà Nội là mấy giờ?", "19 giờ", "5 giờ", "12 giờ", "7 giờ"], ["Trái Đất chuyển động một vòng quanh Mặt Trời hết bao lâu?", "Khoảng 365 ngày 6 giờ", "24 giờ", "30 ngày", "100 ngày"], ["Trục Trái Đất nghiêng một góc bao nhiêu so với mặt phẳng quỹ đạo?", "66°33′", "90°", "45°", "30°"], ["Hệ quả của chuyển động quanh Mặt Trời là…", "Các mùa trong năm", "Ngày đêm luân phiên", "Thủy triều", "Gió mùa ngay lập tức"], ["Ngày Hạ chí (khoảng 22/6), bán cầu Bắc có…", "Ngày dài nhất, đêm ngắn nhất", "Đêm dài nhất", "Ngày đêm bằng nhau", "Không có ban ngày"], ["Vào ngày Xuân phân và Thu phân, khắp nơi trên Trái Đất có…", "Ngày và đêm dài bằng nhau", "Ngày dài hơn đêm", "Đêm dài hơn ngày", "Toàn đêm"], ["Hành tinh nào gần Mặt Trời nhất?", "Sao Thủy", "Sao Kim", "Trái Đất", "Sao Mộc"], ["Cấu tạo bên trong Trái Đất gồm mấy lớp chính?", "3 lớp: vỏ, man-ti, nhân", "2 lớp", "5 lớp", "1 lớp"], ["Lớp vỏ Trái Đất dày khoảng bao nhiêu?", "Từ 5 đến 70 km", "Khoảng 3 000 km", "Khoảng 1 km", "Khoảng 6 000 km"], ["Lớp nào của Trái Đất có nhiệt độ cao nhất?", "Nhân Trái Đất", "Vỏ Trái Đất", "Man-ti trên", "Khí quyển"], ["Con người sinh sống trên lớp nào của Trái Đất?", "Vỏ Trái Đất", "Man-ti", "Nhân ngoài", "Nhân trong"], ["Vỏ Trái Đất được cấu tạo bởi các…", "Mảng kiến tạo", "Đám mây", "Dòng sông", "Khối băng"], ["Núi lửa là hiện tượng gì?", "Mác-ma phun trào lên bề mặt", "Gió thổi mạnh", "Mưa đá", "Nước biển dâng"], ["Thang đo nào thường dùng để đo độ lớn của động đất?", "Thang Rích-te", "Thang Bô-pho", "Thang nhiệt độ", "Thước mét"], ["Khi có động đất, nếu đang ở trong lớp học, em nên…", "Chui xuống gầm bàn, che đầu", "Chạy ra cầu thang máy", "Đứng gần cửa kính", "Nhảy qua cửa sổ"], ["Hiện tượng động đất và núi lửa thường xảy ra ở đâu?", "Nơi tiếp xúc giữa các mảng kiến tạo", "Giữa sa mạc rộng lớn", "Trên mọi cánh đồng", "Ở các hồ nước ngọt"], ["Núi là dạng địa hình có độ cao so với mực nước biển từ bao nhiêu trở lên?", "Từ 500 m trở lên", "Từ 50 m", "Từ 100 m", "Từ 5 000 m"], ["Đồng bằng thường có độ cao tuyệt đối…", "Dưới 200 m", "Trên 1 000 m", "Trên 500 m", "Đúng 500 m"], ["Cao nguyên khác đồng bằng ở điểm nào?", "Có độ cao trên 500 m, sườn dốc", "Thấp hơn mực nước biển", "Luôn ngập nước", "Không có thực vật"], ["Đỉnh núi cao nhất Việt Nam là…", "Phan-xi-păng", "Bà Đen", "Lang Biang", "Tây Côn Lĩnh"], ["Khoáng sản là gì?", "Khoáng vật và đá có ích được con người khai thác", "Tất cả các loại cây", "Nước mưa", "Không khí"], ["Than đá, dầu mỏ thuộc nhóm khoáng sản nào?", "Năng lượng (nhiên liệu)", "Kim loại", "Phi kim loại", "Vật liệu xây dựng"], ["Thành phần khí chiếm tỉ lệ lớn nhất trong không khí là…", "Khí ni-tơ (khoảng 78%)", "Khí ô-xi", "Hơi nước", "Khí các-bô-níc"], ["Khí ô-xi chiếm khoảng bao nhiêu phần trăm không khí?", "Khoảng 21%", "Khoảng 78%", "Khoảng 1%", "Khoảng 50%"], ["Tầng khí quyển gần mặt đất nhất là…", "Tầng đối lưu", "Tầng bình lưu", "Các tầng cao", "Tầng ô-dôn ở trên cùng"], ["Các hiện tượng mây, mưa, sấm sét xảy ra chủ yếu ở tầng nào?", "Tầng đối lưu", "Tầng bình lưu", "Tầng điện li", "Ngoài vũ trụ"], ["Lớp ô-dôn có tác dụng gì?", "Ngăn cản tia tử ngoại có hại", "Tạo ra mưa", "Làm nóng Trái Đất", "Tạo ra gió"], ["Dụng cụ dùng để đo nhiệt độ không khí là…", "Nhiệt kế", "Khí áp kế", "Vũ kế", "Ẩm kế"], ["Dụng cụ đo lượng mưa là…", "Vũ kế", "Nhiệt kế", "Khí áp kế", "La bàn"], ["Càng lên cao, nhiệt độ không khí thường…", "Càng giảm", "Càng tăng", "Không đổi", "Bằng 0°C"], ["Gió là sự chuyển động của không khí từ nơi…", "Khí áp cao về nơi khí áp thấp", "Khí áp thấp về nơi khí áp cao", "Lạnh lên núi", "Biển lên trời"], ["Gió thổi thường xuyên từ áp cao chí tuyến về Xích đạo gọi là gì?", "Gió Tín phong (Mậu dịch)", "Gió Tây ôn đới", "Gió Đông cực", "Gió mùa"], ["Trên Trái Đất có mấy đới khí hậu chính (tính cả hai bán cầu)?", "5 đới: 1 nhiệt đới, 2 ôn đới, 2 hàn đới", "3 đới", "7 đới", "2 đới"], ["Đới khí hậu có nhiệt độ cao quanh năm là…", "Nhiệt đới", "Ôn đới", "Hàn đới", "Cận cực"], ["Việt Nam nằm chủ yếu trong đới khí hậu nào?", "Nhiệt đới", "Ôn đới", "Hàn đới", "Cận cực"], ["Biến đổi khí hậu có biểu hiện nào sau đây?", "Nhiệt độ trung bình tăng, thiên tai nhiều hơn", "Trái Đất ngừng quay", "Mặt Trời tắt", "Hết hoàn toàn mưa"], ["Việc làm nào góp phần giảm biến đổi khí hậu?", "Trồng cây, tiết kiệm điện", "Đốt rác bừa bãi", "Chặt phá rừng", "Dùng nhiều túi ni-lông"], ["Nước mặn chiếm khoảng bao nhiêu phần trăm lượng nước trên Trái Đất?", "Khoảng 97,5%", "Khoảng 50%", "Khoảng 10%", "Khoảng 2,5%"], ["Phần lớn nước ngọt trên Trái Đất tồn tại ở dạng nào?", "Băng (băng hà)", "Nước sông", "Nước hồ", "Hơi nước"], ["Đại dương nào có diện tích lớn nhất?", "Thái Bình Dương", "Đại Tây Dương", "Ấn Độ Dương", "Bắc Băng Dương"], ["Đại dương nằm giữa châu Mỹ và châu Âu, châu Phi là…", "Đại Tây Dương", "Thái Bình Dương", "Ấn Độ Dương", "Bắc Băng Dương"], ["Đại dương nhỏ nhất là…", "Bắc Băng Dương", "Thái Bình Dương", "Ấn Độ Dương", "Đại Tây Dương"], ["Nguyên nhân chính sinh ra sóng biển là…", "Gió", "Mặt Trăng", "Động vật biển", "Tàu thuyền"], ["Thủy triều sinh ra chủ yếu do sức hút của…", "Mặt Trăng và Mặt Trời", "Gió mùa", "Núi lửa", "Cá voi"], ["Dòng biển là gì?", "Dòng nước chảy thành dòng trong biển và đại dương", "Sóng lớn", "Mưa trên biển", "Nước sông đổ ra biển"], ["Lưu vực sông là gì?", "Vùng đất cung cấp nước thường xuyên cho sông", "Cửa sông", "Một khúc sông", "Đáy sông"], ["Hai con sông lớn ở nước ta là…", "Sông Hồng và sông Mê Công (Cửu Long)", "Sông Nin và sông Hằng", "Sông Thames và sông Seine", "Hoàng Hà và Trường Giang"], ["Nước ngầm là gì?", "Nước nằm trong các lớp đất đá dưới mặt đất", "Nước trong sông", "Nước biển", "Nước mưa trên mái nhà"], ["Hồ Ba Bể (Bắc Kạn) là loại hồ gì?", "Hồ tự nhiên", "Hồ nhân tạo", "Hồ nước mặn", "Hồ băng"], ["Hồ Hòa Bình là hồ…", "Nhân tạo (hồ thủy điện)", "Tự nhiên trên núi lửa", "Nước mặn", "Băng hà"], ["Độ muối trung bình của nước biển và đại dương khoảng…", "35‰", "3‰", "350‰", "0‰"], ["Vì sao cần sử dụng tiết kiệm nước ngọt?", "Vì nước ngọt chỉ chiếm phần nhỏ và đang bị ô nhiễm", "Vì nước ngọt quá nhiều", "Vì nước ngọt không cần thiết", "Vì nước biển uống được"], ["Đất gồm những thành phần chính nào?", "Khoáng, chất hữu cơ, nước, không khí", "Chỉ có cát", "Chỉ có nước", "Chỉ có đá"], ["Thành phần nào làm cho đất có màu sẫm, tơi xốp, màu mỡ?", "Chất hữu cơ (mùn)", "Sỏi đá", "Kim loại", "Muối"], ["Rừng nhiệt đới thường phân bố ở đâu?", "Khu vực từ Xích đạo đến hai chí tuyến", "Vùng cực", "Ôn đới lạnh", "Sa mạc"], ["Đặc điểm của rừng mưa nhiệt đới là…", "Nhiều tầng, rất đa dạng sinh vật", "Chỉ có một loài cây", "Không có động vật", "Phủ băng quanh năm"], ["Động vật nào thích nghi với môi trường đới lạnh?", "Gấu trắng, chim cánh cụt", "Lạc đà", "Voi châu Phi", "Hươu cao cổ"], ["Lạc đà thích nghi tốt với môi trường nào?", "Hoang mạc", "Rừng mưa nhiệt đới", "Vùng cực", "Biển sâu"], ["Bảo vệ rừng có ý nghĩa gì?", "Giữ đất, điều hòa khí hậu, bảo vệ sinh vật", "Không có ý nghĩa", "Làm Trái Đất nóng lên", "Gây lũ lụt"], ["Vườn quốc gia Cúc Phương thuộc tỉnh nào?", "Ninh Bình", "Lâm Đồng", "Quảng Bình", "Kiên Giang"], ["Dân số thế giới hiện nay khoảng bao nhiêu người?", "Hơn 8 tỉ người", "Khoảng 1 tỉ người", "Khoảng 100 triệu người", "Khoảng 50 tỉ người"], ["Châu lục đông dân nhất thế giới là…", "Châu Á", "Châu Âu", "Châu Phi", "Châu Đại Dương"], ["Dân cư thường tập trung đông ở đâu?", "Đồng bằng, ven biển, nơi có điều kiện thuận lợi", "Vùng núi cao hiểm trở", "Hoang mạc", "Vùng cực"], ["Thành phố nào sau đây là thủ đô của Việt Nam?", "Hà Nội", "Thành phố Hồ Chí Minh", "Đà Nẵng", "Hải Phòng"], ["Châu lục có diện tích lớn nhất là…", "Châu Á", "Châu Phi", "Châu Mỹ", "Châu Âu"], ["Việt Nam nằm ở khu vực nào của châu Á?", "Đông Nam Á", "Tây Á", "Bắc Á", "Trung Á"], ["Biển nào nằm ở phía đông Việt Nam?", "Biển Đông", "Biển Đỏ", "Biển Đen", "Biển Bắc"], ["Quần đảo Hoàng Sa và Trường Sa thuộc chủ quyền của nước nào?", "Việt Nam", "Thái Lan", "Lào", "Cam-pu-chia"], ["Hành động nào giúp bảo vệ môi trường?", "Phân loại rác, hạn chế đồ nhựa dùng một lần", "Xả rác xuống sông", "Đốt rừng làm rẫy", "Săn bắt động vật hoang dã"], ["Quả Địa Cầu là gì?", "Mô hình thu nhỏ của Trái Đất", "Một hành tinh khác", "Bản đồ phẳng", "Ảnh vệ tinh"], ["Vòng cực Bắc nằm ở vĩ độ khoảng bao nhiêu?", "66°33′B", "23°27′B", "0°", "90°B"], ["Chí tuyến Bắc nằm ở vĩ độ khoảng bao nhiêu?", "23°27′B", "66°33′B", "45°B", "10°B"], ["Mảng kiến tạo di chuyển với tốc độ khoảng…", "Vài cm mỗi năm", "Vài km mỗi giờ", "Vài mét mỗi ngày", "Không bao giờ di chuyển"], ["Quá trình phong hóa làm cho đá…", "Bị phá hủy, vỡ vụn", "Cứng hơn", "Biến thành kim loại", "Bay hơi"], ["Khí hậu khác thời tiết ở chỗ khí hậu là…", "Tình trạng thời tiết lặp lại nhiều năm ở một nơi", "Thời tiết trong một ngày", "Chỉ có mưa", "Chỉ có gió"], ["Hiện tượng nào là thiên tai liên quan đến nước?", "Lũ lụt", "Cầu vồng", "Mặt Trời mọc", "Trăng tròn"], ["Con người khai thác thiên nhiên cần đảm bảo điều gì?", "Khai thác hợp lí, bảo vệ để phát triển bền vững", "Khai thác càng nhiều càng tốt", "Không cần quan tâm môi trường", "Phá hết rừng để trồng nhà"]], "ai": [["Muốn AI thêm tính năng mà không làm hỏng web cũ, câu lệnh nên có:", "Giữ nguyên trang web, chỉ thêm…", "Làm lại web cho đẹp", "Xóa phần cũ đi", "Viết web mới"], ["Phần “Bạn là lập trình viên web” trong câu lệnh gọi là:", "Vai trò", "Định dạng", "Tiêu chí", "Bối cảnh"], ["“Trình bày thành bảng 3 cột” thuộc phần nào của câu lệnh?", "Định dạng", "Vai trò", "Bối cảnh", "Nhiệm vụ"], ["“Mình là học sinh lớp 6, đã có web quán ăn” là phần:", "Bối cảnh", "Tiêu chí", "Vai trò", "Định dạng"], ["“Không ghi số điện thoại, chữ to dễ đọc” là phần:", "Tiêu chí", "Nhiệm vụ", "Vai trò", "Bối cảnh"], ["AI trả code bị cắt giữa chừng, em nên gõ:", "Viết tiếp phần còn thiếu", "Sai rồi", "Tắt máy", "Làm web khác"], ["AI viết xong code, việc đầu tiên nên làm là:", "Chạy thử từng tính năng", "Nộp ngay", "Đăng lên mạng", "Xóa câu lệnh"], ["Câu lệnh nào RÕ RÀNG nhất?", "Thêm nút cam “Đặt món” dưới mỗi món", "Làm web đẹp hơn", "Thêm gì hay hay", "Sửa web đi"], ["Câu trả lời của AI thì:", "Có thể sai, cần kiểm tra", "Luôn đúng 100%", "Không bao giờ lỗi", "Chỉ sai khi mất mạng"], ["Nhờ AI sửa lỗi, em nên gửi kèm:", "Mô tả lỗi + đoạn code lỗi", "Chỉ chữ “lỗi rồi”", "Ảnh selfie", "Mật khẩu"], ["Thẻ HTML dùng để chèn ảnh là:", "<img>", "<a>", "<p>", "<h1>"], ["Thẻ HTML tạo đường link là:", "<a>", "<img>", "<li>", "<div>"], ["Thẻ tiêu đề LỚN nhất là:", "<h1>", "<h6>", "<p>", "<title>"], ["Thẻ <p> dùng để viết:", "Đoạn văn", "Ảnh", "Nút bấm", "Bảng"], ["Thẻ tạo nút bấm là:", "<button>", "<b>", "<br>", "<body>"], ["Thẻ <b>…</b> làm chữ:", "In đậm", "In nghiêng", "Gạch chân", "Biến mất"], ["Thẻ <br> dùng để:", "Xuống dòng", "In đậm", "Chèn ảnh", "Tạo link"], ["Thuộc tính alt của ảnh dùng để:", "Mô tả ảnh bằng chữ", "Đổi màu ảnh", "Phóng to ảnh", "Xóa ảnh"], ["Ảnh không hiện, lỗi hay gặp nhất là:", "Sai tên tệp ảnh", "Màn hình bẩn", "Thiếu thẻ h1", "Chữ quá to"], ["Tệp trang web thường có đuôi:", ".html", ".mp3", ".docx", ".exe"], ["Thẻ <ul> và <li> dùng để tạo:", "Danh sách", "Ảnh", "Video", "Nút bấm"], ["CSS dùng để:", "Trang trí giao diện web", "Tính toán", "Lưu mật khẩu", "Gửi email"], ["Thuộc tính CSS đổi màu chữ là:", "color", "colour", "font", "size"], ["Thuộc tính CSS đổi màu nền là:", "background", "color", "border", "margin"], ["Thuộc tính CSS đổi cỡ chữ là:", "font-size", "text-big", "size", "zoom"], ["“margin: 10” chưa chạy vì thiếu:", "Đơn vị px", "Dấu chấm than", "Màu sắc", "Thẻ h1"], ["Thuộc tính CSS bo tròn góc là:", "border-radius", "round", "corner", "circle"], ["CSS thường đặt trong thẻ:", "<style>", "<script>", "<img>", "<a>"], ["JavaScript giúp trang web:", "Có tương tác, xử lý khi bấm", "Có màu đẹp hơn", "Có nhiều chữ hơn", "Tắt máy tính"], ["JavaScript thường đặt trong thẻ:", "<script>", "<style>", "<p>", "<head1>"], ["Bấm nút không chạy vì onclick gọi sai:", "Tên hàm", "Màu nút", "Cỡ chữ", "Tên ảnh"], ["let gia = \"35000\"; dấu ngoặc kép làm máy hiểu là:", "Chữ (chuỗi)", "Số", "Ảnh", "Màu"], ["\"35000\" + 15000 cho ra kết quả:", "3500015000", "50000", "20000", "Lỗi tắt máy"], ["Lệnh alert(\"Xin chào\") sẽ:", "Hiện hộp thông báo", "Xóa trang", "Đổi màu nền", "Phát nhạc"], ["getElementById(\"tong\") tìm phần tử có:", "id là tong", "class là tong", "màu tong", "ảnh tong"], ["2 gà rán giá 35.000đ/miếng, tổng là:", "70.000đ", "35.000đ", "37.000đ", "60.000đ"], ["Đơn 200.000đ giảm 10% thì còn:", "180.000đ", "190.000đ", "100.000đ", "210.000đ"], ["Ví có 500.000đ, trả 350.000đ thì còn:", "150.000đ", "250.000đ", "850.000đ", "100.000đ"], ["3 cốc trà sữa 30.000đ/cốc, tổng là:", "90.000đ", "33.000đ", "60.000đ", "120.000đ"], ["20% của 100.000đ là:", "20.000đ", "2.000đ", "80.000đ", "200.000đ"], ["Tin nhắn “Trúng iPhone, gửi mã OTP” – em nên:", "Không gửi, báo người lớn", "Gửi mã ngay", "Bấm link", "Chuyển cho bạn"], ["Mật khẩu nào MẠNH nhất?", "Gio!Ran_2026#Bong", "123456", "bong2014", "matkhau"], ["Mục “Về tác giả” nên ghi:", "Biệt danh, lớp, sở thích", "Địa chỉ nhà", "Số điện thoại", "Mật khẩu"], ["Thông tin nào KHÔNG được đăng lên web?", "Số điện thoại của mẹ", "Sở thích vẽ tranh", "Học sinh lớp 6", "Món ăn yêu thích"], ["Dùng ảnh do AI tạo trên web, nên:", "Ghi chú “Ảnh tạo bằng AI”", "Nói là tự chụp", "Không ghi gì", "Xóa ảnh khác"], ["Bạn thân xin mượn mật khẩu game, em nên:", "Không cho mượn", "Cho mượn luôn", "Cho mượn 1 tuần", "Đăng lên nhóm lớp"], ["Người lạ trên game hẹn gặp ngoài đời, em nên:", "Từ chối, kể với bố mẹ", "Đi gặp một mình", "Gửi ảnh trước", "Cho địa chỉ nhà"], ["Thấy video lạ có thể do AI làm giả, em nên:", "Kiểm tra nguồn tin", "Chia sẻ ngay", "Tin luôn", "Bình luận chê"], ["Quy tắc an toàn khi gặp tin lạ:", "Dừng – Kiểm – Hỏi", "Bấm – Gửi – Quên", "Chạy – Trốn – Im", "Like – Share – Đi"], ["Máy học (AI) học từ:", "Dữ liệu ví dụ", "Phép màu", "Pin điện thoại", "Màu màn hình"], ["Muốn máy phân biệt mèo và chó, cần chuẩn bị:", "Nhiều ảnh mèo và chó", "Máy thật mạnh", "Tên thật hay", "Một con mèo"], ["Máy báo “Lon 95%” nghĩa là:", "Khá chắc là lon, vẫn có thể sai", "Chắc 100% là lon", "95% lon tái chế", "Học xong 95%"], ["Máy chỉ học ảnh chó vàng, gặp chó đen nhận sai vì:", "Dữ liệu thiếu đa dạng", "Máy ghét chó đen", "Camera hỏng", "Trời tối"], ["Bấm “Train” trong Teachable Machine là:", "Cho máy học", "Xóa dữ liệu", "Tải ảnh mạng", "Tắt máy"], ["Thứ nào CÓ dùng AI?", "Mở khóa bằng khuôn mặt", "Đèn pin công tắc", "Cái kéo", "Thước kẻ"], ["Chatbot trả lời tự tin nhưng sai gọi là:", "AI “bịa” (ảo giác)", "AI hết pin", "AI ngủ", "AI bị cảm"], ["Kiểm tra mô hình AI nên dùng ảnh:", "Mới, máy chưa thấy", "Đã dùng để dạy", "Toàn màu đen", "Không cần ảnh"], ["Thứ nào CÓ dùng AI?", "Gợi ý video YouTube", "Quạt điện số 3", "Ấm siêu tốc", "Bút bi"], ["Thêm lớp “Không có gì” cho mô hình giúp:", "Máy biết khi không có vật", "Máy chạy nhanh", "Ảnh đẹp hơn", "Tốn pin hơn"], ["Lệnh delay(1000) chờ:", "1 giây", "1000 giây", "1 phút", "10 giây"], ["Lệnh delay(500) chờ:", "Nửa giây", "500 giây", "5 giây", "5 phút"], ["digitalWrite(13, HIGH) có nghĩa là:", "Bật chân 13", "Tắt chân 13", "Đọc chân 13", "Chờ 13 giây"], ["digitalWrite(13, LOW) có nghĩa là:", "Tắt chân 13", "Bật chân 13", "Đọc chân 13", "Chờ 13 giây"], ["Đèn LED cần mắc thêm gì để không cháy?", "Điện trở", "Loa", "Thêm LED", "Nút bấm"], ["Cảm biến ánh sáng nối vào chân:", "A0 (analog)", "Chân nguồn 5V", "Chân GND", "Cổng USB"], ["Đèn tự bật khi TRỜI tối, điều kiện đúng là:", "anhSang < NGUONG", "anhSang > NGUONG", "anhSang = 0", "delay(1000)"], ["analogRead(A0) dùng để:", "Đọc giá trị cảm biến", "Bật đèn", "Chờ", "Phát nhạc"], ["Xem giá trị cảm biến trong Tinkercad dùng:", "Serial Monitor", "Paint", "Word", "Máy ảnh"], ["Hàm lặp đi lặp lại mãi trong Arduino là:", "loop()", "setup()", "start()", "end()"], ["Hàm chạy MỘT lần khi bật Arduino là:", "setup()", "loop()", "delay()", "repeat()"], ["Đèn nhấp nháy cần trong loop():", "Bật – chờ – tắt – chờ", "Chỉ bật", "Chỉ tắt", "Chỉ chờ"], ["Trí tuệ nhân tạo (AI) là gì?", "Khả năng máy móc thực hiện việc cần trí thông minh như học, nhận biết", "Một loại robot luôn có hình người", "Một trò chơi điện tử", "Một loại pin"], ["“Dữ liệu huấn luyện” là gì?", "Các ví dụ dùng để dạy cho mô hình AI", "Phần mềm diệt virus", "Mật khẩu máy tính", "Dây điện"], ["Chatbot là gì?", "Chương trình có thể trò chuyện với con người", "Robot hút bụi", "Máy in 3D", "Bàn phím không dây"], ["Nhận diện khuôn mặt là ví dụ của lĩnh vực AI nào?", "Thị giác máy tính", "Xử lí âm thanh", "Robot công nghiệp", "In ấn"], ["Trợ lí giọng nói hiểu lời nói nhờ công nghệ gì?", "Nhận dạng giọng nói", "Máy ảnh", "Bóng đèn", "Ổ cứng"], ["Khi AI tạo ảnh từ câu lệnh, ta gọi là gì?", "AI tạo sinh", "AI điều khiển xe", "AI chơi cờ", "AI tính tiền"], ["Câu nào đúng về AI?", "AI có thể sai, con người cần kiểm tra lại", "AI luôn đúng tuyệt đối", "AI có cảm xúc như người", "AI không cần dữ liệu"], ["“Thiên kiến” (bias) trong AI là gì?", "Mô hình đối xử không công bằng do dữ liệu lệch", "AI chạy quá nhanh", "AI hết pin", "AI bị rơi"], ["Vì sao không nên gửi ảnh, thông tin cá nhân cho chatbot lạ?", "Vì thông tin có thể bị lưu lại, lộ ra ngoài", "Vì chatbot sẽ buồn", "Vì ảnh sẽ đẹp hơn", "Vì máy sẽ chạy chậm"], ["Deepfake là gì?", "Video, giọng nói giả được tạo bằng AI", "Một loại game", "Một loại virus máy tính", "Máy quay dưới nước"], ["Khi dùng AI làm bài tập, cách đúng là…", "Dùng để học, hiểu bài rồi tự làm", "Chép nguyên văn nộp bài", "Nhờ AI làm hết", "Không cần đọc lại"], ["“Câu lệnh” (prompt) là gì?", "Lời yêu cầu ta gửi cho AI", "Một loại dây cáp", "Tên một con robot", "Mật khẩu Wi-Fi"], ["Teachable Machine là công cụ của hãng nào?", "Google", "Apple", "Samsung", "Sony"], ["Trong Teachable Machine, mỗi “lớp” (class) là gì?", "Một nhóm đối tượng mà máy cần phân biệt", "Một lớp học thật", "Một bài kiểm tra", "Một màu sắc"], ["Xe tự lái dùng AI để làm gì?", "Nhận biết đường, biển báo, người đi bộ", "Phát nhạc", "Đổ xăng", "Rửa xe"], ["AI gợi ý video trên YouTube dựa vào gì?", "Lịch sử xem và sở thích của người dùng", "Màu áo của người dùng", "Giờ đi ngủ", "Cân nặng"], ["Máy học (Machine Learning) là gì?", "Cách để máy tự tìm quy luật từ dữ liệu", "Máy học bài trên lớp", "Robot đi học", "Máy in sách giáo khoa"], ["Robot hút bụi tự tránh vật cản nhờ…", "Cảm biến và chương trình điều khiển", "Phép thuật", "Người điều khiển từ xa luôn luôn", "Nam châm"], ["Điều gì quan trọng nhất khi đánh giá một câu trả lời của AI?", "Kiểm tra nguồn tin đáng tin cậy", "Câu trả lời dài", "Có nhiều biểu tượng cảm xúc", "Trả lời nhanh"], ["Học sinh dưới 13 tuổi nên dùng các công cụ AI như thế nào?", "Có bố mẹ hoặc thầy cô hướng dẫn", "Tự đăng kí bằng thông tin giả", "Dùng thoải mái không cần ai", "Cho bạn bè mượn tài khoản"], ["Mô hình nhận dạng chữ viết tay cần loại dữ liệu nào?", "Nhiều ảnh chữ viết tay khác nhau", "Âm thanh tiếng chim", "Nhiệt độ phòng", "Bản đồ"], ["AI có thể giúp nông dân như thế nào?", "Phát hiện sâu bệnh qua ảnh lá cây", "Thay đất trồng", "Làm mưa nhân tạo ngay", "Tạo ra hạt giống từ không khí"], ["Ảnh do AI tạo ra khi đăng lên mạng nên…", "Ghi rõ là ảnh tạo bằng AI", "Nói là ảnh thật", "Giấu đi nguồn gốc", "Gắn tên bạn khác"], ["Khi AI dịch văn bản, việc nên làm là…", "Đọc lại và sửa những chỗ chưa đúng", "Tin hoàn toàn", "Không cần đọc", "Xóa bản gốc"], ["Từ nào chỉ máy móc tự động thực hiện công việc theo chương trình?", "Robot", "Bút chì", "Cục tẩy", "Sách"], ["AI trong điện thoại giúp chụp ảnh đẹp hơn bằng cách…", "Tự nhận biết cảnh và điều chỉnh ánh sáng", "Thay ống kính", "Tăng dung lượng pin", "Đổi màu vỏ máy"], ["“Mô hình” trong AI là gì?", "Kết quả sau khi máy học từ dữ liệu, dùng để dự đoán", "Đồ chơi mô hình", "Người mẫu", "Bản vẽ nhà"], ["Vì sao cần dữ liệu đa dạng khi dạy AI?", "Để AI nhận đúng trong nhiều tình huống khác nhau", "Để tốn bộ nhớ", "Để AI chậm lại", "Không cần thiết"], ["AI chơi cờ vua giỏi vì…", "Học và tính toán từ rất nhiều ván cờ", "Biết đọc suy nghĩ đối thủ", "Gian lận", "May mắn"]]};
+
+/* ================== TIỆN ÍCH ================== */
+const $ = (id) => document.getElementById(id);
+const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
+const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
+const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
+let amBat = true, am = null;
+function keu(loai) {
+  if (!amBat) return;
+  try {
+    am = am || new (window.AudioContext || window.webkitAudioContext)();
+    const cfg = { chem: [[1100, .08, "triangle", .06], [500, .1, "triangle", .05]], len: [[523, .08, "triangle", .07], [784, .08, "triangle", .07], [1047, .18, "triangle", .07]], dung: [[523, .1, "triangle", .07], [784, .2, "triangle", .07]], sai: [[220, .2, "sawtooth", .06]], thang: [[523, .12, "triangle", .08], [659, .12, "triangle", .08], [784, .12, "triangle", .08], [1047, .4, "triangle", .08]], thua: [[392, .2, "triangle", .07], [330, .2, "triangle", .07], [262, .4, "triangle", .07]], tic: [[880, .05, "square", .03]] }[loai];
+    cfg.forEach(([f, d, ty, v], i) => { const o = am.createOscillator(), g = am.createGain(), t0 = am.currentTime + i * .1; o.type = ty; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .05); o.connect(g); g.connect(am.destination); o.start(t0); o.stop(t0 + d + .06); });
+  } catch (e) {}
+}
+$("nut-am").onclick = () => { amBat = !amBat; $("nut-am").textContent = amBat ? "🔊" : "🔇"; };
+
+/* ================== KÊNH DỮ LIỆU: Firebase hoặc chế độ thử trên 1 máy (?thu=1) ================== */
+let LECH_GIO = 0;   // chênh lệch đồng hồ máy này so với máy chủ Firebase
+const gioChung = () => Date.now() + LECH_GIO;
+class KenhFirebase {
+  constructor(cfg) { if (!firebase.apps.length) firebase.initializeApp(cfg); this.db = firebase.database(); this.db.ref(".info/serverTimeOffset").on("value", (s) => { LECH_GIO = s.val() || 0; }); }
+  ghi(p, v) { return this.db.ref(p).set(v); }
+  capNhat(p, o) { return this.db.ref(p).update(o); }
+  async doc(p) { return (await this.db.ref(p).get()).val(); }
+  async taoMoi(p, v) { const r = await this.db.ref(p).transaction((cu) => (cu === null ? v : undefined)); return r.committed; }
+  nghe(p, cb) { const r = this.db.ref(p), f = (s) => cb(s.val()); r.on("value", f); return () => r.off("value", f); }
+  khiRoi(p, v) { const d = this.db.ref(p).onDisconnect(); return v === null ? d.remove() : d.set(v); }
+  ketNoi(cb) { this.db.ref(".info/connected").on("value", (s) => cb(!!s.val())); }
+}
+class KenhThu {
+  constructor() { this.ds = []; addEventListener("storage", (e) => { if (e.key === "dk-thu") this.phat(); }); }
+  cay() { try { return JSON.parse(localStorage.getItem("dk-thu") || "{}"); } catch (e) { return {}; } }
+  luu(c) { localStorage.setItem("dk-thu", JSON.stringify(c)); this.phat(); }
+  lay(c, p) { return p.split("/").reduce((o, k) => (o && o[k] !== undefined ? o[k] : null), c); }
+  dat(c, p, v) { const ks = p.split("/"); let o = c; for (let i = 0; i < ks.length - 1; i++) { if (!o[ks[i]] || typeof o[ks[i]] !== "object") o[ks[i]] = {}; o = o[ks[i]]; } if (v === null || v === undefined) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = JSON.parse(JSON.stringify(v)); }
+  async ghi(p, v) { const c = this.cay(); this.dat(c, p, v); this.luu(c); }
+  async capNhat(p, o) { const c = this.cay(); for (const [k, v] of Object.entries(o)) this.dat(c, p + "/" + k, v); this.luu(c); }
+  async doc(p) { return this.lay(this.cay(), p); }
+  async taoMoi(p, v) { const c = this.cay(); if (this.lay(c, p)) return false; this.dat(c, p, v); this.luu(c); return true; }
+  nghe(p, cb) { const l = { p, cb, cu: undefined }; this.ds.push(l); setTimeout(() => this.goi(l)); return () => { this.ds = this.ds.filter((x) => x !== l); }; }
+  goi(l) { const v = JSON.stringify(this.lay(this.cay(), l.p)); if (v !== l.cu) { l.cu = v; l.cb(JSON.parse(v)); } }
+  phat() { this.ds.slice().forEach((l) => this.goi(l)); }
+  khiRoi() {}
+  ketNoi(cb) { cb(true); }
+}
+// Chế độ 1 người: dữ liệu chỉ nằm trong bộ nhớ của máy này (không cần Internet / Firebase)
+class KenhNoiBo extends KenhThu {
+  constructor() { super(); this.c = {}; }
+  cay() { return JSON.parse(JSON.stringify(this.c)); }
+  luu(c) { this.c = c; this.phat(); }
+}
+let CO_MANG = false, THIEU_THU_VIEN = false;
+function layCauHinh() {
+  if (FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL && !String(FIREBASE_CONFIG.apiKey).startsWith("DAN_")) return FIREBASE_CONFIG;
+  try { const c = JSON.parse(localStorage.getItem("dk-cau-hinh") || "null"); if (c && c.databaseURL) return c; } catch (e) {}
+  return null;
+}
+let KENH = null;
+function khoiTaoKenh() {
+  if (CHE_DO_THU) { KENH = new KenhThu(); return true; }
+  const cfg = layCauHinh(); if (!cfg) return false;
+  if (typeof firebase === "undefined") { THIEU_THU_VIEN = true; return false; }
+  try { KENH = new KenhFirebase(cfg); } catch (e) { alert("Cấu hình Firebase chưa đúng: " + e.message); return false; }
+  KENH.ketNoi((ok) => { $("chip-ket-noi").textContent = ok ? "🟢 Đã kết nối" : "🔴 Mất kết nối"; });
+  return true;
+}
+$("nut-luu-cau-hinh").onclick = () => {
+  let t = $("o-cau-hinh").value.trim(); const m = t.match(/\{[\s\S]*\}/); if (m) t = m[0];
+  let cfg = null; try { cfg = JSON.parse(t); } catch (e) { try { cfg = Function('"use strict";return (' + t + ")")(); } catch (e2) {} }
+  if (!cfg || !cfg.databaseURL) { $("loi-cau-hinh").textContent = "Chưa đọc được cấu hình, hoặc thiếu databaseURL (hãy bật Realtime Database rồi sao chép lại cấu hình)."; return; }
+  localStorage.setItem("dk-cau-hinh", JSON.stringify(cfg)); location.reload();
+};
+
+/* ================== MÔ PHỎNG CUỘC ĐUA – TẤT ĐỊNH ==================
+   Mọi máy chạy cùng một mô phỏng: cùng hạt giống, cùng nhịp 60 bước/giây theo đồng hồ máy chủ,
+   cùng danh sách sự kiện nâng cấp (hẹn trước ~2 giây). Chỉ dùng phép + − × ÷ nên kết quả giống hệt nhau. */
+const SIM_W = 800, SIM_H = 600, BUOC_MS = 1000 / 60, CAP_TOI_DA = 12;
+function rngTD(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const capDan = (cap) => ({ so: Math.min(5, 1 + Math.floor(cap / 2)), dmg: 1 + Math.floor(cap / 3) });
+const hangTau = (cap) => (cap >= 8 ? 2 : cap >= 4 ? 1 : 0);
+const KT_TAU = [15, 21, 27];
+function taoMoPhong(seed, n) {
+  return { tick: 0, rng: rngTD(seed), skXong: 0, id: 1, tSinh: 90, lan: Array.from({ length: n || 2 }, (_, p) => ({ p, x: 400, y: 540, cap: 0, nl: 0, diem: 0, batTu: 0, tBan: 0, ha: 0, va: 0, dan: [], dich: [], hieu: [] })) };
+}
+function buocMoPhong(S, suKien) {
+  S.tick++;
+  while (S.skXong < suKien.length && suKien[S.skXong].tick <= S.tick) {
+    const e = suKien[S.skXong++], L = S.lan[e.p], truoc = hangTau(L.cap);
+    L.nl = Math.min(CAP_TOI_DA * 10, L.nl + 10 * e.so); L.cap = Math.floor(L.nl / 10); L.diem += 50 * e.so;
+    L.hieu.push({ loai: "len", tick: S.tick, cap: L.cap, so: e.so, hangMoi: hangTau(L.cap) > truoc });
+  }
+  // sinh tinh thạch / quái vật – giống hệt nhau ở cả hai làn
+  if (--S.tSinh <= 0) {
+    const r = S.rng, quai = r() < 0.28, x = 30 + Math.floor(r() * 740);
+    const hpMax = quai ? 4 + Math.floor(r() * 5 + S.tick / 2000) : 1 + Math.floor(r() * 5 + S.tick / 2600);
+    const kt = quai ? 20 + Math.floor(hpMax / 3) : 11 + Math.floor(hpMax * 2.2);
+    const vy = quai ? 1 + r() * 0.5 : 0.9 + r() * 0.8, vx = quai ? (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6) : 0, hinh = Math.floor(r() * 1000), id = S.id++;
+    for (const L of S.lan) L.dich.push({ id, quai, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
+    S.tSinh = Math.max(19, 46 - Math.floor(S.tick / 900) * 2) + Math.floor(r() * 12);
+  }
+  for (const L of S.lan) {
+    const cd = capDan(L.cap), kt = KT_TAU[hangTau(L.cap)];
+    // tự lái: bám theo mục tiêu gần nhất phía trước
+    const suc = cd.so * cd.dmg * 2;
+    let muc = null; for (const d of L.dich) if (d.y < L.y - 20 && (d.hp <= suc || d.y < L.y - 260) && (!muc || d.y > muc.y)) muc = d;
+    let tx = muc ? muc.x : 400;
+    // né vật cản quá cứng so với sức đạn hiện tại
+    let nguy = null; for (const d of L.dich) if (d.y < L.y + d.kt + kt + 6 && d.y > L.y - 210 && (d.x - L.x) * (d.x - L.x) < (d.kt + kt + 14) * (d.kt + kt + 14) && (!nguy || d.y > nguy.y)) nguy = d;
+    if (nguy && nguy.hp > suc) { const ben = L.x < nguy.x ? -1 : 1, kc = nguy.kt + kt + 34; tx = nguy.x + ben * kc; if (tx < 20 || tx > SIM_W - 20) tx = nguy.x - ben * kc; }
+    const dx = tx - L.x; L.x += dx > 6 ? 6 : dx < -6 ? -6 : dx; L.x = L.x < 30 ? 30 : L.x > SIM_W - 30 ? SIM_W - 30 : L.x;
+    if (--L.tBan <= 0) { L.tBan = 13; for (let k = 0; k < cd.so; k++) { const lech = k - (cd.so - 1) / 2; L.dan.push({ x: L.x + lech * 9, y: L.y - kt, vx: lech * 0.45, dmg: cd.dmg, het: false, con: 36 }); } }
+    for (const b of L.dan) { b.y -= 8; b.x += b.vx; b.con--; }
+    for (const d of L.dich) { d.y += d.vy; d.x += d.vx; if ((d.x < 20 && d.vx < 0) || (d.x > SIM_W - 20 && d.vx > 0)) d.vx = -d.vx; }
+    for (const b of L.dan) {
+      for (const d of L.dich) {
+        if (d.hp <= 0) continue;
+        const ex = b.x - d.x, ey = b.y - d.y, rr = d.kt + 2 + b.dmg;
+        if (ex * ex + ey * ey < rr * rr) { d.hp -= b.dmg; b.het = true; if (d.hp <= 0) { const dd = d.hpMax * 10; L.diem += dd; L.ha++; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: dd }); } break; }
+      }
+    }
+    L.dan = L.dan.filter((b) => !b.het && b.con > 0 && b.y > -20 && b.x > -10 && b.x < SIM_W + 10);
+    if (L.batTu > 0) L.batTu--;
+    for (const d of L.dich) {
+      if (d.hp <= 0) continue;
+      const ex = L.x - d.x, ey = L.y - d.y, rr = d.kt + kt * 0.7;
+      if (ex * ex + ey * ey < rr * rr) { d.hp = 0; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: 0 }); if (L.batTu <= 0) { L.nl = Math.max(0, L.nl - 5); L.cap = Math.floor(L.nl / 10); L.batTu = 150; L.va++; L.hieu.push({ loai: "va", tick: S.tick }); } }
+    }
+    L.dich = L.dich.filter((d) => d.hp > 0 && d.y < SIM_H + 40);
+    L.hieu = L.hieu.filter((h) => S.tick - h.tick < 75);
+  }
+}
+
+/* ---------- VẼ CUỘC ĐUA ---------- */
+const DUA = { S: null, seed: 0, suKien: [], batDau: 0, tickCuoi: null, raf: 0, ten: ["Đỏ", "Xanh"], n: 2, dangChay: false };
+function suKienTuPhong(sk) { return Object.values(sk || {}).filter(Boolean).sort((a, b) => a.tick - b.tick || a.n - b.n); }
+function capNhatSuKien(sk) {
+  const ds = suKienTuPhong(sk);
+  // nếu nhận sự kiện trễ (đã qua thời điểm) thì chạy lại mô phỏng từ đầu cho đúng
+  if (DUA.S && ds.some((e, k) => k >= DUA.S.skXong && e.tick <= DUA.S.tick)) { DUA.suKien = ds; DUA.S = taoMoPhong(DUA.seed, DUA.n); return; }
+  DUA.suKien = ds;
+}
+function batDauDua(seed, batDau, ten, n) {
+  DUA.n = n || 2; $("cv-dua").classList.toggle("n4", DUA.n > 2); DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
+  if (!DUA.dangChay) { DUA.dangChay = true; DUA.raf = requestAnimationFrame(vongDua); }
+}
+function vongDua() {
+  const S = DUA.S;
+  if (S) {
+    let dich = Math.floor((gioChung() - DUA.batDau) / BUOC_MS); if (dich < 0) dich = 0;
+    if (DUA.tickCuoi !== null && dich > DUA.tickCuoi) dich = DUA.tickCuoi;
+    let n = 0; while (S.tick < dich && n < 4000) { buocMoPhong(S, DUA.suKien); n++; }
+    veDua(S);
+  }
+  DUA.raf = requestAnimationFrame(vongDua);
+}
+/* ---------- VẼ CUỘC ĐUA (chỉ vẽ, không ảnh hưởng mô phỏng) ---------- */
+const MAU_DOI = [
+  { chinh: "#ff5d5d", dam: "#b3201f", sang: "#ffb199", dan: "#ffb347", nen1: "#2a0d24", nen2: "#0b0612", tinhVan: "rgba(255,80,120,.16)", ten: "Đỏ" },
+  { chinh: "#4dabf7", dam: "#1660a8", sang: "#a5d8ff", dan: "#66e3ff", nen1: "#0b1838", nen2: "#04060f", tinhVan: "rgba(70,140,255,.17)", ten: "Xanh" },
+  { chinh: "#51cf66", dam: "#2b8a3e", sang: "#b2f2bb", dan: "#c0eb75", nen1: "#0b2a1a", nen2: "#030c07", tinhVan: "rgba(80,220,120,.15)", ten: "Xanh lá" },
+  { chinh: "#fcc419", dam: "#c48a06", sang: "#ffec99", dan: "#ffe066", nen1: "#2a220b", nen2: "#0c0903", tinhVan: "rgba(255,200,60,.14)", ten: "Vàng" },
+];
+const bamSo = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
+function chuVien(c, chu, x, y, mau, vien, rong) { c.lineJoin = "round"; c.strokeStyle = vien || "rgba(0,0,0,.75)"; c.lineWidth = rong || 4; c.strokeText(chu, x, y); c.fillStyle = mau; c.fillText(chu, x, y); }
+function hcnBo(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+function veTau(c, x, y, s, hang, M, nhay, tick) {
+  const k = [1, 1.3, 1.6][hang] * s;
+  c.save(); c.translate(x, y);
+  // lửa động cơ
+  const dai = (18 + Math.random() * 10) * k;
+  const g = c.createLinearGradient(0, 8 * k, 0, 8 * k + dai); g.addColorStop(0, "rgba(255,255,220,.95)"); g.addColorStop(.35, "rgba(255,170,60,.85)"); g.addColorStop(1, "rgba(255,60,0,0)");
+  c.fillStyle = g; c.beginPath(); c.moveTo(-5 * k, 8 * k); c.quadraticCurveTo(0, 8 * k + dai * 1.1, 5 * k, 8 * k); c.fill();
+  if (hang >= 1) { for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * 13 * k - 3 * k, 10 * k); c.quadraticCurveTo(b * 13 * k, 10 * k + dai * .7, b * 13 * k + 3 * k, 10 * k); c.fill(); } }
+  c.shadowColor = M.chinh; c.shadowBlur = 14 * s;
+  // cánh
+  const gc = c.createLinearGradient(-22 * k, 0, 22 * k, 0); gc.addColorStop(0, M.dam); gc.addColorStop(.5, M.chinh); gc.addColorStop(1, M.dam);
+  c.fillStyle = gc; c.beginPath(); c.moveTo(0, -6 * k); c.lineTo((hang >= 1 ? 24 : 16) * k, 10 * k); c.lineTo((hang >= 1 ? 20 : 12) * k, 13 * k); c.lineTo(0, 8 * k); c.lineTo(-(hang >= 1 ? 20 : 12) * k, 13 * k); c.lineTo(-(hang >= 1 ? 24 : 16) * k, 10 * k); c.closePath(); c.fill();
+  if (hang >= 2) { c.fillStyle = "#ffd43b"; for (const b of [-1, 1]) { hcnBo(c, b * 21 * k - 2 * k, -2 * k, 4 * k, 12 * k, 2 * k); c.fill(); } }
+  // thân
+  const gt = c.createLinearGradient(-7 * k, 0, 7 * k, 0); gt.addColorStop(0, "#d0d7e2"); gt.addColorStop(.5, "#ffffff"); gt.addColorStop(1, "#9aa5b5");
+  c.fillStyle = gt; c.beginPath(); c.moveTo(0, -22 * k); c.bezierCurveTo(7 * k, -12 * k, 7 * k, 6 * k, 5 * k, 12 * k); c.lineTo(-5 * k, 12 * k); c.bezierCurveTo(-7 * k, 6 * k, -7 * k, -12 * k, 0, -22 * k); c.fill();
+  c.shadowBlur = 0;
+  c.fillStyle = M.chinh; c.fillRect(-5 * k, 2 * k, 10 * k, 3 * k);
+  const gk = c.createLinearGradient(0, -14 * k, 0, -4 * k); gk.addColorStop(0, "#e7f5ff"); gk.addColorStop(1, "#1c3d7a");
+  c.fillStyle = gk; c.beginPath(); c.ellipse(0, -9 * k, 3.2 * k, 6 * k, 0, 0, 6.283); c.fill();
+  // khiên khi bị va
+  if (nhay) { c.strokeStyle = `rgba(255,255,255,${.35 + .3 * Math.sin(tick * .5)})`; c.lineWidth = 2 * s; c.beginPath(); c.arc(0, -2 * k, 26 * k, 0, 6.283); c.stroke(); }
+  c.restore();
+}
+function veTinhThach(c, x, y, r, d, tick) {
+  const quay = tick * 0.012 * ((d.hinh % 5) - 2), mau = [["#b197fc", "#5f3dc4"], ["#74c0fc", "#1864ab"], ["#63e6be", "#087f5b"], ["#faa2c1", "#a61e4d"]][d.hinh % 4];
+  c.save(); c.translate(x, y); c.rotate(quay);
+  const g = c.createRadialGradient(-r * .35, -r * .35, r * .1, 0, 0, r); g.addColorStop(0, "#ffffff"); g.addColorStop(.25, mau[0]); g.addColorStop(1, mau[1]);
+  c.fillStyle = g; c.shadowColor = mau[0]; c.shadowBlur = r * .6;
+  c.beginPath(); for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283, rr = r * (0.78 + 0.22 * bamSo(d.hinh * 31 + k)); k ? c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill();
+  c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = Math.max(1, r * .06); c.stroke();
+  c.fillStyle = "rgba(0,0,0,.18)"; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc((bamSo(d.hinh + k * 7) - .5) * r, (bamSo(d.hinh + k * 13) - .5) * r, r * (.1 + .08 * k), 0, 6.283); c.fill(); }
+  c.restore();
+}
+function veQuai(c, x, y, r, d, tick) {
+  const mau = [["#da77f2", "#862e9c"], ["#ff922b", "#c2410c"], ["#69db7c", "#2b8a3e"], ["#ff6b6b", "#a61e1e"]][d.hinh % 4], nhun = Math.sin(tick * .15 + d.hinh) * r * .06;
+  c.save(); c.translate(x, y + nhun);
+  c.shadowColor = mau[0]; c.shadowBlur = r * .8;
+  c.strokeStyle = mau[1]; c.lineWidth = r * .16; c.lineCap = "round";
+  for (let k = 0; k < 4; k++) { const ox = (k - 1.5) * r * .42, lac = Math.sin(tick * .2 + k) * r * .15; c.beginPath(); c.moveTo(ox, r * .35); c.quadraticCurveTo(ox + lac, r * .8, ox - lac, r * 1.05); c.stroke(); }
+  const g = c.createRadialGradient(-r * .3, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, "#fff"); g.addColorStop(.3, mau[0]); g.addColorStop(1, mau[1]);
+  c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, r * .95, r * .75, 0, 0, 6.283); c.fill(); c.shadowBlur = 0;
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(0, -r * .1, r * .36, 0, 6.283); c.fill();
+  c.fillStyle = "#111"; c.beginPath(); c.arc(Math.sin(tick * .05 + d.hinh) * r * .1, -r * .1, r * .17, 0, 6.283); c.fill();
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(Math.sin(tick * .05 + d.hinh) * r * .1 - r * .06, -r * .16, r * .06, 0, 6.283); c.fill();
+  c.fillStyle = mau[1]; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * r * .45, -r * .55); c.lineTo(b * r * .65, -r * 1.0); c.lineTo(b * r * .25, -r * .65); c.fill(); }
+  c.restore();
+}
+function veDua(S) {
+  const cv = $("cv-dua"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const FONT = "'Baloo 2', Tahoma, sans-serif", t = S.tick;
+  // nền chung
+  const gn = c.createLinearGradient(0, 0, 0, H); gn.addColorStop(0, "#090b1f"); gn.addColorStop(1, "#03040b"); c.fillStyle = gn; c.fillRect(0, 0, W, H);
+  // kích thước làn: vuông, rộng tối đa
+  // chia làn theo lưới (1, 2 hoặc 4 làn) – chọn cách xếp cho làn to nhất
+  const n = S.lan.length, gap = Math.max(10, W * .012), le = 8;
+  let tot = null;
+  for (const cot of n === 1 ? [1] : n === 2 ? [2, 1] : [n, 2, 1]) { const hang = Math.ceil(n / cot), s = Math.min((W - le * 2 - gap * (cot - 1)) / cot / SIM_W, (H - le * 2 - gap * (hang - 1)) / hang / SIM_H); if (!tot || s > tot.s * 1.0001) tot = { s, cot, hang }; }
+  const s = tot.s, lw = SIM_W * s, lh = SIM_H * s, so = Math.max(.55, s * 1.15), doc = !(n === 2 && tot.cot === 2);
+  const xb = (W - tot.cot * lw - (tot.cot - 1) * gap) / 2, yb = (H - tot.hang * lh - (tot.hang - 1) * gap) / 2;
+  const x0 = S.lan.map((_, p) => xb + (p % tot.cot) * (lw + gap)), y0s = S.lan.map((_, p) => yb + Math.floor(p / tot.cot) * (lh + gap)), y0 = y0s[0];
+  const hangDiem = S.lan.map((L) => 1 + S.lan.filter((K) => K.diem > L.diem).length), HUY = ["🥇", "🥈", "🥉", "4️⃣"];
+  S.lan.forEach((L, p) => {
+    const M = MAU_DOI[p], X = x0[p], y0 = y0s[p];
+    c.save(); hcnBo(c, X, y0, lw, lh, 14); c.clip();
+    const gl = c.createLinearGradient(0, y0, 0, y0 + lh); gl.addColorStop(0, M.nen1); gl.addColorStop(1, M.nen2); c.fillStyle = gl; c.fillRect(X, y0, lw, lh);
+    // tinh vân trôi chậm
+    for (let k = 0; k < 2; k++) { const nx = X + lw * (.25 + .5 * bamSo(k + 3)), ny = y0 + ((t * .15 + k * 300) % (lh + 400)) - 200, rr = lw * .55; const gt = c.createRadialGradient(nx, ny, 0, nx, ny, rr); gt.addColorStop(0, M.tinhVan); gt.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gt; c.fillRect(X, y0, lw, lh); }
+    // sao 3 lớp
+    for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], n = [40, 25, 12][lop]; c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
+      for (let k = 0; k < n; k++) { const sx = X + bamSo(k * 7 + lop * 101) * lw, sy = y0 + ((bamSo(k * 13 + lop * 57) * lh + t * v * s * 2) % lh); const kt = lop === 2 ? 2 : 1; c.fillRect(sx, sy, kt, lop === 2 ? kt * 3 : kt); } }
+    // vật cản
+    for (const d of L.dich) {
+      const dx = X + d.x * s, dy = y0 + d.y * s, r = d.kt * s;
+      if (d.quai) veQuai(c, dx, dy, r * 1.05, d, t); else veTinhThach(c, dx, dy, r, d, t);
+      if (d.hp < d.hpMax) { const w = Math.max(16, r * 1.8); c.fillStyle = "rgba(0,0,0,.65)"; hcnBo(c, dx - w / 2, dy - r - 9, w, 5, 2); c.fill(); c.fillStyle = d.hp / d.hpMax > .5 ? "#69db7c" : "#ffa94d"; hcnBo(c, dx - w / 2, dy - r - 9, w * d.hp / d.hpMax, 5, 2); c.fill(); }
+    }
+    // đạn laser
+    c.lineCap = "round"; c.shadowColor = M.dan; c.shadowBlur = 10;
+    for (const b of L.dan) { const bx = X + b.x * s, by = y0 + b.y * s, dai = (10 + b.dmg * 2) * s, rong = Math.max(1.6, (1.2 + b.dmg * .7) * s * 1.4); c.strokeStyle = M.dan; c.lineWidth = rong; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - b.vx * 2 * s, by + dai); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = rong * .4; c.stroke(); }
+    c.shadowBlur = 0;
+    // nổ
+    for (const h of L.hieu) {
+      if (h.loai !== "no") continue;
+      const tuoi = (t - h.tick) / 75, hx = X + h.x * s, hy = y0 + h.y * s, rr = (h.kt + tuoi * 40) * s;
+      c.globalAlpha = Math.max(0, 1 - tuoi);
+      const gx = c.createRadialGradient(hx, hy, 0, hx, hy, rr); gx.addColorStop(0, "rgba(255,240,200,.9)"); gx.addColorStop(.4, "rgba(255,150,50,.5)"); gx.addColorStop(1, "rgba(255,80,0,0)"); c.fillStyle = gx; c.beginPath(); c.arc(hx, hy, rr, 0, 6.283); c.fill();
+      c.fillStyle = "#ffd8a8"; for (let k = 0; k < 10; k++) { const a = bamSo(h.tick + k * 17 + h.x) * 6.283, kc = tuoi * (40 + 60 * bamSo(k + h.tick)) * s; c.fillRect(hx + Math.cos(a) * kc, hy + Math.sin(a) * kc, 3, 3); }
+      if (h.diem) { c.font = `800 ${Math.max(12, 20 * so)}px ${FONT}`; c.textAlign = "center"; chuVien(c, "+" + h.diem, hx, hy - (20 + tuoi * 40) * s, "#fff3bf", "rgba(0,0,0,.7)", 3); }
+      c.globalAlpha = 1;
+    }
+    for (const h of L.hieu) if (h.loai === "va") { const tuoi = (t - h.tick) / 75; c.fillStyle = `rgba(255,50,50,${.35 * (1 - tuoi)})`; c.fillRect(X, y0, lw, lh); }
+    veTau(c, X + L.x * s, y0 + L.y * s, so, hangTau(L.cap), M, L.batTu > 0, t);
+    // chữ nổi khi nâng cấp / bị va
+    c.textAlign = "center"; c.textBaseline = "middle";
+    for (const h of L.hieu) {
+      const tuoi = (t - h.tick) / 75; c.globalAlpha = Math.max(0, 1 - tuoi * .9);
+      if (h.loai === "len") { c.font = `800 ${Math.max(14, 26 * so)}px ${FONT}`; chuVien(c, `⬆ ĐẠN CẤP ${h.cap}${h.so > 1 ? " ⚡" : ""}`, X + lw / 2, y0 + lh * .62 - tuoi * 40 * s, "#8ff0b8"); if (h.hangMoi) chuVien(c, "🚀 NÂNG CẤP PHI THUYỀN!", X + lw / 2, y0 + lh * .5 - tuoi * 40 * s, "#ffd43b"); }
+      if (h.loai === "va") { c.font = `800 ${Math.max(13, 22 * so)}px ${FONT}`; chuVien(c, "💥 −½ cấp", X + lw / 2, y0 + lh * .72 - tuoi * 30 * s, "#ffa8a8"); }
+      c.globalAlpha = 1;
+    }
+    // thanh thông tin nhỏ trong làn
+    const hb = Math.max(22, Math.min(38, lh * .085)), fs = Math.max(11, Math.min(20, hb * .55));
+    const gh = c.createLinearGradient(0, y0, 0, y0 + hb * 1.9); gh.addColorStop(0, "rgba(0,0,0,.75)"); gh.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gh; c.fillRect(X, y0, lw, hb * 1.9);
+    c.textBaseline = "middle"; c.font = `800 ${fs}px ${FONT}`;
+    c.textAlign = "left"; c.fillStyle = M.chinh; c.beginPath(); c.arc(X + 12, y0 + hb / 2 + 1, fs * .32, 0, 6.283); c.fill();
+    c.fillStyle = "#fff"; c.fillText(DUA.ten[p], X + 12 + fs * .6, y0 + hb / 2 + 1, lw * .5);
+    c.textAlign = "right"; c.font = `800 ${fs * 1.15}px ${FONT}`; c.fillStyle = "#ffe8a3"; c.fillText((n > 2 && L.diem > 0 ? HUY[hangDiem[p] - 1] + " " : "") + L.diem.toLocaleString("vi-VN"), X + lw - 10, y0 + hb / 2 + 1);
+    // ô cấp đạn
+    const pw = Math.min(14, (lw * .5) / CAP_TOI_DA - 2), ph = Math.max(4, hb * .22), py = y0 + hb + 2;
+    for (let k = 0; k < CAP_TOI_DA; k++) { c.fillStyle = k < L.cap ? (k >= 8 ? "#ffd43b" : k >= 4 ? M.sang : M.chinh) : "rgba(255,255,255,.14)"; hcnBo(c, X + 12 + k * (pw + 2), py, pw, ph, 2); c.fill(); }
+    c.textAlign = "right"; c.font = `700 ${fs * .8}px ${FONT}`; c.fillStyle = "rgba(255,255,255,.75)";
+    const cd = capDan(L.cap); c.fillText(`${cd.so} tia · sức ${cd.dmg} · ${["thuyền nhỏ", "thuyền vừa", "thuyền lớn"][hangTau(L.cap)]}`, X + lw - 10, py + ph / 2);
+    // trạng thái lượt chém
+    if (n > 1 && PHONG && PHONG.trangThai === "choi" && PHONG.cau) {
+      const tt = PHONG.cau.tt || {}, khoa = tt.khoa && tt.khoa["p" + p], soSai = ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length;
+      const chu = (khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (soSai ? `  ✖${soSai}` : "");
+      c.font = `800 ${fs * .85}px ${FONT}`; const w = c.measureText(chu).width + 18, hy = y0 + lh - hb - 6;
+      c.fillStyle = khoa ? "rgba(201,42,42,.85)" : "rgba(43,138,62,.85)"; hcnBo(c, X + 8, hy, w, hb * .85, hb * .42); c.fill();
+      c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText(chu, X + 17, hy + hb * .43);
+    }
+    c.restore();
+    // viền phát sáng
+    c.save(); c.shadowColor = M.chinh; c.shadowBlur = 16; c.strokeStyle = M.chinh; c.lineWidth = 2; hcnBo(c, X, y0, lw, lh, 14); c.stroke(); c.restore();
+  });
+  // thanh so điểm ở giữa (kéo co)
+  if (!doc) {
+  const [d0, d1] = [S.lan[0].diem, S.lan[1].diem], tong = d0 + d1, tl = tong ? d0 / tong : .5;
+  const bh = Math.min(lh * .55, 260), bx = W / 2 - 3, by = y0 + (lh - bh) / 2;
+  c.fillStyle = "rgba(255,255,255,.1)"; hcnBo(c, bx, by, 6, bh, 3); c.fill();
+  c.fillStyle = MAU_DOI[0].chinh; hcnBo(c, bx, by, 6, bh * tl, 3); c.fill();
+  c.fillStyle = MAU_DOI[1].chinh; hcnBo(c, bx, by + bh * tl, 6, bh * (1 - tl), 3); c.fill();
+  }
+  // đếm ngược xuất phát
+  if (DUA.tickCuoi === null && S.tick === 0) {
+    c.fillStyle = "rgba(0,0,0,.55)"; c.fillRect(0, 0, W, H);
+    const con = Math.ceil((DUA.batDau - gioChung()) / 1000);
+    c.textAlign = "center"; c.textBaseline = "middle"; c.font = `800 ${con > 60 ? Math.min(40, H * .1) : Math.min(90, H * .22)}px ${FONT}`;
+    c.shadowColor = "#74c0fc"; c.shadowBlur = 30;
+    chuVien(c, con > 60 ? "Đang chờ cuộc đua bắt đầu…" : con > 0 ? String(con) : "XUẤT PHÁT!", W / 2, H / 2, "#e7f5ff", "rgba(0,0,0,.6)", 6);
+    c.shadowBlur = 0;
+  }
+}
+
+/* ================== KHUNG CHÉM HOA QUẢ (chọn đáp án) ==================
+   Chém SAI: quả không vỡ (chỉ rung đỏ, đánh dấu ✖). Chém ĐÚNG: quả bị cắt đôi. */
+const TRAI_CAY = [["🍑", "#ff9a8b"], ["🍉", "#ff6b6b"], ["🍊", "#ffa94d"], ["🍎", "#e03131"], ["🥭", "#ffc048"], ["🍐", "#a9e34b"], ["🍋", "#ffe066"], ["🍇", "#9775fa"]];
+function chuNhieuDong(ctx, chu, maxW) { const tu = String(chu).split(" "), dong = []; let d = ""; for (const w of tu) { const thu = d ? d + " " + w : w; if (ctx.measureText(thu).width > maxW && d) { dong.push(d); d = w; } else d = thu; } if (d) dong.push(d); return dong; }
+const CHEM = { raf: 0, qua: [], manh: [], hat: [], vet: [], khoa: true, cho: false, thongBao: null, onChon: null };
+function batDauChem(lc, onChon) {
+  cancelAnimationFrame(CHEM.raf);
+  const cv = $("cv"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const R0 = Math.max(26, Math.min(34, W / 22)), FONT = "'Baloo 2', Tahoma, sans-serif", tc = tron(TRAI_CAY);
+  Object.assign(CHEM, { qua: [], manh: [], hat: [], vet: [], khoa: !lc, cho: false, thongBao: null, onChon });
+  (lc || []).forEach((txt, k) => { const g = Math.random() * 6.28, v = 70 + Math.random() * 40, cot = k % 2, hang = Math.floor(k / 2);
+    CHEM.qua.push({ k, nhan: CHU[k] + ". " + txt, w: 120, h: 50, x: W / 2 * cot + W / 2 * (.3 + .4 * Math.random()), y: R0 + 10 + (H - 80) / 2 * hang + 20 * Math.random(), vx: Math.cos(g) * v, vy: Math.sin(g) * v, emo: tc[k][0], mau: tc[k][1], goc: 0, vg: (Math.random() - .5) * 1.5, saiToi: false, saiDoi: false, rung: 0 }); });
+  let dangVuot = false, truoc = performance.now();
+  const diem = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
+  function chem(q) {
+    CHEM.cho = true; q.rung = .25; keu("chem");
+    CHEM.thongBao = { chu: `Bạn chém ${CHU[q.k]} – đang kiểm tra…`, mau: "#ffe8a3" };
+    if (CHEM.onChon) CHEM.onChon(q.k);
+  }
+  function quet(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1;
+    for (const q of CHEM.qua) { if (CHEM.khoa || CHEM.cho) return; let u = ((q.x - a.x) * dx + (q.y - a.y) * dy) / L2; u = Math.max(0, Math.min(1, u)); const px = a.x + u * dx - q.x, py = a.y + u * dy - q.y; if (px * px + py * py < (R0 + 8) * (R0 + 8)) { chem(q); dangVuot = false; return; } }
+  }
+  cv.onpointerdown = (e) => { if (CHEM.khoa || CHEM.cho) return; dangVuot = true; CHEM.vet = [diem(e)]; try { cv.setPointerCapture(e.pointerId); } catch (er) {} };
+  cv.onpointermove = (e) => { if (!dangVuot) return; const d = diem(e); if (CHEM.vet.length) quet(CHEM.vet[CHEM.vet.length - 1], d); CHEM.vet.push(d); };
+  cv.onpointerup = cv.onpointercancel = () => { dangVuot = false; };
+  cv._qua = () => CHEM.qua;
+  function vong(bay) {
+    const dt = Math.min(.033, (bay - truoc) / 1000); truoc = bay;
+    for (const q of CHEM.qua) {
+      q.x += q.vx * dt; q.y += q.vy * dt; q.goc += q.vg * dt; if (q.rung > 0) q.rung -= dt;
+      if (q.x < q.w / 2 + 4 && q.vx < 0 || q.x > W - q.w / 2 - 4 && q.vx > 0) q.vx *= -1;
+      if (q.y < R0 + 4 && q.vy < 0 || q.y > H - q.h + R0 - 4 && q.vy > 0) q.vy *= -1;
+      if (Math.random() < .006) { const g = Math.atan2(q.vy, q.vx) + (Math.random() - .5) * 1.6, v = Math.hypot(q.vx, q.vy); q.vx = Math.cos(g) * v; q.vy = Math.sin(g) * v; }
+    }
+    for (let a = 0; a < CHEM.qua.length; a++) for (let b = a + 1; b < CHEM.qua.length; b++) {
+      const A = CHEM.qua[a], B = CHEM.qua[b], cyA = A.y - R0 + A.h / 2, cyB = B.y - R0 + B.h / 2, ox = (A.w + B.w) / 2 + 6 - Math.abs(A.x - B.x), oy = (A.h + B.h) / 2 + 6 - Math.abs(cyA - cyB);
+      if (ox > 0 && oy > 0) { if (ox < oy) { const s = Math.sign(A.x - B.x) || 1; A.x += s * ox / 2; B.x -= s * ox / 2; if (Math.sign(A.vx) !== s) A.vx *= -1; if (Math.sign(B.vx) === s) B.vx *= -1; } else { const s = Math.sign(cyA - cyB) || 1; A.y += s * oy / 2; B.y -= s * oy / 2; if (Math.sign(A.vy) !== s) A.vy *= -1; if (Math.sign(B.vy) === s) B.vy *= -1; } }
+    }
+    for (const q of CHEM.qua) { q.x = Math.max(q.w / 2 + 2, Math.min(W - q.w / 2 - 2, q.x)); q.y = Math.max(R0 + 2, Math.min(H - q.h + R0 - 2, q.y)); }
+    for (const m of CHEM.manh) { m.vy += 600 * dt; m.x += m.vx * dt; m.y += m.vy * dt; m.goc += m.vg * dt; m.t -= dt; }
+    for (const h of CHEM.hat) { h.vy += 600 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.t -= dt; }
+    CHEM.manh = CHEM.manh.filter((m) => m.t > 0); CHEM.hat = CHEM.hat.filter((h) => h.t > 0);
+    ctx.clearRect(0, 0, W, H); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const q of CHEM.qua) {
+      const lac = q.rung > 0 ? Math.sin(q.rung * 60) * 7 : 0, x = q.x + lac;
+      ctx.globalAlpha = CHEM.khoa ? .4 : 1;
+      ctx.save(); ctx.translate(x, q.y); ctx.rotate(q.goc); ctx.fillStyle = q.mau; ctx.beginPath(); ctx.arc(0, 0, R0, 0, 6.28); ctx.fill();
+      if (q.saiToi || q.rung > .25) { ctx.strokeStyle = "#ff3b3b"; ctx.lineWidth = 5; ctx.stroke(); }
+      ctx.font = `${R0 * 1.45}px serif`; ctx.fillText(q.emo, 0, 3); ctx.restore();
+      ctx.font = `800 20px ${FONT}`; ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3b2414"; ctx.lineWidth = 4; ctx.strokeText(CHU[q.k], x - R0 + 6, q.y - R0 + 6); ctx.fillText(CHU[q.k], x - R0 + 6, q.y - R0 + 6);
+      if (q.saiToi || q.saiDoi) { ctx.font = `800 15px ${FONT}`; const nhan = [q.saiToi ? "✖ bạn" : "", q.saiDoi ? (SO_NGUOI === 2 ? "✖ đối thủ" : "✖ người khác") : ""].filter(Boolean).join(" · "); ctx.fillStyle = "rgba(201,42,42,.92)"; const w = ctx.measureText(nhan).width + 12; ctx.fillRect(x - w / 2, q.y - R0 - 24, w, 20); ctx.fillStyle = "#fff"; ctx.fillText(nhan, x, q.y - R0 - 14); }
+      ctx.font = `700 15px ${FONT}`;
+      const dong = chuNhieuDong(ctx, q.nhan, Math.min(170, W / 2 - 30)).slice(0, 3), w = Math.max(...dong.map((d) => ctx.measureText(d).width)) + 14, h = dong.length * 18 + 8, y0 = q.y + R0 + 4;
+      q.w = Math.max(w, 2 * R0); q.h = 2 * R0 + 4 + h;
+      ctx.fillStyle = "rgba(255,248,230,.95)"; ctx.strokeStyle = "#6b3a1e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y0, w, h, 8) : ctx.rect(x - w / 2, y0, w, h); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#3b2414"; dong.forEach((d, k) => ctx.fillText(d, x, y0 + 13 + k * 18));
+      ctx.globalAlpha = 1;
+    }
+    for (const m of CHEM.manh) { ctx.save(); ctx.globalAlpha = Math.max(0, m.t); ctx.translate(m.x, m.y); ctx.rotate(m.goc); ctx.beginPath(); ctx.arc(0, 0, R0, m.nua > 0 ? 0 : Math.PI, m.nua > 0 ? Math.PI : 6.28); ctx.closePath(); ctx.fillStyle = m.mau; ctx.fill(); ctx.restore(); }
+    for (const h of CHEM.hat) { ctx.globalAlpha = Math.max(0, h.t); ctx.fillStyle = h.mau; ctx.beginPath(); ctx.arc(h.x, h.y, 4, 0, 6.28); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    const bayGio = performance.now(); CHEM.vet = CHEM.vet.filter((d) => bayGio - d.t < 160);
+    if (CHEM.vet.length > 1) { ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineCap = "round"; ctx.shadowColor = "#ffe8a3"; ctx.shadowBlur = 12; for (let k = 1; k < CHEM.vet.length; k++) { ctx.lineWidth = 2 + k * 6 / CHEM.vet.length; ctx.beginPath(); ctx.moveTo(CHEM.vet[k - 1].x, CHEM.vet[k - 1].y); ctx.lineTo(CHEM.vet[k].x, CHEM.vet[k].y); ctx.stroke(); } ctx.shadowBlur = 0; }
+    if (CHEM.thongBao) { ctx.font = `800 24px ${FONT}`; const dong = chuNhieuDong(ctx, CHEM.thongBao.chu, W - 60).slice(0, 2), w = Math.max(...dong.map((d) => ctx.measureText(d).width)) + 40; ctx.fillStyle = "rgba(10,8,30,.78)"; ctx.fillRect(W / 2 - w / 2, 14, w, 16 + dong.length * 30); ctx.fillStyle = CHEM.thongBao.mau; dong.forEach((d, k) => ctx.fillText(d, W / 2, 36 + k * 30)); }
+    CHEM.raf = requestAnimationFrame(vong);
+  }
+  CHEM.raf = requestAnimationFrame((b) => { truoc = b; vong(b); });
+}
+function khoaChem(chu, mau) { CHEM.khoa = true; CHEM.cho = false; CHEM.thongBao = chu ? { chu, mau: mau || "#ffe8a3" } : null; }
+function chemSai(k) { const q = CHEM.qua.find((x) => x.k === k); if (q) { q.saiToi = true; q.rung = .6; } }
+function chemCat(k) {
+  const q = CHEM.qua.find((x) => x.k === k); if (!q) return;
+  CHEM.qua = CHEM.qua.filter((x) => x !== q);
+  for (const h of [-1, 1]) CHEM.manh.push({ x: q.x, y: q.y, vx: h * 110, vy: -100, goc: .3, vg: h * 3, mau: q.mau, nua: h, t: 1.2 });
+  for (let n = 0; n < 18; n++) CHEM.hat.push({ x: q.x, y: q.y, vx: (Math.random() - .5) * 340, vy: (Math.random() - .7) * 340, t: .6 + Math.random() * .4, mau: q.mau });
+}
+
+/* ================== PHÒNG & LƯỢT CHƠI (1, 2 hoặc 4 người) ================== */
+let VAI = null, MA = null, TEN = "", PHONG = null, SO_NGUOI = 2;
+const SV = { cauDangChoi: -1, giaiDaHien: -1, daKetThuc: false, batDauCauLuc: 0, demNguoc: null, seedDangChay: null, daGui: 0, saiDaThay: 0, saiKhacDaThay: 0, hopDung: false, soDung: [0, 0, 0, 0], daBoCuoc: false };
+const BIEU_TUONG = ["🔴", "🔵", "🟢", "🟡"], TEN_MAU = ["Đỏ", "Xanh dương", "Xanh lá", "Vàng"];
+const goc = () => "phong/" + MA;
+const laNguoiChoi = () => typeof VAI === "number";
+function hienThanhDau() { if (SO_NGUOI > 1) { $("chip-phong").classList.remove("an"); $("chip-ma").textContent = MA; if (!CHE_DO_THU) $("chip-ket-noi").classList.remove("an"); } }
+function kiemTen() {
+  const t = $("o-ten").value.trim().replace(/\s+/g, " ");
+  if (t.replace(/[^\p{L}]/gu, "").length < 2) { $("loi-dau").textContent = "Bạn nhập tên gọi (ít nhất 2 chữ cái) nhé!"; return null; }
+  if (/\d{8,}/.test(t.replace(/[\s.\-]/g, ""))) { $("loi-dau").textContent = "Đừng nhập số điện thoại nhé!"; return null; }
+  try { localStorage.setItem("dk-ten", t); } catch (e) {}
+  return t;
+}
+const tickHienTai = () => Math.max(0, Math.floor((gioChung() - DUA.batDau) / BUOC_MS));
+const tenTuPhong = (p) => Array.from({ length: p.soNguoi || 2 }, (_, k) => (p.nguoi && p.nguoi["p" + k] && p.nguoi["p" + k].ten) || TEN_MAU[k]);
+
+/* ---------- CHỦ PHÒNG – trọng tài ---------- */
+let CP = null;
+async function taoPhong(n) {
+  if (n > 1 && !CO_MANG) { if (THIEU_THU_VIEN) $("loi-dau").textContent = "Không tải được thư viện Firebase – kiểm tra Internet rồi tải lại trang. (Chế độ 1 người vẫn chơi được.)"; else hien("man-cau-hinh"); return; }
+  const t = kiemTen(); if (!t) return; TEN = t; VAI = 0; SO_NGUOI = n;
+  document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = true));
+  if (n === 1) { KENH = new KenhNoiBo(); LECH_GIO = 0; MA = "solo"; await KENH.ghi(goc(), { taoLuc: Date.now(), soNguoi: 1, trangThai: "cho", nguoi: { p0: { ten: TEN, online: true } } }); }
+  else {
+    for (let lan = 0; lan < 12 && !MA; lan++) {
+      const ma = String(1000 + Math.floor(Math.random() * 9000));
+      try { if (await KENH.taoMoi("phong/" + ma, { taoLuc: Date.now(), soNguoi: n, trangThai: "cho", nguoi: { p0: { ten: TEN, online: true } } })) MA = ma; }
+      catch (e) { $("loi-dau").textContent = "Không tạo được phòng: " + (e.message || e) + ". Kiểm tra cấu hình và Rules của Realtime Database."; document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = false)); return; }
+    }
+    if (!MA) { $("loi-dau").textContent = "Không tạo được mã phòng, thử lại nhé."; document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = false)); return; }
+    KENH.khiRoi(goc(), null);
+  }
+  hienThanhDau(); hien("man-cho");
+  $("cho-tieu-de").textContent = n === 1 ? "🎯 Luyện tập một mình" : `Phòng ${n} người`;
+  $("cho-ma-hop").classList.toggle("an", n === 1); $("cho-ma").textContent = MA;
+  if (n === 1) { $("cho-doi-thu").textContent = "Chọn bộ câu hỏi rồi bấm bắt đầu nhé!"; $("nut-bat-dau").disabled = false; }
+  KENH.nghe(goc(), (p) => {
+    PHONG = p; if (!p) return;
+    if (p.trangThai === "cho" && n > 1) {
+      let du = 0; const dong = [];
+      for (let k = 0; k < n; k++) { const ng = p.nguoi && p.nguoi["p" + k]; if (ng && ng.online !== false) du++; dong.push(`${BIEU_TUONG[k]} ${ng ? `<b>${esc(ng.ten)}</b>${ng.online === false ? " (mất kết nối)" : ""}` : "<i>đang chờ…</i>"}`); }
+      $("cho-doi-thu").innerHTML = dong.join(" &nbsp;·&nbsp; ") + `<br><small>${du}/${n} bạn đã vào phòng${du < n ? " – đủ người mới bắt đầu được" : " – sẵn sàng!"}</small>`;
+      $("nut-bat-dau").disabled = du < n;
+    }
+    xuLy(p);
+    if (CP && !CP.daKetThuc) {
+      if (p.boCuoc) Object.keys(p.boCuoc).forEach((pk) => { if (!CP.boCuoc[pk]) { CP.boCuoc[pk] = true; cpKiemTraConNguoi(); } });
+      if (CP.daKetThuc) return;
+      if (p.trangThai === "choi") cpXuLyThu(p);
+      if (p.dung && p.dung.yc && p.dung.tl) {
+        const khac = CP.nguoi.filter((pk) => pk !== "p" + p.dung.yc.tu && !CP.boCuoc[pk]);
+        if (khac.length && khac.every((pk) => p.dung.tl[pk] === "dongy")) cpKetThuc({ lyDo: "dung" });
+      }
+    }
+  });
+}
+$("nut-mot").onclick = () => taoPhong(1);
+$("nut-tao").onclick = () => taoPhong(2);
+$("nut-tao4").onclick = () => taoPhong(4);
+$("bo-cau").onchange = () => $("o-tu-nhap").classList.toggle("an", $("bo-cau").value !== "tu");
+$("nut-bat-dau").onclick = async () => {
+  const bo = $("bo-cau").value;
+  const kho = bo === "tu" ? $("cau-tu").value.split(/\n/).map((d) => d.split("|").map((x) => x.trim())).filter((q) => q.length >= 5 && q.every((x) => x))
+    : bo === "tron" ? Object.values(BO_CAU).flat() : BO_CAU[bo];
+  const soCau = +$("so-cau").value, giay = +$("giay-cau").value;
+  if (!kho || kho.length < 3) { $("loi-cho").textContent = "Cần ít nhất 3 câu hỏi hợp lệ (mỗi dòng 5 phần, ngăn cách bằng dấu |)."; return; }
+  $("loi-cho").textContent = "";
+  let ds = tron(kho); while (ds.length < soCau) ds = ds.concat(tron(kho));
+  CP = { ds: ds.slice(0, soCau).map((q) => { const t = tron([0, 1, 2, 3]); return { de: q[0], lc: t.map((i) => q[i + 1]), dung: t.indexOf(0) }; }), i: -1, giay, bo, daGiai: true, daKetThuc: false, hen: null, nSk: 0, nguoi: Array.from({ length: SO_NGUOI }, (_, k) => "p" + k), boCuoc: {} };
+  const batDau = gioChung() + (SO_NGUOI === 1 ? 3000 : 4000), seed = Math.floor(Math.random() * 2 ** 31);
+  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo }, dua: { seed, batDau }, sk: null, cau: null, thu: null, giai: null, ketThuc: null, dung: null, boCuoc: null });
+  setTimeout(() => { if (!CP.daKetThuc) cpGuiCau(); }, SO_NGUOI === 1 ? 3300 : 4500);
+};
+function cpTrangThaiLuot() {
+  const khoa = {}, sai = {}, da = {};
+  for (const pk of CP.nguoi) { khoa[pk] = cpBiKhoa(pk); sai[pk] = [-1, ...CP.sai[pk]]; da[pk] = CP.da[pk]; }
+  return { khoa, sai, da };
+}
+// Luật: đã chém (sai) thì phải chờ TẤT CẢ các bạn còn lại mỗi người chém ít nhất một lần
+function cpBiKhoa(pk) {
+  if (CP.boCuoc[pk]) return true;
+  const toi = CP.last[pk]; if (toi === undefined) return false;
+  return CP.nguoi.some((q) => q !== pk && !CP.boCuoc[q] && !(CP.last[q] > toi));
+}
+async function cpGuiCau() {
+  if (CP.daKetThuc) return;
+  CP.i++; CP.daGiai = false; CP.last = {}; CP.seq = 0; CP.sai = {}; CP.da = {};
+  CP.nguoi.forEach((pk) => { CP.sai[pk] = []; CP.da[pk] = 0; });
+  const q = CP.ds[CP.i];
+  await KENH.capNhat(goc(), { trangThai: "choi", cau: { i: CP.i, tong: CP.ds.length, de: q.de, lc: q.lc, giay: CP.giay, tt: cpTrangThaiLuot() }, thu: null, giai: null });
+  clearTimeout(CP.hen); CP.hen = setTimeout(() => cpGiaiCau(-1, 0), CP.giay * 1000 + 1500);
+}
+function cpXuLyThu(p) {
+  if (CP.daGiai || !p.cau || p.cau.i !== CP.i) return;
+  const q = CP.ds[CP.i], thu = p.thu || {}, moi = [];
+  CP.nguoi.forEach((pk, n) => { Object.values(thu[pk] || {}).filter((a) => a && a.i === CP.i && a.s >= CP.da[pk]).forEach((a) => moi.push({ ...a, p: n })); });
+  if (!moi.length) return;
+  moi.sort((a, b) => a.luc - b.luc || a.s - b.s);
+  for (const a of moi) {
+    const pk = "p" + a.p; if (a.s < CP.da[pk]) continue;
+    CP.da[pk] = a.s + 1;
+    if (cpBiKhoa(pk)) continue;            // đang phải chờ thì lượt chém không tính
+    CP.last[pk] = ++CP.seq;
+    if (a.k === q.dung) { cpGiaiCau(a.p, a.giay); return; }
+    CP.sai[pk].push(a.k);
+  }
+  KENH.capNhat(goc(), { "cau/tt": cpTrangThaiLuot() });
+}
+async function cpGiaiCau(nguoi, giay) {
+  if (CP.daGiai || CP.daKetThuc) return; CP.daGiai = true; clearTimeout(CP.hen);
+  const q = CP.ds[CP.i], len = CP.nguoi.map(() => 0);
+  if (nguoi >= 0) len[nguoi] = giay <= CP.giay * 0.4 ? 2 : 1;
+  const sai = {}; CP.nguoi.forEach((pk) => (sai[pk] = [-1, ...CP.sai[pk]]));
+  const capNhat = { trangThai: "giai", giai: { i: CP.i, dung: q.dung, ai: nguoi, len, sai } };
+  if (nguoi >= 0) { capNhat["sk/" + CP.nSk] = { n: CP.nSk, tick: tickHienTai() + 120, p: nguoi, so: len[nguoi] }; CP.nSk++; }
+  await KENH.capNhat(goc(), capNhat);
+  setTimeout(() => { if (CP.daKetThuc) return; if (CP.i + 1 >= CP.ds.length) cpKetThuc({ lyDo: "het" }); else cpGuiCau(); }, SO_NGUOI === 1 ? 2400 : 3200);
+}
+function cpKiemTraConNguoi() {
+  const con = CP.nguoi.filter((pk) => !CP.boCuoc[pk]);
+  if (SO_NGUOI > 1 && con.length <= 1) cpKetThuc({ lyDo: "bocuoc" });
+  else if (!CP.daGiai && PHONG) KENH.capNhat(goc(), { "cau/tt": cpTrangThaiLuot() });
+}
+async function cpKetThuc(them) {
+  if (CP.daKetThuc) return; CP.daKetThuc = true; CP.daGiai = true; clearTimeout(CP.hen);
+  await KENH.capNhat(goc(), { trangThai: "ketthuc", ketThuc: { tick: tickHienTai() + (them.lyDo === "het" ? 300 : 60), ...them }, dung: null });
+}
+
+/* ---------- NGƯỜI VÀO PHÒNG ---------- */
+$("nut-vao-hien").onclick = () => { if (!CO_MANG) { if (THIEU_THU_VIEN) $("loi-dau").textContent = "Không tải được thư viện Firebase – kiểm tra Internet rồi tải lại trang."; else hien("man-cau-hinh"); return; } $("o-vao").classList.remove("an"); $("o-ma").focus(); };
+$("o-ma").addEventListener("keydown", (e) => { if (e.key === "Enter") $("nut-vao").click(); });
+$("nut-vao").onclick = async () => {
+  const t = kiemTen(); if (!t) return; TEN = t;
+  const ma = $("o-ma").value.replace(/\D/g, "");
+  if (ma.length !== 4) { $("loi-dau").textContent = "Mã phòng gồm 4 chữ số."; return; }
+  let p = null; try { p = await KENH.doc("phong/" + ma); } catch (e) { $("loi-dau").textContent = "Không đọc được dữ liệu: " + (e.message || e); return; }
+  if (!p) { $("loi-dau").textContent = "Không tìm thấy phòng " + ma + ". Kiểm tra lại mã nhé."; return; }
+  const n = p.soNguoi || 2; MA = ma; SO_NGUOI = n;
+  let cho = -1;
+  for (let k = 1; k < n && cho < 0; k++) { const ng = p.nguoi && p.nguoi["p" + k]; if (ng && ng.ten === TEN && ng.online === false) cho = k; }   // vào lại chỗ cũ
+  if (cho < 0) {
+    if (p.trangThai !== "cho") { $("loi-dau").textContent = "Trận đấu trong phòng này đã bắt đầu rồi."; MA = null; return; }
+    for (let k = 1; k < n && cho < 0; k++) { try { if (await KENH.taoMoi(goc() + "/nguoi/p" + k, { ten: TEN, online: true })) cho = k; } catch (e) {} }
+  } else await KENH.ghi(goc() + "/nguoi/p" + cho, { ten: TEN, online: true });
+  if (cho < 0) { $("loi-dau").textContent = `Phòng này đã đủ ${n} người rồi.`; MA = null; return; }
+  VAI = cho;
+  KENH.khiRoi(goc() + "/nguoi/p" + VAI + "/online", false);
+  hienThanhDau(); hien("man-cho"); $("cho-chu-phong").classList.add("an"); $("cho-khach").classList.remove("an");
+  $("cho-ma-khach").textContent = MA; $("cho-vai").innerHTML = `Bạn lái <b>phi thuyền ${TEN_MAU[VAI]} ${BIEU_TUONG[VAI]}</b> trong phòng <b>${n} người</b>.`;
+  KENH.nghe(goc(), (ph) => {
+    PHONG = ph;
+    if (!ph) { if (!SV.daKetThuc) { dongHop(); hien("man-ket"); $("man-ket").innerHTML = `<h1>Phòng đã đóng</h1><p>Chủ phòng đã thoát. Bạn có thể tạo trận mới.</p><div class="hang-nut"><button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`; } return; }
+    if (ph.trangThai === "cho") $("cho-ds").innerHTML = tenTuPhong(ph).map((tn, k) => `${BIEU_TUONG[k]} ${ph.nguoi && ph.nguoi["p" + k] ? esc(tn) : "<i>đang chờ…</i>"}`).join(" &nbsp;·&nbsp; ");
+    xuLy(ph);
+  });
+};
+
+/* ---------- HỘP THOẠI + DỪNG TRẬN ---------- */
+function hopThoai(chu, nut) {
+  $("hop-chu").innerHTML = chu; const o = $("hop-nut"); o.innerHTML = "";
+  (nut || []).forEach(([t, cls, fn]) => { const b = document.createElement("button"); b.className = "nut " + (cls || ""); b.textContent = t; b.onclick = fn; o.appendChild(b); });
+  $("hop").classList.remove("an");
+}
+function dongHop() { $("hop").classList.add("an"); }
+$("nut-dung").onclick = () => {
+  if (!laNguoiChoi() || !PHONG || PHONG.trangThai === "ketthuc") return;
+  if (SO_NGUOI === 1) { hopThoai("Dừng luyện tập và xem kết quả?", [["✔ Dừng", "xanh", () => { dongHop(); cpKetThuc({ lyDo: "dung" }); }], ["Chơi tiếp", "lam", dongHop]]); return; }
+  KENH.ghi(goc() + "/dung", { yc: { tu: VAI, luc: gioChung() } });
+  hopThoai(`⏳ Đã gửi yêu cầu <b>dừng trận</b>.<br>Đang chờ ${SO_NGUOI === 2 ? "đối thủ" : "các bạn khác"} xác nhận…`, [["Hủy yêu cầu", "lam", () => { KENH.ghi(goc() + "/dung", null); dongHop(); }]]);
+};
+function xuLyDung(p) {
+  if (!laNguoiChoi() || SO_NGUOI === 1 || SV.daBoCuoc) return;
+  const d = p.dung;
+  if (!d || !d.yc) { if (SV.hopDung) { SV.hopDung = false; dongHop(); } return; }
+  if (p.trangThai === "ketthuc") return;
+  SV.hopDung = true;
+  const tl = d.tl || {}, toiXin = d.yc.tu === VAI, tuChoi = Object.values(tl).includes("tuchoi"), tenXin = esc(tenTuPhong(p)[d.yc.tu]);
+  if (toiXin) {
+    if (tuChoi) hopThoai(`😤 <b>${SO_NGUOI === 2 ? "Đối thủ" : "Có bạn"} chưa chịu dừng</b>, nếu bạn thoát trận đấu thì bạn sẽ thua.`, [
+      ["▶ Tiếp tục chơi", "xanh", () => { KENH.ghi(goc() + "/dung", null); dongHop(); }],
+      ["🏳️ Thoát (chịu thua)", "", () => { SV.daBoCuoc = true; hopThoai("Đang thoát trận…", []); KENH.capNhat(goc(), { ["boCuoc/p" + VAI]: true, dung: null }); }]]);
+    return;
+  }
+  if (tuChoi) { if (tl["p" + VAI] !== "tuchoi") hopThoai("Có bạn chưa đồng ý dừng – trận đấu tiếp tục!", [["OK", "xanh", dongHop]]); else dongHop(); return; }
+  if (!tl["p" + VAI]) hopThoai(`✋ <b>${tenXin}</b> muốn <b>dừng trận đấu</b>.<br>Bạn có đồng ý dừng và tính kết quả ngay không?`, [
+    ["✔ Đồng ý dừng", "xanh", () => { hopThoai("Đang chờ các bạn khác xác nhận…", []); KENH.capNhat(goc() + "/dung/tl", { ["p" + VAI]: "dongy" }); }],
+    ["✖ Chơi tiếp", "", () => { KENH.capNhat(goc() + "/dung/tl", { ["p" + VAI]: "tuchoi" }); dongHop(); }]]);
+}
+
+/* ---------- XỬ LÝ CHUNG (người chơi + màn chiếu) ---------- */
+function xuLy(p) {
+  if (!p) return;
+  SO_NGUOI = p.soNguoi || SO_NGUOI;
+  const ten = tenTuPhong(p); DUA.ten = ten;
+  if (p.trangThai === "cho") {
+    if (SV.daKetThuc) { SV.daKetThuc = false; SV.cauDangChoi = -1; SV.seedDangChay = null; $("man-ket").classList.add("an"); $("phan-choi").classList.remove("an"); if (VAI > 0) hien("man-cho"); if (VAI === "xem") $("xem-de").textContent = "Đang chờ cuộc đua mới…"; }
+    $("nut-dung").classList.add("an");
+    return;
+  }
+  if (p.dua && SV.seedDangChay !== p.dua.seed) {
+    SV.seedDangChay = p.dua.seed; SV.cauDangChoi = -1; SV.giaiDaHien = -1; SV.daKetThuc = false; SV.soDung = [0, 0, 0, 0]; SV.daBoCuoc = false;
+    hien("man-tran"); batDauDua(p.dua.seed, p.dua.batDau, ten, SO_NGUOI);
+    if (VAI === "xem") { $("phan-xem").classList.remove("an"); $("phan-choi").classList.add("an"); }
+    else { batDauChem(null, null); khoaChem("Chuẩn bị xuất phát…"); $("cau-de").textContent = "Cuộc đua sắp bắt đầu…"; }
+  }
+  if (laNguoiChoi() && p.trangThai !== "ketthuc" && !SV.daBoCuoc) { $("nut-dung").classList.remove("an"); if (SO_NGUOI > 1) $("nut-chieu").classList.remove("an"); }
+  capNhatSuKien(p.sk);
+  if (p.cau && p.trangThai === "choi" && SV.cauDangChoi !== p.cau.i) { SV.cauDangChoi = p.cau.i; batDauCau(p.cau); }
+  if (p.cau && p.trangThai === "choi") capNhatLuot(p.cau);
+  if (p.giai && p.trangThai !== "choi" && SV.giaiDaHien !== p.giai.i) { SV.giaiDaHien = p.giai.i; hienGiai(p); }
+  xuLyDung(p);
+  if (laNguoiChoi() && p.boCuoc && p.boCuoc["p" + VAI] && !SV.hienBoCuoc && p.trangThai !== "ketthuc") { SV.hienBoCuoc = true; SV.daBoCuoc = true; dongHop(); khoaChem("🏳️ Bạn đã thoát trận (xếp cuối). Có thể xem tiếp các bạn đua.", "#ffa94d"); $("nut-dung").classList.add("an"); }
+  if (p.trangThai === "ketthuc" && p.ketThuc && !SV.daKetThuc) { SV.daKetThuc = true; DUA.tickCuoi = p.ketThuc.tick; dongHop(); $("nut-dung").classList.add("an"); choKetThuc(p); }
+}
+function batDauCau(c) {
+  SV.batDauCauLuc = Date.now(); SV.daGui = 0; SV.saiDaThay = 0; SV.saiKhacDaThay = 0;
+  const nhan = `Câu ${c.i + 1}/${c.tong}: `;
+  if (VAI === "xem") {
+    $("xem-de").textContent = nhan + c.de;
+    $("xem-lc").innerHTML = c.lc.map((t, k) => `<div id="xlc-${k}" style="--m:${MAU_LC[k]}"><b>${CHU[k]}.</b> ${esc(t)} <small id="xlc-ai-${k}"></small></div>`).join("");
+  } else {
+    $("cau-de").textContent = nhan + c.de;
+    if (SV.daBoCuoc) { batDauChem(c.lc, null); khoaChem("🏳️ Bạn đã thoát trận – đang xem các bạn đua.", "#ffa94d"); }
+    else {
+      batDauChem(c.lc, (k) => {
+        const s = SV.daGui++;
+        KENH.ghi(goc() + "/thu/p" + VAI + "/" + s, { i: c.i, k, s, giay: Math.round((Date.now() - SV.batDauCauLuc) / 100) / 10, luc: gioChung() });
+      });
+      CHEM.thongBao = { chu: SO_NGUOI === 1 ? "Chém quả mang đáp án đúng!" : "Tất cả cùng được chém – nhanh tay lên!", mau: "#8ff0b8" };
+    }
+  }
+  clearInterval(SV.demNguoc);
+  const ve = () => { const con = Math.max(0, Math.ceil(c.giay - (Date.now() - SV.batDauCauLuc) / 1000)); $("cau-gio").textContent = con; $("xem-gio").textContent = con; if (con <= 0) { clearInterval(SV.demNguoc); if (VAI !== "xem") khoaChem("⏰ Hết giờ!", "#ff8a80"); } };
+  ve(); SV.demNguoc = setInterval(ve, 250);
+}
+function capNhatLuot(c) {
+  const tt = c.tt || {}, sai = tt.sai || {}, saiP = (n) => (sai["p" + n] || []).filter((k) => k >= 0);
+  if (VAI === "xem") {
+    c.lc.forEach((_, k) => { const el = $("xlc-ai-" + k); if (!el) return; el.textContent = Array.from({ length: SO_NGUOI }, (_, n) => n).filter((n) => saiP(n).includes(k)).map((n) => BIEU_TUONG[n] + "✖").join(" "); });
+    return;
+  }
+  if (SV.daBoCuoc) return;
+  const toi = VAI, khoaToi = !!(tt.khoa && tt.khoa["p" + toi]), daXuLy = (tt.da && tt.da["p" + toi]) || 0;
+  const saiToi = saiP(toi), saiKhac = [];
+  for (let n = 0; n < SO_NGUOI; n++) if (n !== toi) saiKhac.push(...saiP(n));
+  saiToi.forEach((k) => { const q = CHEM.qua.find((x) => x.k === k); if (q) q.saiToi = true; });
+  saiKhac.forEach((k) => { const q = CHEM.qua.find((x) => x.k === k); if (q) q.saiDoi = true; });
+  if (saiToi.length > SV.saiDaThay) { SV.saiDaThay = saiToi.length; chemSai(saiToi[saiToi.length - 1]); keu("sai"); }
+  const khacMoiSai = saiKhac.length > SV.saiKhacDaThay; SV.saiKhacDaThay = saiKhac.length;
+  if (Date.now() - SV.batDauCauLuc > c.giay * 1000) return;
+  if (CHEM.cho && daXuLy >= SV.daGui) CHEM.cho = false;
+  if (CHEM.cho) return;
+  if (khoaToi) {
+    CHEM.khoa = true; CHEM.thongBao = { chu: SO_NGUOI === 2 ? "✖ Sai rồi! Chờ đối thủ chém một lượt rồi bạn mới được chém tiếp…" : "✖ Sai rồi! Chờ các bạn còn lại mỗi người chém một lượt…", mau: "#ff8a80" };
+  } else {
+    CHEM.khoa = false;
+    if (SO_NGUOI === 1) CHEM.thongBao = saiToi.length ? { chu: "✖ Chưa đúng – thử quả khác!", mau: "#ffa94d" } : CHEM.thongBao;
+    else CHEM.thongBao = saiToi.length ? { chu: "🗡️ Đến lượt bạn – chém tiếp đi!", mau: "#8ff0b8" } : khacMoiSai || saiKhac.length ? { chu: `${SO_NGUOI === 2 ? "Đối thủ" : "Có bạn"} vừa chém sai – cơ hội của bạn!`, mau: "#8ff0b8" } : CHEM.thongBao;
+  }
+}
+function hienGiai(p) {
+  clearInterval(SV.demNguoc); $("cau-gio").textContent = ""; $("xem-gio").textContent = "";
+  const g = p.giai, c = p.cau || { lc: ["", "", "", ""] }, dapAn = `${CHU[g.dung]}. ${c.lc[g.dung]}`, ten = tenTuPhong(p);
+  if (g.ai >= 0) SV.soDung[g.ai]++;
+  if (laNguoiChoi()) {
+    chemCat(g.dung);
+    if (g.ai === VAI) { khoaChem(`✔ CHÍNH XÁC! Đạn được nâng ${g.len[VAI]} cấp${g.len[VAI] > 1 ? " ⚡ (chém nhanh)" : ""}!`, "#8ff0b8"); keu("len"); }
+    else if (g.ai >= 0) { khoaChem(`${esc(ten[g.ai])} chém đúng trước! Đáp án: ${dapAn}`, "#ffa94d"); keu("sai"); }
+    else { khoaChem(`⏰ Hết giờ! Đáp án: ${dapAn}`, "#ff8a80"); keu("sai"); }
+  } else {
+    c.lc.forEach((_, k) => { const el = $("xlc-" + k); if (!el) return; el.classList.add(k === g.dung ? "dung" : "mo"); });
+    const ai = $("xlc-ai-" + g.dung); if (ai && g.ai >= 0) ai.textContent = `${BIEU_TUONG[g.ai]} ${ten[g.ai]} chém đúng!`;
+  }
+}
+function choKetThuc(p) {
+  const kt = p.ketThuc;
+  const doi = () => {
+    if (!DUA.S || DUA.S.tick < DUA.tickCuoi) { setTimeout(doi, 300); return; }
+    const n = DUA.S.lan.length, ten = DUA.ten, boCuoc = p.boCuoc || {};
+    const ds = DUA.S.lan.map((L, k) => ({ k, diem: L.diem, cap: L.cap, ha: L.ha, va: L.va, bo: !!boCuoc["p" + k] }))
+      .sort((a, b) => (a.bo - b.bo) || (b.diem - a.diem));
+    const toi = laNguoiChoi() ? VAI : null, hangToi = toi === null ? -1 : ds.findIndex((r) => r.k === toi);
+    const hoa = n > 1 && ds.length > 1 && !ds[0].bo && !ds[1].bo && ds[0].diem === ds[1].diem;
+    let tieuDe;
+    if (n === 1) tieuDe = `🎯 Hoàn thành! ${ds[0].diem.toLocaleString("vi-VN")} điểm`;
+    else if (hoa && (toi === null || ds[1].k === toi || ds[0].k === toi)) tieuDe = "🤝 Đồng hạng nhất!";
+    else if (toi === null) tieuDe = `🏆 ${esc(ten[ds[0].k])} về nhất!`;
+    else if (ds[hangToi].bo) tieuDe = "🏳️ Bạn đã bỏ cuộc trận này";
+    else tieuDe = hangToi === 0 ? "🏆 BẠN VỀ NHẤT!" : n === 2 ? "💪 Thua rồi – đua lại nhé!" : `Bạn về hạng ${hangToi + 1} – cố lên nhé!`;
+    keu(n === 1 || hangToi === 0 || toi === null ? "thang" : "thua");
+    const lyDo = kt.lyDo === "bocuoc" ? `🏳️ ${ds.filter((r) => r.bo).map((r) => esc(ten[r.k])).join(", ")} đã thoát trận (bỏ cuộc).` : kt.lyDo === "dung" ? (n === 1 ? "⏹ Bạn đã dừng luyện tập." : "⏹ Mọi người đồng ý dừng trận – tính theo điểm hiện tại.") : "";
+    const huy = ["🥇", "🥈", "🥉", "4"];
+    const bang = `<table class="bxh"><tr><th>Hạng</th><th>Phi thuyền</th><th>Điểm</th><th>Câu đúng</th><th>Cấp đạn</th><th>Hạ / Bị va</th></tr>${ds.map((r, h) => `<tr class="${r.k === toi ? "toi" : ""}"><td>${r.bo ? "🏳️" : huy[h]}</td><td>${BIEU_TUONG[r.k]} ${esc(ten[r.k])}${r.bo ? " (bỏ cuộc)" : ""}</td><td><b>${r.diem.toLocaleString("vi-VN")}</b></td><td>${DUA.suKien.filter((e) => e.p === r.k).length}</td><td>${r.cap}</td><td>${r.ha} / ${r.va}</td></tr>`).join("")}</table>`;
+    let kyLuc = "";
+    if (n === 1) { const khoa = "dk-kyluc-" + (p.cauHinh?.bo || "x"); let cu = 0; try { cu = +localStorage.getItem(khoa) || 0; } catch (e) {} if (ds[0].diem > cu) { try { localStorage.setItem(khoa, ds[0].diem); } catch (e) {} kyLuc = cu ? `<p style="font-size:20px">🎉 <b>Kỷ lục mới!</b> (kỷ lục cũ: ${cu.toLocaleString("vi-VN")})</p>` : ""; } else kyLuc = `<p>Kỷ lục của bạn với bộ câu hỏi này: <b>${cu.toLocaleString("vi-VN")}</b> điểm</p>`; }
+    if (VAI === "xem") { $("xem-de").innerHTML = `${tieuDe} <small style="font-size:3vh">${ds.map((r) => `${BIEU_TUONG[r.k]} ${esc(ten[r.k])} ${r.diem}`).join(" · ")} ${lyDo}</small>`; $("xem-lc").innerHTML = ""; return; }
+    khoaChem(""); $("cau-de").textContent = tieuDe;
+    const k = $("man-ket"); k.classList.remove("an");
+    k.innerHTML = `<h1>${tieuDe}</h1>${lyDo ? `<p style="font-size:19px">${lyDo}</p>` : ""}${kyLuc}${bang}
+      <div class="hang-nut" style="margin-top:14px">${VAI === 0 ? `<button class="nut xanh" id="nut-dua-lai">🚀 ${n === 1 ? "Chơi lại" : "Đua lại (cùng phòng)"}</button>` : "<p>Chờ chủ phòng bấm “Đua lại”…</p>"}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
+    $("phan-choi").classList.add("an"); $("man-tran").after(k);
+    if (VAI === 0) $("nut-dua-lai").onclick = () => { k.classList.add("an"); $("phan-choi").classList.remove("an"); hien("man-cho"); $("nut-bat-dau").disabled = false; KENH.capNhat(goc(), { trangThai: "cho" }); };
+  };
+  doi();
+}
+
+/* ---------- MÀN CHIẾU ---------- */
+async function moManXem(ma) {
+  const p = await KENH.doc("phong/" + ma);
+  if (!p) { hien("man-nhap-xem"); $("loi-xem").textContent = "Không tìm thấy phòng " + ma + "."; return; }
+  MA = ma; VAI = "xem"; SO_NGUOI = p.soNguoi || 2; document.body.classList.add("xem"); $("nut-toan").classList.remove("an");
+  hienThanhDau(); hien("man-tran"); $("phan-choi").classList.add("an"); $("phan-xem").classList.remove("an"); $("nut-chieu").classList.add("an");
+  if (!p.dua) { DUA.ten = tenTuPhong(p); batDauDua(1, gioChung() + 1e12, DUA.ten, SO_NGUOI); }
+  KENH.nghe("phong/" + ma, (ph) => { PHONG = ph; if (!ph) { $("xem-de").textContent = "Phòng đã đóng."; return; } xuLy(ph); });
+}
+$("nut-toan").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
+$("nut-xem").onclick = () => { const ma = $("o-ma-xem").value.replace(/\D/g, ""); if (ma.length === 4) moManXem(ma); else $("loi-xem").textContent = "Mã phòng gồm 4 chữ số."; };
+$("link-xem").onclick = (e) => { e.preventDefault(); hien("man-nhap-xem"); };
+$("nut-chieu").onclick = async () => {
+  const url = location.pathname + "?xem=" + MA + (CHE_DO_THU ? "&thu=1" : "");
+  let tinhNang = "popup,width=1280,height=720";
+  try { if ("getScreenDetails" in window) { const sd = await window.getScreenDetails(); const man = sd.screens.find((s) => s !== sd.currentScreen); if (man) tinhNang = `popup,left=${man.availLeft},top=${man.availTop},width=${man.availWidth},height=${man.availHeight}`; } } catch (e) {}
+  const w = window.open(url, "cuoc-dua-chieu", tinhNang);
+  if (!w) alert("Trình duyệt đã chặn cửa sổ bật lên. Hãy cho phép cửa sổ bật lên (biểu tượng trên thanh địa chỉ) rồi bấm lại.");
+};
+
+/* ================== KHỞI ĐỘNG ================== */
+try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
+if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
+else { CO_MANG = khoiTaoKenh(); hien("man-dau"); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
+</script>
+</body>
+</html>
