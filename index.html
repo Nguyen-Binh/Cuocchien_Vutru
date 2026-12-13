@@ -69,6 +69,34 @@ const FIREBASE_CONFIG = {
   canvas.dua.n4 { height: min(44vh, calc((min(100vw, 1200px) - 70px) * .1875 + 26px)); min-height: 150px; }
   @media (max-width: 700px) { canvas.dua.n4 { height: 64vw; } }
   canvas.dua.chung { height: clamp(300px, 50vh, 640px); }
+  canvas.dua.lop { height: auto; aspect-ratio: 6.3 / 1; max-height: 36vh; min-height: 120px; }
+  .lop-giua { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.2vw; margin-top: 1vh; align-items: start; }
+  .lop-dem { color: var(--vang2); font-weight: 800; font-size: clamp(16px, 2.3vh, 24px); margin: .7vh 2px; }
+  .lop-lc div { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 10px; }
+  .lop-lc .thanh { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(116,192,252,.38); transition: width .8s ease-out; }
+  .lop-lc div.dung .thanh { background: rgba(105,219,124,.55); }
+  .lop-lc span { position: relative; } .lop-lc .so { color: #1864ab; white-space: nowrap; }
+  .lop-bxh-hop { background: rgba(10,14,40,.8); border: 2px solid #74c0fc; border-radius: 14px; padding: 1vh 1vw 1.4vh; }
+  .lop-bxh-hop h3 { margin: 0 0 1vh; color: var(--vang2); font-size: clamp(17px, 2.6vh, 26px); }
+  .lop-bxh-hop h3 small { font-size: .65em; color: #a5d8ff; }
+  .lop-bxh { position: relative; }
+  .lop-bxh .dong { position: absolute; left: 0; right: 0; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: rgba(255,248,230,.96); color: var(--muc); border-radius: 10px; font-weight: 800; font-size: 19px; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+  .lop-bxh .dong b { min-width: 30px; text-align: center; color: #1864ab; }
+  .lop-bxh .dong span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lop-bxh .dong i { font-style: normal; color: #e8590c; font-size: 15px; } .lop-bxh .dong em { font-style: normal; color: var(--son); }
+  .lop-so-hs { font-size: 24px; font-weight: 800; margin: 6px; }
+  .lop-ten { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-height: 32vh; overflow: auto; margin: 8px 0 12px; }
+  .lop-ten span { background: #fffdf6; border: 2px solid #b98a4a; border-radius: 20px; padding: 2px 12px; font-weight: 800; font-size: 18px; animation: hienRa .4s; }
+  .lop-ten span.vang { opacity: .4; }
+  @keyframes hienRa { from { transform: scale(.4); opacity: 0; } }
+  .lop-hang { display: inline-block; margin: 0 0 6px; background: rgba(10,14,40,.85); border: 2px solid var(--vang); color: var(--vang2); border-radius: 30px; padding: 3px 16px; font-weight: 700; font-size: 17px; }
+  .buc-lop { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 14px auto 4px; max-width: 560px; }
+  .bac-lop { flex: 1; max-width: 180px; display: grid; justify-items: center; gap: 2px; }
+  .bac-lop .huy { font-size: 34px; } .bac-lop b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 19px; } .bac-lop .d { color: var(--son); font-weight: 800; }
+  .bac-lop .cot { width: 100%; border-radius: 10px 10px 4px 4px; background: linear-gradient(#f2b134, #b98a4a); color: #fff; font-size: 28px; font-weight: 800; display: grid; place-items: start center; padding-top: 6px; }
+  .bac-lop.h1 .cot { height: 120px; } .bac-lop.h2 .cot { height: 86px; background: linear-gradient(#dee2e6, #868e96); } .bac-lop.h3 .cot { height: 64px; background: linear-gradient(#e8a87c, #a0522d); }
+  body.xem canvas.dua.lop { height: auto; max-height: 40vh; }
+  @media (max-width: 800px) { .lop-giua { grid-template-columns: 1fr; } }
   canvas.dua.dau { height: clamp(300px, 48vh, 600px); }
   @media (max-width: 700px) { canvas.dua.dau { height: 82vw; } }
   @media (max-width: 700px) { canvas.dua.chung { height: calc(52vw + 72px); } }
@@ -118,7 +146,7 @@ const FIREBASE_CONFIG = {
   <div id="man-dau" class="giay giua an">
     <h1>Cuộc đua vũ trụ</h1>
     <ul class="luat">
-      <li><b>3 chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>. Ai <b>chém đúng trước</b> thì thắng câu đó.</li>
+      <li><b>Các chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>, ai <b>chém đúng trước</b> thì thắng câu đó · 🏫 <b>Cả lớp</b> – thầy cô mở phòng, bao nhiêu bạn cũng vào được, mỗi câu chém một lần, đúng càng nhanh càng nhiều điểm.</li>
       <li>Lúc đầu mọi người cùng được chém. Chém <b>sai</b> thì quả không vỡ, và bạn phải <b>chờ tất cả các bạn còn lại mỗi người chém một lượt</b> rồi mới được chém tiếp (chơi 1 người thì thử lại ngay).</li>
       <li>Thắng câu: <b>đạn phi thuyền được nâng cấp</b> (nhiều tia hơn, to hơn). Đúng nhanh: nâng 2 cấp ⚡. Lên cấp 4 và cấp 8: <b>phi thuyền to hơn</b>.</li>
       <li>Phi thuyền tự bay, tự bắn tinh thạch 💎 và quái vật vũ trụ 👾 để ghi điểm. Đạn càng mạnh, bắn hạ càng nhanh.</li>
@@ -130,6 +158,7 @@ const FIREBASE_CONFIG = {
       <button class="nut xanh" id="nut-mot">🎯 Chơi 1 người</button>
       <button class="nut" id="nut-tao">⚔️ Tạo trận 2 người</button>
       <button class="nut" id="nut-tao4">👥 Tạo trận 4 người</button>
+      <button class="nut" id="nut-lop">🏫 Cả lớp (không giới hạn)</button>
       <button class="nut lam" id="nut-vao-hien">🔑 Vào trận bằng mã</button>
     </div>
     <div id="o-vao" class="an" style="margin-top:14px">
@@ -171,6 +200,7 @@ const FIREBASE_CONFIG = {
   <div id="man-tran" class="an">
     <div class="dau-truong"><canvas class="dua" id="cv-dua"></canvas></div>
     <div id="phan-choi">
+      <div class="lop-hang an" id="lop-hang"></div>
       <div class="cau"><span><span id="cau-de">Chuẩn bị…</span><small class="nguon" id="cau-nguon"></small></span><span class="gio" id="cau-gio"></span></div>
       <canvas class="chem" id="cv"></canvas>
     </div>
@@ -178,6 +208,39 @@ const FIREBASE_CONFIG = {
       <div class="xem-cau"><span><span id="xem-de">Đang chờ cuộc đua bắt đầu…</span><small class="nguon" id="xem-nguon"></small></span><span class="gio" id="xem-gio"></span></div>
       <div class="xem-lc" id="xem-lc"></div>
     </div>
+  </div>
+
+  <div id="man-lop" class="an">
+    <div id="lop-cho" class="giay giua">
+      <h1>🏫 Cả lớp cùng đua</h1>
+      <p style="margin:2px">Học sinh mở trò chơi, bấm <b>“🔑 Vào trận bằng mã”</b> và nhập mã:</p>
+      <div class="ma-phong" id="lop-ma">----</div>
+      <p class="lop-so-hs" id="lop-so-hs">Chưa có bạn nào vào phòng</p>
+      <div class="lop-ten" id="lop-ten"></div>
+      <div id="lop-cai">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left">
+          <label>Bộ câu hỏi:<br><select id="lop-bo"></select></label>
+          <label>Số câu:<br><select id="lop-so"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
+          <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
+        </div>
+        <p class="goi">Mỗi câu mỗi bạn chém <b>một lần</b>. Đúng: 500–1000 điểm tuỳ độ nhanh · đúng liên tiếp thưởng thêm +100 mỗi câu (tối đa +500). Màn chung hiện phi thuyền của 5 bạn dẫn đầu và bảng xếp hạng trực tiếp.</p>
+        <div class="hang-nut"><button class="nut xanh" id="lop-bat-dau" disabled>🚀 Bắt đầu</button></div>
+      </div>
+      <p id="lop-cho-xem" class="an" style="font-size:20px;font-weight:800">⏳ Chờ thầy cô bấm bắt đầu…</p>
+    </div>
+    <div id="lop-tran" class="an">
+      <div class="dau-truong"><canvas class="dua lop" id="cv-lop"></canvas></div>
+      <div class="lop-giua">
+        <div>
+          <div class="xem-cau"><span><span id="lop-de">Chuẩn bị…</span><small class="nguon" id="lop-nguon"></small></span><span class="gio" id="lop-gio"></span></div>
+          <div class="lop-dem" id="lop-dem"></div>
+          <div class="xem-lc lop-lc" id="lop-lc"></div>
+          <div class="hang-nut an" id="lop-dk" style="justify-content:flex-start"><button class="nut nho" id="lop-ket-som">⏹ Kết thúc sớm</button></div>
+        </div>
+        <div class="lop-bxh-hop"><h3>🏆 Bảng xếp hạng <small id="lop-tong"></small></h3><div class="lop-bxh" id="lop-bxh"></div></div>
+      </div>
+    </div>
+    <div id="lop-ket" class="giay giua an"></div>
   </div>
 
   <div id="man-nhap-xem" class="giay giua an">
@@ -201,7 +264,7 @@ const BO_CAU = {"toan": [["Trong số 778.636, chữ số 8 có giá trị bằn
 const $ = (id) => document.getElementById(id);
 const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
 const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
 const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
 let amBat = true, am = null;
@@ -440,7 +503,7 @@ function capNhatSuKien(sk) {
 function batDauDua(seed, batDau, ten, n, chung, dau, mau) {
   DUA.n = n || 2; DUA.dau = !!dau && DUA.n > 1; DUA.mau = mau || 100; DUA.chung = !!chung && DUA.n > 1 && !DUA.dau;
   $("cv-dua").classList.toggle("n4", DUA.n > 2 && !DUA.chung && !DUA.dau); $("cv-dua").classList.toggle("chung", DUA.chung); $("cv-dua").classList.toggle("dau", DUA.dau);
-  DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n, DUA.chung, DUA.dau, DUA.mau); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
+  DUA.opt = null; DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n, DUA.chung, DUA.dau, DUA.mau); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
   if (!DUA.dangChay) { DUA.dangChay = true; DUA.raf = requestAnimationFrame(vongDua); }
 }
 function vongDua() {
@@ -449,7 +512,7 @@ function vongDua() {
     let dich = Math.floor((gioChung() - DUA.batDau) / BUOC_MS); if (dich < 0) dich = 0;
     if (DUA.tickCuoi !== null && dich > DUA.tickCuoi) dich = DUA.tickCuoi;
     let n = 0; while (S.tick < dich && n < 4000) { buocMoPhong(S, DUA.suKien); n++; }
-    veDua(S);
+    veDua(S, DUA.opt);
   }
   DUA.raf = requestAnimationFrame(vongDua);
 }
@@ -459,6 +522,7 @@ const MAU_DOI = [
   { chinh: "#4dabf7", dam: "#1660a8", sang: "#a5d8ff", dan: "#66e3ff", nen1: "#0b1838", nen2: "#04060f", tinhVan: "rgba(70,140,255,.17)", ten: "Xanh" },
   { chinh: "#51cf66", dam: "#2b8a3e", sang: "#b2f2bb", dan: "#c0eb75", nen1: "#0b2a1a", nen2: "#030c07", tinhVan: "rgba(80,220,120,.15)", ten: "Xanh lá" },
   { chinh: "#fcc419", dam: "#c48a06", sang: "#ffec99", dan: "#ffe066", nen1: "#2a220b", nen2: "#0c0903", tinhVan: "rgba(255,200,60,.14)", ten: "Vàng" },
+  { chinh: "#b197fc", dam: "#6741d9", sang: "#e5dbff", dan: "#d0bfff", nen1: "#1e1238", nen2: "#07040f", tinhVan: "rgba(160,120,255,.16)", ten: "Tím" },
 ];
 const bamSo = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
 function chuVien(c, chu, x, y, mau, vien, rong) { c.lineJoin = "round"; c.strokeStyle = vien || "rgba(0,0,0,.75)"; c.lineWidth = rong || 4; c.strokeText(chu, x, y); c.fillStyle = mau; c.fillText(chu, x, y); }
@@ -511,8 +575,8 @@ function veQuai(c, x, y, r, d, tick) {
   c.fillStyle = mau[1]; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * r * .45, -r * .55); c.lineTo(b * r * .65, -r * 1.0); c.lineTo(b * r * .25, -r * .65); c.fill(); }
   c.restore();
 }
-function veDua(S) {
-  const cv = $("cv-dua"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+function veDua(S, opt) {
+  opt = opt || {}; const cv = opt.cv || $("cv-dua"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -529,7 +593,7 @@ function veDua(S) {
   const s = tot.s, lw = SIM_W * s, lh = SIM_H * s, so = Math.max(.55, s * 1.15), doc = !(n === 2 && tot.cot === 2);
   const xb = (W - tot.cot * lw - (tot.cot - 1) * gap) / 2, yb = (H - tot.hang * lh - (tot.hang - 1) * gap) / 2;
   const x0 = S.lan.map((_, p) => xb + (p % tot.cot) * (lw + gap)), y0s = S.lan.map((_, p) => yb + Math.floor(p / tot.cot) * (lh + gap)), y0 = y0s[0];
-  const hangDiem = S.lan.map((L) => 1 + S.lan.filter((K) => K.diem > L.diem).length), HUY = ["🥇", "🥈", "🥉", "4️⃣"];
+  const hangDiem = opt.hang || S.lan.map((L) => 1 + S.lan.filter((K) => K.diem > L.diem).length), HUY = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
   S.lan.forEach((L, p) => {
     const M = MAU_DOI[p], X = x0[p], y0 = y0s[p];
     c.save(); hcnBo(c, X, y0, lw, lh, 14); c.clip();
@@ -574,15 +638,15 @@ function veDua(S) {
     const gh = c.createLinearGradient(0, y0, 0, y0 + hb * 1.9); gh.addColorStop(0, "rgba(0,0,0,.75)"); gh.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gh; c.fillRect(X, y0, lw, hb * 1.9);
     c.textBaseline = "middle"; c.font = `800 ${fs}px ${FONT}`;
     c.textAlign = "left"; c.fillStyle = M.chinh; c.beginPath(); c.arc(X + 12, y0 + hb / 2 + 1, fs * .32, 0, 6.283); c.fill();
-    c.fillStyle = "#fff"; c.fillText(DUA.ten[p], X + 12 + fs * .6, y0 + hb / 2 + 1, lw * .5);
-    c.textAlign = "right"; c.font = `800 ${fs * 1.15}px ${FONT}`; c.fillStyle = "#ffe8a3"; c.fillText((n > 2 && L.diem > 0 ? HUY[hangDiem[p] - 1] + " " : "") + L.diem.toLocaleString("vi-VN"), X + lw - 10, y0 + hb / 2 + 1);
+    c.fillStyle = "#fff"; c.fillText((opt.ten || DUA.ten)[p], X + 12 + fs * .6, y0 + hb / 2 + 1, lw * .5);
+    c.textAlign = "right"; c.font = `800 ${fs * 1.15}px ${FONT}`; c.fillStyle = "#ffe8a3"; c.fillText(opt.diem ? (HUY[hangDiem[p] - 1] || "#" + hangDiem[p]) + " " + opt.diem[p] : (n > 2 && L.diem > 0 ? HUY[hangDiem[p] - 1] + " " : "") + L.diem.toLocaleString("vi-VN"), X + lw - 10, y0 + hb / 2 + 1);
     // ô cấp đạn
     const pw = Math.min(14, (lw * .5) / CAP_TOI_DA - 2), ph = Math.max(4, hb * .22), py = y0 + hb + 2;
     for (let k = 0; k < CAP_TOI_DA; k++) { c.fillStyle = k < L.cap ? (k >= 8 ? "#ffd43b" : k >= 4 ? M.sang : M.chinh) : "rgba(255,255,255,.14)"; hcnBo(c, X + 12 + k * (pw + 2), py, pw, ph, 2); c.fill(); }
     c.textAlign = "right"; c.font = `700 ${fs * .8}px ${FONT}`; c.fillStyle = "rgba(255,255,255,.75)";
     const cd = capDan(L.cap); c.fillText(`${cd.so} tia · sức ${cd.dmg} · ${["thuyền nhỏ", "thuyền vừa", "thuyền lớn"][hangTau(L.cap)]}`, X + lw - 10, py + ph / 2);
     // trạng thái lượt chém
-    if (n > 1 && PHONG && PHONG.trangThai === "choi" && PHONG.cau) {
+    if (n > 1 && !opt.ten && PHONG && PHONG.trangThai === "choi" && PHONG.cau) {
       const tt = PHONG.cau.tt || {}, khoa = tt.khoa && tt.khoa["p" + p], soSai = ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length;
       const chu = (khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (soSai ? `  ✖${soSai}` : "");
       c.font = `800 ${fs * .85}px ${FONT}`; const w = c.measureText(chu).width + 18, hy = y0 + lh - hb - 6;
@@ -601,7 +665,7 @@ function veDua(S) {
   c.fillStyle = MAU_DOI[0].chinh; hcnBo(c, bx, by, 6, bh * tl, 3); c.fill();
   c.fillStyle = MAU_DOI[1].chinh; hcnBo(c, bx, by + bh * tl, 6, bh * (1 - tl), 3); c.fill();
   }
-  veDemNguoc(S, c, W, H, FONT);
+  if (!opt.khongDem) veDemNguoc(S, c, W, H, FONT);
 }
 function veDemNguoc(S, c, W, H, FONT) {
   // đếm ngược xuất phát
@@ -966,7 +1030,11 @@ function batDauChem(lc, onChon) {
     ctx.globalAlpha = 1;
     const bayGio = performance.now(); CHEM.vet = CHEM.vet.filter((d) => bayGio - d.t < 160);
     if (CHEM.vet.length > 1) { ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineCap = "round"; ctx.shadowColor = "#ffe8a3"; ctx.shadowBlur = 12; for (let k = 1; k < CHEM.vet.length; k++) { ctx.lineWidth = 2 + k * 6 / CHEM.vet.length; ctx.beginPath(); ctx.moveTo(CHEM.vet[k - 1].x, CHEM.vet[k - 1].y); ctx.lineTo(CHEM.vet[k].x, CHEM.vet[k].y); ctx.stroke(); } ctx.shadowBlur = 0; }
-    if (CHEM.thongBao) { ctx.font = `800 24px ${FONT}`; const dong = chuNhieuDong(ctx, CHEM.thongBao.chu, W - 60).slice(0, 2), w = Math.max(...dong.map((d) => ctx.measureText(d).width)) + 40; ctx.fillStyle = "rgba(10,8,30,.78)"; ctx.fillRect(W / 2 - w / 2, 14, w, 16 + dong.length * 30); ctx.fillStyle = CHEM.thongBao.mau; dong.forEach((d, k) => ctx.fillText(d, W / 2, 36 + k * 30)); }
+    // dòng gợi ý: nhỏ gọn ở mép trên, không che quả
+    if (CHEM.thongBao) { const fs = Math.max(13, Math.min(16, W / 55)), lh = fs * 1.3; ctx.save(); ctx.font = `700 ${fs}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const dong = chuNhieuDong(ctx, CHEM.thongBao.chu, Math.min(W - 40, 640)).slice(0, 2), w = Math.max(...dong.map((d) => ctx.measureText(d).width)) + 24, h = dong.length * lh + 8;
+      ctx.fillStyle = "rgba(10,8,30,.6)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - w / 2, 6, w, h, h / 2 > 14 ? 12 : h / 2); else ctx.rect(W / 2 - w / 2, 6, w, h); ctx.fill();
+      ctx.fillStyle = CHEM.thongBao.mau; dong.forEach((d, k) => ctx.fillText(d, W / 2, 6 + 4 + lh * (k + .5))); ctx.restore(); }
     CHEM.raf = requestAnimationFrame(vong);
   }
   CHEM.raf = requestAnimationFrame((b) => { truoc = b; vong(b); });
@@ -1131,6 +1199,7 @@ $("nut-vao").onclick = async () => {
   if (ma.length !== 4) { $("loi-dau").textContent = "Mã phòng gồm 4 chữ số."; return; }
   let p = null; try { p = await KENH.doc("phong/" + ma); } catch (e) { $("loi-dau").textContent = "Không đọc được dữ liệu: " + (e.message || e); return; }
   if (!p) { $("loi-dau").textContent = "Không tìm thấy phòng " + ma + ". Kiểm tra lại mã nhé."; return; }
+  if (p.kieu === "lop") { vaoLop(ma, p); return; }
   const n = p.soNguoi || 2; MA = ma; SO_NGUOI = n;
   let cho = -1;
   for (let k = 1; k < n && cho < 0; k++) { const ng = p.nguoi && p.nguoi["p" + k]; if (ng && ng.ten === TEN && ng.online === false) cho = k; }   // vào lại chỗ cũ
@@ -1308,6 +1377,7 @@ function choKetThuc(p) {
 async function moManXem(ma) {
   const p = await KENH.doc("phong/" + ma);
   if (!p) { hien("man-nhap-xem"); $("loi-xem").textContent = "Không tìm thấy phòng " + ma + "."; return; }
+  if (p.kieu === "lop") { moXemLop(ma); return; }
   MA = ma; VAI = "xem"; SO_NGUOI = p.soNguoi || 2; document.body.classList.add("xem"); $("nut-toan").classList.remove("an");
   hienThanhDau(); hien("man-tran"); $("phan-choi").classList.add("an"); $("phan-xem").classList.remove("an"); $("nut-chieu").classList.add("an");
   if (!p.dua) { DUA.ten = tenTuPhong(p); batDauDua(1, gioChung() + 1e12, DUA.ten, SO_NGUOI); }
@@ -1324,10 +1394,262 @@ $("nut-chieu").onclick = async () => {
   if (!w) alert("Trình duyệt đã chặn cửa sổ bật lên. Hãy cho phép cửa sổ bật lên (biểu tượng trên thanh địa chỉ) rồi bấm lại.");
 };
 
+/* ================== CHẾ ĐỘ CẢ LỚP (không giới hạn số người) ==================
+   Máy thầy cô tạo phòng, điều khiển và làm màn chiếu. Học sinh vào bằng mã lúc nào cũng được.
+   Mỗi câu mỗi bạn chém MỘT lần. Đúng: 500–1000 điểm tuỳ độ nhanh; đúng liên tiếp thưởng +100 mỗi câu (tối đa +500).
+   Màn chung: phi thuyền 5 bạn dẫn đầu (kèm tên) + bảng xếp hạng trực tiếp. */
+const LOP = { id: null, laChu: false, seed: null, sims: new Map(), raf: 0, cauDangChoi: -1, giaiDaHien: -1, daChot: {}, ketDaHien: false, p: null, tickCuoi: null, demGio: null, cauChieu: -1, giaiChieu: -1, ketChieu: false };
+let LP = null;   // trạng thái trọng tài – chỉ có ở máy thầy cô
+const diemCau = (dung, giay, gioiHan) => (dung ? Math.round(500 + 500 * Math.max(0, 1 - giay / gioiHan)) : 0);
+const thuongChuoi = (chuoi) => (chuoi >= 2 ? Math.min(500, 100 * (chuoi - 1)) : 0);
+const tickLop = (p) => Math.max(0, Math.floor((gioChung() - p.dua.batDau) / BUOC_MS));
+function dsHocSinh(p) { return Object.entries((p && p.nguoi) || {}).filter(([, v]) => v && v.ten).map(([id, v]) => ({ id, ten: v.ten, online: v.online !== false, vao: v.vao || 0 })); }
+function xepHang(p) {
+  const d = (p && p.diem) || {};
+  return dsHocSinh(p).map((h) => { const x = d[h.id] || {}; return { ...h, d: x.d || 0, dg: x.dg || 0, c: x.c || 0 }; })
+    .sort((a, b) => b.d - a.d || b.dg - a.dg || a.vao - b.vao);
+}
+// sự kiện nâng cấp phi thuyền của một bạn (lấy từ kết quả từng câu)
+function suKienLop(p, id) {
+  return Object.values((p && p.kq) || {}).filter((k) => k && k.ds && k.ds[id]).map((k) => ({ tick: k.tick, p: 0, so: k.ds[id] })).sort((a, b) => a.tick - b.tick).map((e, n) => ({ ...e, n }));
+}
+function capNhatSuKienDs(ds) {
+  if (DUA.S && ds.some((e, k) => k >= DUA.S.skXong && e.tick <= DUA.S.tick)) { DUA.suKien = ds; DUA.S = taoMoPhong(DUA.seed, DUA.n); return; }
+  DUA.suKien = ds;
+}
+
+/* ---------- MÁY THẦY CÔ: tạo phòng & làm trọng tài ---------- */
+async function taoPhongLop() {
+  if (!CO_MANG) { if (THIEU_THU_VIEN) $("loi-dau").textContent = "Không tải được thư viện Firebase – kiểm tra Internet rồi tải lại trang."; else hien("man-cau-hinh"); return; }
+  VAI = "chu-lop"; LOP.laChu = true; SO_NGUOI = 99;
+  document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = true));
+  for (let lan = 0; lan < 12 && !MA; lan++) {
+    const ma = String(1000 + Math.floor(Math.random() * 9000));
+    try { if (await KENH.taoMoi("phong/" + ma, { taoLuc: Date.now(), kieu: "lop", trangThai: "cho" })) MA = ma; }
+    catch (e) { $("loi-dau").textContent = "Không tạo được phòng: " + (e.message || e); document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = false)); return; }
+  }
+  if (!MA) { $("loi-dau").textContent = "Không tạo được mã phòng, thử lại nhé."; document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = false)); return; }
+  KENH.khiRoi(goc(), null);
+  hienThanhDau(); moManLop(); $("nut-chieu").classList.remove("an");
+  KENH.nghe(goc(), (p) => { PHONG = p; LOP.p = p; if (!p) return; veManLop(p); if (LP && !LP.daKetThuc) lpKiemTra(p); });
+}
+$("nut-lop").onclick = taoPhongLop;
+$("lop-bat-dau").onclick = async () => {
+  const bo = $("lop-bo").value, soCau = +$("lop-so").value, giay = +$("lop-giay").value;
+  const kho = bo === "tron" ? Object.values(BO_CAU).flat() : BO_CAU[bo];
+  let ds = tron(kho); while (ds.length < soCau) ds = ds.concat(tron(kho));
+  LP = { ds: ds.slice(0, soCau).map((q) => { const t = tron([0, 1, 2, 3]); return { de: q[0], lc: t.map((i) => q[i + 1]), dung: t.indexOf(0), nguon: q[5] || "" }; }),
+    i: -1, giay, daGiai: true, sapGiai: false, daKetThuc: false, hen: null, chuoi: {}, tong: {}, dg: {} };
+  $("lop-bat-dau").disabled = true;
+  const batDau = gioChung() + 4000, seed = Math.floor(Math.random() * 2 ** 31);
+  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo }, dua: { seed, batDau }, cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null });
+  setTimeout(() => { if (!LP.daKetThuc) lpGuiCau(); }, 4500);
+};
+async function lpGuiCau() {
+  if (LP.daKetThuc) return;
+  LP.i++; LP.daGiai = false; LP.sapGiai = false; const q = LP.ds[LP.i];
+  await KENH.capNhat(goc(), { trangThai: "choi", cau: { i: LP.i, tong: LP.ds.length, de: q.de, lc: q.lc, giay: LP.giay, bd: gioChung() }, giai: null });
+  clearTimeout(LP.hen); LP.hen = setTimeout(lpGiai, LP.giay * 1000 + 1200);
+}
+// cả lớp (những bạn đang kết nối) đã trả lời hết thì công bố luôn, không chờ hết giờ
+function lpKiemTra(p) {
+  if (LP.daGiai || LP.sapGiai || p.trangThai !== "choi" || !p.cau || p.cau.i !== LP.i) return;
+  const tl = (p.tl && p.tl[LP.i]) || {}, online = dsHocSinh(p).filter((h) => h.online);
+  if (online.length && online.every((h) => tl[h.id])) { LP.sapGiai = true; clearTimeout(LP.hen); LP.hen = setTimeout(lpGiai, 700); }
+}
+async function lpGiai() {
+  if (LP.daGiai || LP.daKetThuc) return; LP.daGiai = true; clearTimeout(LP.hen);
+  const p = PHONG, q = LP.ds[LP.i], bd = p.cau.bd, tl = (p.tl && p.tl[LP.i]) || {}, tk = [0, 0, 0, 0], kq = {}, upd = {};
+  let soTL = 0;
+  for (const h of dsHocSinh(p)) {
+    const a = tl[h.id]; if (a) { soTL++; if (a.k >= 0 && a.k < 4) tk[a.k]++; }
+    const dung = !!a && a.k === q.dung, giay = a ? Math.max(0, (a.luc - bd) / 1000) : LP.giay;
+    const chuoi = dung ? (LP.chuoi[h.id] || 0) + 1 : 0, them = diemCau(dung, giay, LP.giay), thuong = dung ? thuongChuoi(chuoi) : 0;
+    LP.chuoi[h.id] = chuoi; LP.tong[h.id] = (LP.tong[h.id] || 0) + them + thuong; LP.dg[h.id] = (LP.dg[h.id] || 0) + (dung ? 1 : 0);
+    upd["diem/" + h.id] = { d: LP.tong[h.id], c: chuoi, dg: LP.dg[h.id], them: them + thuong, thuong, k: a ? a.k : -1, i: LP.i };
+    if (dung) kq[h.id] = giay <= LP.giay * 0.4 ? 2 : 1;
+  }
+  upd.trangThai = "giai"; upd.giai = { i: LP.i, dung: q.dung, tk, so: soTL, nguon: q.nguon };
+  upd["kq/" + LP.i] = { tick: tickLop(p) + 120, ds: kq };   // nâng cấp phi thuyền của các bạn trả lời đúng
+  await KENH.capNhat(goc(), upd);
+  setTimeout(() => { if (LP.daKetThuc) return; if (LP.i + 1 >= LP.ds.length) lpKetThuc(); else lpGuiCau(); }, 4500);
+}
+async function lpKetThuc() {
+  if (!LP || LP.daKetThuc) return; LP.daKetThuc = true; clearTimeout(LP.hen);
+  await KENH.capNhat(goc(), { trangThai: "ketthuc", ketThuc: { tick: tickLop(PHONG) + 150 } });
+}
+$("lop-ket-som").onclick = () => hopThoai("Kết thúc trận và công bố kết quả ngay?", [["✔ Kết thúc", "xanh", () => { dongHop(); lpKetThuc(); }], ["Chơi tiếp", "lam", dongHop]]);
+
+/* ---------- MÀN CHUNG (máy thầy cô và màn chiếu) ---------- */
+function moManLop() {
+  hien("man-lop"); document.body.classList.add("lop");
+  $("lop-cai").classList.toggle("an", !LOP.laChu); $("lop-cho-xem").classList.toggle("an", LOP.laChu); $("lop-dk").classList.toggle("an", !LOP.laChu);
+  $("lop-ma").textContent = MA;
+  if (!$("lop-bo").options.length) $("lop-bo").innerHTML = [...$("bo-cau").options].filter((o) => o.value !== "tu").map((o) => `<option value="${o.value}">${o.textContent}</option>`).join("");
+  if (!LOP.raf) LOP.raf = requestAnimationFrame(vongLop);
+}
+function veManLop(p) {
+  const tt = p.trangThai, hs = dsHocSinh(p);
+  if (tt === "cho") {
+    LOP.seed = null; LOP.ketChieu = false; LOP.cauChieu = -1; LOP.giaiChieu = -1;
+    ["lop-tran", "lop-ket"].forEach((id) => $(id).classList.add("an")); $("lop-cho").classList.remove("an");
+    $("lop-so-hs").textContent = hs.length ? `👥 ${hs.length} bạn đã vào phòng` : "Chưa có bạn nào vào phòng";
+    const co = new Set([...$("lop-ten").children].map((e) => e.dataset.id));
+    for (const h of hs) if (!co.has(h.id)) { const s = document.createElement("span"); s.dataset.id = h.id; s.textContent = h.ten; $("lop-ten").appendChild(s); }
+    [...$("lop-ten").children].forEach((e) => { const h = hs.find((x) => x.id === e.dataset.id); if (!h) e.remove(); else e.classList.toggle("vang", !h.online); });
+    $("lop-bat-dau").disabled = !hs.length;
+    return;
+  }
+  if (p.dua && LOP.seed !== p.dua.seed) {
+    LOP.seed = p.dua.seed; LOP.sims.clear(); LOP.tickCuoi = null; DUA.batDau = p.dua.batDau; DUA.tickCuoi = null;
+    $("lop-cho").classList.add("an"); $("lop-ket").classList.add("an"); $("lop-tran").classList.remove("an");
+    $("lop-de").textContent = "Cuộc đua sắp bắt đầu…"; $("lop-lc").innerHTML = ""; $("lop-dem").textContent = ""; $("lop-nguon").textContent = "";
+  }
+  veBXH(p);
+  const c = p.cau;
+  if (c && tt === "choi" && LOP.cauChieu !== c.i) {
+    LOP.cauChieu = c.i; $("lop-de").textContent = `Câu ${c.i + 1}/${c.tong}: ${c.de}`; $("lop-nguon").textContent = "";
+    $("lop-lc").innerHTML = c.lc.map((t, k) => `<div id="llc-${k}" style="--m:${MAU_LC[k]}"><i class="thanh"></i><span><b>${CHU[k]}.</b> ${esc(t)}</span><span class="so" id="llc-so-${k}"></span></div>`).join("");
+    clearInterval(LOP.demGio);
+    const ve = () => { const con = Math.max(0, Math.ceil(c.giay - (gioChung() - c.bd) / 1000)); $("lop-gio").textContent = con; if (con <= 0) clearInterval(LOP.demGio); };
+    ve(); LOP.demGio = setInterval(ve, 250);
+  }
+  if (c && tt === "choi") { const da = Object.keys((p.tl && p.tl[c.i]) || {}).length, on = hs.filter((h) => h.online).length; $("lop-dem").textContent = `✋ Đã trả lời: ${da}/${Math.max(on, da)} bạn`; }
+  if (p.giai && tt !== "choi" && LOP.giaiChieu !== p.giai.i) {
+    LOP.giaiChieu = p.giai.i; clearInterval(LOP.demGio); $("lop-gio").textContent = "";
+    const g = p.giai, tong = Math.max(1, g.so), dungPct = Math.round(g.tk[g.dung] / tong * 100);
+    g.tk.forEach((n, k) => { const el = $("llc-" + k); if (!el) return; el.classList.add(k === g.dung ? "dung" : "mo"); el.querySelector(".thanh").style.width = (n / tong * 100) + "%"; $("llc-so-" + k).textContent = `${n} bạn`; });
+    $("lop-dem").textContent = `✔ ${g.tk[g.dung]}/${g.so} bạn trả lời đúng (${dungPct}%)${dungPct < 50 ? " – câu này cả lớp cần xem lại!" : ""}`;
+    $("lop-nguon").textContent = g.nguon ? "📖 " + g.nguon : "";
+  }
+  if (tt === "ketthuc" && p.ketThuc && !LOP.ketChieu) { LOP.ketChieu = true; LOP.tickCuoi = p.ketThuc.tick; setTimeout(() => ketLopChieu(PHONG), 2600); }
+}
+// bảng xếp hạng: các dòng trượt lên xuống khi đổi hạng
+function veBXH(p) {
+  const ds = xepHang(p), el = $("lop-bxh"), top = ds.slice(0, 10), H = 46;
+  $("lop-tong").textContent = `(${ds.length} bạn)`;
+  el.style.height = top.length * H + "px";
+  const giu = new Set();
+  top.forEach((h, k) => {
+    let r = el.querySelector(`[data-id="${h.id}"]`);
+    if (!r) { r = document.createElement("div"); r.className = "dong"; r.dataset.id = h.id; r.style.transform = `translateY(${top.length * H}px)`; r.style.opacity = 0; el.appendChild(r); }
+    r.innerHTML = `<b>${["🥇", "🥈", "🥉"][k] || k + 1}</b><span>${esc(h.ten)}</span>${h.c >= 2 ? `<i>🔥${h.c}</i>` : ""}<em>${h.d.toLocaleString("vi-VN")}</em>`;
+    const y = k * H; requestAnimationFrame(() => { r.style.transform = `translateY(${y}px)`; r.style.opacity = 1; });
+    giu.add(h.id);
+  });
+  [...el.children].forEach((r) => { if (!giu.has(r.dataset.id)) r.remove(); });
+}
+// phi thuyền 5 bạn dẫn đầu: mỗi bạn một mô phỏng riêng (cùng hạt giống), chạy lại từ đầu khi mới lọt vào top
+function vongLop() {
+  LOP.raf = requestAnimationFrame(vongLop);
+  const p = LOP.p; if (!p || !p.dua || $("lop-tran").classList.contains("an")) return;
+  let dich = tickLop(p); if (LOP.tickCuoi != null && dich > LOP.tickCuoi) dich = LOP.tickCuoi;
+  const top = xepHang(p).slice(0, 5); if (!top.length) return;
+  const lan = [], ten = [], diem = [], hang = []; let tick = Infinity;
+  top.forEach((h, k) => {
+    let o = LOP.sims.get(h.id);
+    if (!o) { o = { S: taoMoPhong(p.dua.seed, 1), sk: [] }; LOP.sims.set(h.id, o); }
+    const sk = suKienLop(p, h.id);
+    if (sk.length !== o.sk.length) { if (sk.some((e, j) => j >= o.S.skXong && e.tick <= o.S.tick)) o.S = taoMoPhong(p.dua.seed, 1); o.sk = sk; }
+    let n = 0; while (o.S.tick < dich && n < 2500) { buocMoPhong(o.S, o.sk); n++; }
+    lan.push(o.S.lan[0]); ten.push(h.ten); diem.push(h.d.toLocaleString("vi-VN")); hang.push(k + 1); tick = Math.min(tick, o.S.tick);
+  });
+  veDua({ tick, lan }, { cv: $("cv-lop"), ten, diem, hang, khongDem: tick > 0 });
+}
+function bucVinhDanh(ds) {
+  const top = ds.slice(0, 3), thuTu = top.length === 3 ? [1, 0, 2] : top.length === 2 ? [1, 0] : [0];
+  return `<div class="buc-lop">${thuTu.map((h) => { const r = top[h]; return `<div class="bac-lop h${h + 1}"><span class="huy">${["🥇", "🥈", "🥉"][h]}</span><b>${esc(r.ten)}</b><span class="d">${r.d.toLocaleString("vi-VN")}</span><div class="cot">${h + 1}</div></div>`; }).join("")}</div>`;
+}
+function bangLop(ds, toi, gioiHan) {
+  let dong = ds.map((r, k) => ({ r, k })).filter(({ r, k }) => k < gioiHan || r.id === toi);
+  return `<table class="bxh"><tr><th>Hạng</th><th>Tên</th><th>Điểm</th><th>Câu đúng</th><th>Chuỗi cuối</th></tr>${dong.map(({ r, k }) => `<tr class="${r.id === toi ? "toi" : ""}"><td>${["🥇", "🥈", "🥉"][k] || k + 1}</td><td>${esc(r.ten)}</td><td><b>${r.d.toLocaleString("vi-VN")}</b></td><td>${r.dg}</td><td>${r.c >= 2 ? "🔥" + r.c : r.c}</td></tr>`).join("")}</table>`;
+}
+function ketLopChieu(p) {
+  const ds = xepHang(p); keu("thang");
+  $("lop-tran").classList.add("an"); const k = $("lop-ket"); k.classList.remove("an");
+  k.innerHTML = `<h1>🏆 Kết quả cả lớp</h1><p style="font-size:19px">${ds.length} bạn tham gia · ${(p.cauHinh && p.cauHinh.soCau) || ""} câu hỏi</p>${ds.length ? bucVinhDanh(ds) : ""}${bangLop(ds, null, 40)}
+    <div class="hang-nut" style="margin-top:14px">${LOP.laChu ? `<button class="nut xanh" id="lop-lai">🔁 Chơi lại (cùng phòng)</button>` : ""}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
+  if (LOP.laChu) $("lop-lai").onclick = () => { LP = null; KENH.capNhat(goc(), { trangThai: "cho", cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null, dua: null }); };
+}
+
+/* ---------- MÁY HỌC SINH ---------- */
+async function vaoLop(ma, p) {
+  MA = ma; VAI = "hs"; SO_NGUOI = 99;
+  let id = null; try { id = sessionStorage.getItem("dk-lop-" + ma); } catch (e) {}
+  if (!id) { id = "h" + Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("dk-lop-" + ma, id); } catch (e) {} }
+  LOP.id = id;
+  await KENH.ghi(goc() + "/nguoi/" + id, { ten: TEN, online: true, vao: (p.nguoi && p.nguoi[id] && p.nguoi[id].vao) || gioChung() });
+  KENH.khiRoi(goc() + "/nguoi/" + id + "/online", false);
+  hienThanhDau(); hien("man-cho"); $("cho-chu-phong").classList.add("an"); $("cho-khach").classList.remove("an"); $("cho-ma-khach").textContent = MA;
+  $("cho-vai").innerHTML = "🏫 Chế độ <b>Cả lớp</b>: mỗi câu chém <b>một lần</b>. Đúng càng nhanh càng nhiều điểm (500–1000), đúng liên tiếp được thưởng chuỗi 🔥.";
+  KENH.nghe(goc(), (ph) => {
+    PHONG = ph; LOP.p = ph;
+    if (!ph) { if (!LOP.ketDaHien) { hien("man-ket"); $("man-ket").innerHTML = `<h1>Phòng đã đóng</h1><p>Thầy cô đã đóng phòng.</p><div class="hang-nut"><button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`; } return; }
+    xuLyHocSinh(ph);
+  });
+}
+function xuLyHocSinh(p) {
+  const tt = p.trangThai;
+  if (tt === "cho") {
+    if (LOP.seed !== null) { LOP.seed = null; LOP.ketDaHien = false; $("man-ket").classList.add("an"); $("phan-choi").classList.remove("an"); $("lop-hang").classList.add("an"); hien("man-cho"); }
+    $("cho-ds").textContent = `👥 Đã có ${dsHocSinh(p).length} bạn trong phòng`;
+    return;
+  }
+  if (p.dua && LOP.seed !== p.dua.seed) {
+    LOP.seed = p.dua.seed; LOP.cauDangChoi = -1; LOP.giaiDaHien = -1; LOP.ketDaHien = false; LOP.daChot = {};
+    hien("man-tran"); $("man-ket").classList.add("an"); $("phan-choi").classList.remove("an"); $("lop-hang").classList.remove("an");
+    batDauDua(p.dua.seed, p.dua.batDau, [TEN], 1); batDauChem(null, null); khoaChem("Chuẩn bị xuất phát…"); $("cau-de").textContent = "Cuộc đua sắp bắt đầu…";
+  }
+  if (!p.dua) return;
+  capNhatSuKienDs(suKienLop(p, LOP.id));
+  const ds = xepHang(p), hang = ds.findIndex((h) => h.id === LOP.id), toi = ds[hang];
+  if (toi) DUA.opt = { ten: [TEN], diem: [toi.d.toLocaleString("vi-VN") + " điểm"], hang: [hang + 1] };
+  if (toi) $("lop-hang").innerHTML = `🏅 Hạng <b>${hang + 1}</b>/${ds.length} · <b>${toi.d.toLocaleString("vi-VN")}</b> điểm${toi.c >= 2 ? ` · 🔥 chuỗi ${toi.c}` : ""}`;
+  if (p.cau && tt === "choi" && LOP.cauDangChoi !== p.cau.i) { LOP.cauDangChoi = p.cau.i; batDauCauLop(p); }
+  if (p.giai && tt !== "choi" && LOP.giaiDaHien !== p.giai.i) { LOP.giaiDaHien = p.giai.i; hienGiaiLop(p); }
+  if (tt === "ketthuc" && p.ketThuc && !LOP.ketDaHien) { LOP.ketDaHien = true; DUA.tickCuoi = p.ketThuc.tick; setTimeout(() => ketLopHS(PHONG), 2600); }
+}
+function batDauCauLop(p) {
+  const c = p.cau, chot = () => khoaChem("✔ Đã chốt đáp án – chờ cả lớp…", "#8ff0b8");
+  $("cau-de").textContent = `Câu ${c.i + 1}/${c.tong}: ${c.de}`; $("cau-nguon").textContent = "";
+  const daTL = LOP.daChot[c.i] || (p.tl && p.tl[c.i] && p.tl[c.i][LOP.id]);
+  batDauChem(c.lc, daTL ? null : (k) => {
+    if (LOP.daChot[c.i]) return; LOP.daChot[c.i] = k + 1;
+    KENH.ghi(goc() + "/tl/" + c.i + "/" + LOP.id, { k, luc: gioChung() }); chot();
+  });
+  if (daTL) chot(); else CHEM.thongBao = { chu: "Chém MỘT lần – đúng và nhanh thì nhiều điểm!", mau: "#8ff0b8" };
+  clearInterval(SV.demNguoc);
+  const ve = () => { const con = Math.max(0, Math.ceil(c.giay - (gioChung() - c.bd) / 1000)); $("cau-gio").textContent = con; if (con <= 0) { clearInterval(SV.demNguoc); if (!LOP.daChot[c.i]) khoaChem("⏰ Hết giờ!", "#ff8a80"); } };
+  ve(); SV.demNguoc = setInterval(ve, 250);
+}
+function hienGiaiLop(p) {
+  clearInterval(SV.demNguoc); $("cau-gio").textContent = "";
+  const g = p.giai, c = p.cau || { lc: ["", "", "", ""] }, toi = p.diem && p.diem[LOP.id], dapAn = `${CHU[g.dung]}. ${c.lc[g.dung]}`;
+  chemCat(g.dung); $("cau-nguon").textContent = g.nguon ? "📖 " + g.nguon : "";
+  if (toi && toi.i === g.i && toi.them > 0) { khoaChem(`✔ Chính xác! +${toi.them} điểm${toi.thuong ? ` (🔥 chuỗi ${toi.c}: thưởng +${toi.thuong})` : ""}`, "#8ff0b8"); keu("len"); }
+  else if (toi && toi.i === g.i && toi.k >= 0) { chemSai(toi.k); khoaChem(`✖ Chưa đúng – đáp án: ${dapAn}`, "#ff8a80"); keu("sai"); }
+  else { khoaChem(`⏰ Bạn chưa trả lời – đáp án: ${dapAn}`, "#ffa94d"); keu("sai"); }
+}
+function ketLopHS(p) {
+  const ds = xepHang(p), hang = ds.findIndex((h) => h.id === LOP.id), toi = ds[hang];
+  const tieuDe = hang === 0 ? "🏆 BẠN ĐỨNG NHẤT CẢ LỚP!" : hang > 0 && hang < 3 ? `🎉 Bạn đứng hạng ${hang + 1}!` : hang >= 0 ? `Bạn đứng hạng ${hang + 1}/${ds.length}` : "Kết quả cả lớp";
+  keu(hang >= 0 && hang < 3 ? "thang" : "thua");
+  khoaChem(""); $("cau-de").textContent = tieuDe; $("phan-choi").classList.add("an");
+  const k = $("man-ket"); k.classList.remove("an");
+  k.innerHTML = `<h1>${tieuDe}</h1>${toi ? `<p style="font-size:20px"><b>${toi.d.toLocaleString("vi-VN")}</b> điểm · ${toi.dg} câu đúng</p>` : ""}${bucVinhDanh(ds)}${bangLop(ds, LOP.id, 10)}
+    <div class="hang-nut" style="margin-top:14px"><p class="goi">Chờ thầy cô bấm “Chơi lại” hoặc</p><button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
+  $("man-tran").after(k);
+}
+async function moXemLop(ma) {
+  MA = ma; VAI = "xem"; LOP.laChu = false; SO_NGUOI = 99; document.body.classList.add("xem"); $("nut-toan").classList.remove("an");
+  hienThanhDau(); moManLop();
+  KENH.nghe("phong/" + ma, (p) => { PHONG = p; LOP.p = p; if (!p) { $("lop-so-hs").textContent = "Phòng đã đóng."; return; } veManLop(p); });
+}
+
 /* ================== KHỞI ĐỘNG ================== */
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
 if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
-else { CO_MANG = khoiTaoKenh(); hien("man-dau"); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
+else { CO_MANG = khoiTaoKenh(); hien("man-dau"); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-lop", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
 </script>
 </body>
 </html>
