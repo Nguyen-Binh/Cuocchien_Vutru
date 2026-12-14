@@ -72,6 +72,7 @@ const FIREBASE_CONFIG = {
   @media (min-width: 900px) {
     #man-tran.ngang { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "dua cau" "chem chem"; gap: 0 14px; }
     #man-tran.ngang .dau-truong { grid-area: dua; }
+    #man-tran.ngang.dao { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "cau dua" "chem chem"; }
     #man-tran.ngang #phan-choi { display: contents; }
     #man-tran.ngang .cot-cau { grid-area: cau; display: flex; flex-direction: column; gap: 8px; margin: 8px 0; min-width: 0; }
     #man-tran.ngang .cot-cau .lop-hang { align-self: flex-start; margin: 0; }
@@ -105,6 +106,8 @@ const FIREBASE_CONFIG = {
   .cq-ds button:hover { transform: translateY(-3px); }
   .cq-ds button.chon { border-color: #ffd43b; box-shadow: 0 0 0 3px rgba(255,212,59,.35), 0 0 18px #ffd43b; }
   .cq-ds button span { font-weight: 800; font-size: 15px; } .cq-ds button small { font-size: 12px; color: #a5d8ff; min-height: 1.3em; }
+  @keyframes rungBom { 0%, 100% { transform: none; } 20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); } 60% { transform: translate(-5px, -3px); } 80% { transform: translate(4px, 3px); } }
+  canvas.chem.rung-bom { animation: rungBom .45s; }
   .nguon { display: block; font-size: .62em; font-weight: 700; color: #1864ab; margin-top: 2px; }
   .nguon:empty { display: none; }
   .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
@@ -1772,6 +1775,69 @@ function keu(loai) {
   } catch (e) {}
 }
 $("nut-am").onclick = () => { amBat = !amBat; $("nut-am").textContent = amBat ? "🔊" : "🔇"; };
+/* Game soundscape: short synthesised cues, with no external media downloads. */
+const AM_GAME = { daNghe: new Set(), lanCuoi: 0, may: null, nen: null };
+function amNgan(f, d, type, vol, endFreq, delay) {
+  if (!amBat || !am || am.state !== "running") return;
+  const o = am.createOscillator(), g = am.createGain(), start = am.currentTime + (delay || 0);
+  o.type = type; o.frequency.setValueAtTime(f, start);
+  if (endFreq) o.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), start + d);
+  g.gain.setValueAtTime(.001, start); g.gain.exponentialRampToValueAtTime(vol, start + .012);
+  g.gain.exponentialRampToValueAtTime(.001, start + d);
+  o.connect(g); g.connect(am.destination); o.start(start); o.stop(start + d + .02);
+}
+function keuGame(loai) {
+  if (!amBat) return;
+  try {
+    am = am || new (window.AudioContext || window.webkitAudioContext)();
+    if (am.state === "suspended") { am.resume(); return; }
+    if (loai === "laser") { amNgan(880, .12, "sawtooth", .014, 310); amNgan(1280, .08, "sine", .016, 660); }
+    if (loai === "no") { amNgan(240, .28, "sawtooth", .032, 55); amNgan(110, .32, "triangle", .026, 36); }
+    if (loai === "va" || loai === "trung") { amNgan(310, .18, "square", .024, 95); amNgan(92, .23, "sine", .025, 42); }
+    if (loai === "don") { amNgan(390, .16, "triangle", .024, 950); amNgan(650, .12, "sine", .018, 1200, .05); }
+    if (loai === "sieu") { amNgan(170, .5, "sawtooth", .025, 1100); amNgan(440, .36, "sine", .027, 1320, .12); }
+    if (loai === "len") { amNgan(523, .12, "sine", .025, 784); amNgan(784, .2, "sine", .025, 1175, .1); }
+  } catch (e) {}
+}
+function capNhatAmGame(S) {
+  if (!am || am.state !== "running") return;
+  const active = !!(S && !S.dau && amBat && !document.hidden && !$("man-tran").classList.contains("an"));
+  if (!AM_GAME.may) {
+    AM_GAME.may = am.createOscillator(); AM_GAME.nen = am.createGain();
+    const filter = am.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 180;
+    AM_GAME.may.type = "sawtooth"; AM_GAME.may.frequency.value = 58;
+    AM_GAME.nen.gain.value = 0; AM_GAME.may.connect(filter); filter.connect(AM_GAME.nen);
+    AM_GAME.nen.connect(am.destination); AM_GAME.may.start();
+  }
+  const now = am.currentTime, cap = active ? Math.max(...S.lan.map(L => L.cap), 0) : 0;
+  AM_GAME.may.frequency.setTargetAtTime(58 + Math.min(36, cap * 3), now, .18);
+  AM_GAME.nen.gain.setTargetAtTime(active ? .0035 : 0, now, .08);
+}
+function amHieuGame(S) {
+  capNhatAmGame(S);
+  if (!amBat || !am || am.state !== "running" || document.hidden ||
+      $("man-tran").classList.contains("an")) return;
+  const fresh = [], cut = S.tick - 18;
+  S.lan.forEach((L, p) => L.hieu.forEach((h) => {
+    if (h.tick < cut) return;
+    const key = p + ":" + h.tick + ":" + h.loai + ":" + (h.x ?? "") + ":" +
+      (h.y ?? "") + ":" + (h.chieu ?? "");
+    if (AM_GAME.daNghe.has(key)) return;
+    AM_GAME.daNghe.add(key);
+    if (h.loai === "no" || h.loai === "va" || h.loai === "len" ||
+        h.loai === "trung" || h.loai === "don") fresh.push(h);
+  }));
+  if (AM_GAME.daNghe.size > 600) AM_GAME.daNghe.clear();
+  const rank = { no: 1, va: 2, trung: 3, don: 4, len: 5 };
+  fresh.sort((a, b) => (rank[a.loai] || 9) - (rank[b.loai] || 9));
+  const h = fresh[0];
+  if (h && performance.now() - AM_GAME.lanCuoi > 110) {
+    keuGame(h.loai === "don" && h.chieu === "sieu" ? "sieu" : h.loai);
+    AM_GAME.lanCuoi = performance.now();
+  } else if (!S.dau && S.tick > 0 && S.tick % 13 < 2 && performance.now() - AM_GAME.lanCuoi > 420) {
+    keuGame("laser"); AM_GAME.lanCuoi = performance.now();
+  }
+}
 
 /* ================== KÊNH DỮ LIỆU: Firebase hoặc chế độ thử trên 1 máy (?thu=1) ================== */
 let LECH_GIO = 0;   // chênh lệch đồng hồ máy này so với máy chủ Firebase
@@ -1859,11 +1925,16 @@ function apSuKien(S, suKien) {
 function buocChung(S) {
   const n = S.lan.length, FW = S.W, vung = FW / n;
   if (--S.tSinh <= 0) {
-    const r = S.rng, quai = r() < 0.28, x = 30 + Math.floor(r() * (FW - 60));
-    const hpMax = quai ? 4 + Math.floor(r() * 5 + S.tick / 2000) : 1 + Math.floor(r() * 5 + S.tick / 2600);
-    const kt = quai ? 20 + Math.floor(hpMax / 3) : 11 + Math.floor(hpMax * 2.2);
-    const vy = quai ? 1 + r() * 0.5 : 0.9 + r() * 0.8, vx = quai ? (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6) : 0, hinh = Math.floor(r() * 1000);
-    S.dich.push({ id: S.id++, quai, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
+    const r = S.rng, loai = r(), quai = loai < .34, tauDich = loai >= .34 && loai < .48;
+    const x = 30 + Math.floor(r() * (FW - 60));
+    const hpMax = tauDich ? 3 + Math.floor(r() * 4 + S.tick / 2600) :
+      quai ? 4 + Math.floor(r() * 5 + S.tick / 2000) : 1 + Math.floor(r() * 5 + S.tick / 2600);
+    const kt = tauDich ? 18 + Math.floor(hpMax / 4) : quai ? 20 + Math.floor(hpMax / 3) : 11 + Math.floor(hpMax * 2.2);
+    const vy = tauDich ? 2 + r() * .65 : quai ? 1 + r() * .5 : .9 + r() * .8;
+    const vx = tauDich ? (r() < .5 ? -1 : 1) * (.45 + r() * .55) :
+      quai ? (r() < .5 ? -1 : 1) * (.5 + r() * .6) : 0;
+    const hinh = Math.floor(r() * 1000);
+    S.dich.push({ id: S.id++, quai, tauDich, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
     S.tSinh = Math.max(10, Math.round((Math.max(19, 46 - Math.floor(S.tick / 900) * 2) + Math.floor(r() * 12)) / S.heSo));
   }
   for (const d of S.dich) { d.y += d.vy; d.x += d.vx; if ((d.x < 20 && d.vx < 0) || (d.x > FW - 20 && d.vx > 0)) d.vx = -d.vx; }
@@ -1911,11 +1982,16 @@ function buocMoPhong(S, suKien) {
   if (S.chung) { buocChung(S); return; }
   // sinh tinh thạch / quái vật – giống hệt nhau ở cả hai làn
   if (--S.tSinh <= 0) {
-    const r = S.rng, quai = r() < 0.28, x = 30 + Math.floor(r() * 740);
-    const hpMax = quai ? 4 + Math.floor(r() * 5 + S.tick / 2000) : 1 + Math.floor(r() * 5 + S.tick / 2600);
-    const kt = quai ? 20 + Math.floor(hpMax / 3) : 11 + Math.floor(hpMax * 2.2);
-    const vy = quai ? 1 + r() * 0.5 : 0.9 + r() * 0.8, vx = quai ? (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6) : 0, hinh = Math.floor(r() * 1000), id = S.id++;
-    for (const L of S.lan) L.dich.push({ id, quai, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
+    const r = S.rng, loai = r(), quai = loai < .34, tauDich = loai >= .34 && loai < .48;
+    const x = 30 + Math.floor(r() * 740);
+    const hpMax = tauDich ? 3 + Math.floor(r() * 4 + S.tick / 2600) :
+      quai ? 4 + Math.floor(r() * 5 + S.tick / 2000) : 1 + Math.floor(r() * 5 + S.tick / 2600);
+    const kt = tauDich ? 18 + Math.floor(hpMax / 4) : quai ? 20 + Math.floor(hpMax / 3) : 11 + Math.floor(hpMax * 2.2);
+    const vy = tauDich ? 2 + r() * .65 : quai ? 1 + r() * .5 : .9 + r() * .8;
+    const vx = tauDich ? (r() < .5 ? -1 : 1) * (.45 + r() * .55) :
+      quai ? (r() < .5 ? -1 : 1) * (.5 + r() * .6) : 0;
+    const hinh = Math.floor(r() * 1000), id = S.id++;
+    for (const L of S.lan) L.dich.push({ id, quai, tauDich, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
     S.tSinh = Math.max(19, 46 - Math.floor(S.tick / 900) * 2) + Math.floor(r() * 12);
   }
   for (const L of S.lan) {
@@ -2000,8 +2076,10 @@ function batDauDua(seed, batDau, ten, n, chung, dau, mau) {
   DUA.n = n || 2; DUA.dau = !!dau && DUA.n > 1; DUA.mau = mau || 100; DUA.chung = !!chung && DUA.n > 1 && !DUA.dau;
   DUA.chiMinh = typeof VAI === "number" && DUA.n > 1 && !DUA.chung && !DUA.dau && !document.body.classList.contains("xem") ? VAI : null;
   $("man-tran").classList.toggle("ngang", !document.body.classList.contains("xem") && !DUA.chung);
+  $("man-tran").classList.toggle("dao", typeof VAI === "number");   // 1 người & đối kháng: câu hỏi bên trái, game bên phải (cả lớp giữ nguyên)
   $("cv-dua").classList.toggle("n4", DUA.n > 2 && !DUA.chung && !DUA.dau && DUA.chiMinh === null); $("cv-dua").classList.toggle("chung", DUA.chung); $("cv-dua").classList.toggle("dau", DUA.dau);
   DUA.opt = null; DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n, DUA.chung, DUA.dau, DUA.mau); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
+  AM_GAME.daNghe.clear(); AM_GAME.lanCuoi = performance.now();
   if (!DUA.dangChay) { DUA.dangChay = true; DUA.raf = requestAnimationFrame(vongDua); }
 }
 function vongDua() {
@@ -2010,6 +2088,7 @@ function vongDua() {
     let dich = Math.floor((gioChung() - DUA.batDau) / BUOC_MS); if (dich < 0) dich = 0;
     if (DUA.tickCuoi !== null && dich > DUA.tickCuoi) dich = DUA.tickCuoi;
     let n = 0; while (S.tick < dich && n < 4000) { buocMoPhong(S, DUA.suKien); n++; }
+    amHieuGame(S);
     veDua(S, DUA.opt);
   }
   DUA.raf = requestAnimationFrame(vongDua);
@@ -2027,6 +2106,14 @@ const bamSo = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.i
 function veNenVuTru(c, x, y, w, h, t, M) {
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
   const now = performance.now() * .001;
+  for (let j = 0; j < 3; j++) {
+    const nx = x + w * (.12 + j * .36) + Math.sin(now * (.14 + j * .04) + j) * w * .07;
+    const ny = y + h * (.3 + j * .2) + Math.cos(now * .1 + j) * h * .05;
+    const ng = c.createRadialGradient(nx, ny, 0, nx, ny, Math.max(w, h) * .45);
+    ng.addColorStop(0, j === 1 ? M.tinhVan : "rgba(84,114,226,.075)");
+    ng.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = ng; c.fillRect(x, y, w, h);
+  }
   const glow = c.createRadialGradient(x + w * .75, y + h * .3, 2, x + w * .75, y + h * .3, Math.max(w, h) * .8);
   glow.addColorStop(0, M.tinhVan); glow.addColorStop(.55, "rgba(70,55,155,.09)"); glow.addColorStop(1, "rgba(0,0,0,0)");
   c.fillStyle = glow; c.fillRect(x, y, w, h);
@@ -2118,11 +2205,12 @@ function veSanDauMoi(c, W, H, t, gy, mau) {
   c.strokeStyle = "rgba(190,135,255,.18)"; c.lineWidth = 1;
   for (let k = 1; k < 5; k++) { c.beginPath(); c.ellipse(W / 2, gy + H * .04, W * (.1 + k * .09), H * (.02 + k * .025), 0, 0, Math.PI * 2); c.stroke(); }
 }
-function veTauMoi(c, x, y, s, hang, M, nhay, tick) {
+function veTauVeGoc(c, x, y, s, hang, M, nhay, tick, frameTime) {
   const z = Math.max(.45, Math.min(2.5, s * [1.2, 1.46, 1.72][hang])),
-    pulse = Math.sin(performance.now() * .025 + x) * .12;
-  c.save(); c.translate(x, y + Math.sin(performance.now() * .006 + x) * z * .8); c.scale(z, z);
-  const sec = performance.now() * .001;
+    now = frameTime === undefined ? performance.now() : frameTime,
+    pulse = Math.sin(now * .025 + x) * .12;
+  c.save(); c.translate(x, y + Math.sin(now * .006 + x) * z * .8); c.scale(z, z);
+  const sec = now * .001;
   for (let i = 0; i < 11; i++) {
     const age = (sec * (1.1 + i % 3 * .14) + i * .19) % 1;
     const drift = (bamSo(i * 29 + Math.floor(x)) - .5) * 14;
@@ -2184,6 +2272,33 @@ function veTauMoi(c, x, y, s, hang, M, nhay, tick) {
   }
   c.restore();
 }
+const TAU_SPRITE = new Map(), TAU_CHUYEN = new WeakMap();
+function veTauMoi(c, x, y, s, hang, M, nhay, tick) {
+  const now = performance.now(), frame = Math.floor(now / 90) % 8;
+  const key = M.chinh + ":" + hang + ":" + frame;
+  let sprite = TAU_SPRITE.get(key);
+  if (!sprite) {
+    sprite = document.createElement("canvas"); sprite.width = 180; sprite.height = 180;
+    veTauVeGoc(sprite.getContext("2d"), 90, 62, 1, hang, M, false, frame * 8, frame * 90);
+    TAU_SPRITE.set(key, sprite);
+  }
+  const factor = [1.2, 1.46, 1.72][hang];
+  const ratio = Math.max(.45, Math.min(2.5, s * factor)) / factor;
+  let motion = TAU_CHUYEN.get(c.canvas);
+  if (!motion) { motion = new Map(); TAU_CHUYEN.set(c.canvas, motion); }
+  const last = motion.get(M.chinh), dt = last ? now - last.time : 0;
+  const target = last && dt > 8 && dt < 400 ? Math.max(-.2, Math.min(.2, (x - last.x) / dt * .9)) : 0;
+  const bank = last ? last.bank * .82 + target * .18 : 0;
+  motion.set(M.chinh, { x, time: now, bank });
+  c.save(); c.translate(x, y); c.rotate(-bank); c.scale(ratio, ratio);
+  c.drawImage(sprite, -90, -62);
+  if (nhay) {
+    c.strokeStyle = "rgba(190,248,255," + (.52 + .26 * Math.sin(now * .015)) + ")";
+    c.shadowColor = "#8deaff"; c.shadowBlur = 14; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(0, -3, 44 * factor, 48 * factor, 0, 0, 6.283); c.stroke();
+  }
+  c.restore();
+}
 function veSongNo(c, x, y, r, u, color, seed) {
   c.save(); c.globalAlpha = Math.max(0, 1 - u);
   c.strokeStyle = color; c.shadowColor = color; c.shadowBlur = 14; c.lineWidth = Math.max(1.4, r * .08 * (1 - u));
@@ -2231,6 +2346,102 @@ function veQuai(c, x, y, r, d, tick) {
   c.fillStyle = mau[1]; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * r * .45, -r * .55); c.lineTo(b * r * .65, -r * 1.0); c.lineTo(b * r * .25, -r * .65); c.fill(); }
   c.restore();
 }
+/* Four readable silhouettes: cyclops, armored beetle, plasma jelly and nebula manta. */
+function veQuaiMoi(c, x, y, r, d, tick) {
+  const type = d.hinh % 4;
+  if (type === 0) return veQuai(c, x, y, r, d, tick);
+  const bob = Math.sin(tick * .13 + d.hinh) * r * .07;
+  c.save(); c.translate(x, y + bob); c.rotate(Math.sin(tick * .035 + d.hinh) * .09);
+  const glow = type === 1 ? "#ffb86c" : type === 2 ? "#77f5f7" : "#d5a8ff";
+  c.shadowColor = glow; c.shadowBlur = Math.max(4, r * .55);
+  if (type === 1) {
+    // Armored beetle: horns, claws and a faceted orange carapace.
+    c.fillStyle = "#632a52"; c.strokeStyle = "#ffb86c"; c.lineWidth = r * .11;
+    for (const side of [-1, 1]) {
+      c.beginPath(); c.moveTo(side * r * .55, r * .12);
+      c.quadraticCurveTo(side * r * 1.27, r * .35, side * r * 1.08, r * .85); c.stroke();
+      c.beginPath(); c.moveTo(side * r * 1.08, r * .85);
+      c.lineTo(side * r * .8, r * .62); c.lineTo(side * r * 1.26, r * .53); c.fill();
+      c.beginPath(); c.moveTo(side * r * .35, -r * .45); c.lineTo(side * r * .68, -r * 1.05);
+      c.lineTo(side * r * .1, -r * .7); c.fill();
+    }
+    const shell = c.createLinearGradient(-r, -r, r, r);
+    shell.addColorStop(0, "#fff2a5"); shell.addColorStop(.35, "#ffad45"); shell.addColorStop(1, "#8e2b68");
+    c.fillStyle = shell; c.beginPath(); c.moveTo(0, -r * .82);
+    c.lineTo(r * .7, -r * .38); c.lineTo(r * .8, r * .3);
+    c.lineTo(0, r * .85); c.lineTo(-r * .8, r * .3); c.lineTo(-r * .7, -r * .38); c.closePath(); c.fill();
+    c.strokeStyle = "#ffe5a2"; c.lineWidth = Math.max(1, r * .045); c.stroke();
+    c.shadowBlur = 0; c.fillStyle = "#4a173e"; c.beginPath(); c.moveTo(0, -r * .45);
+    c.lineTo(r * .45, -r * .12); c.lineTo(0, r * .52); c.lineTo(-r * .45, -r * .12); c.closePath(); c.fill();
+    c.fillStyle = "#fff7c5"; for (const side of [-1, 1]) { c.beginPath(); c.arc(side * r * .3, -r * .2, r * .11, 0, 6.283); c.fill(); }
+  } else if (type === 2) {
+    // Plasma jelly: translucent dome and waving electric tentacles.
+    c.strokeStyle = "#56e8ff"; c.lineWidth = Math.max(2, r * .11); c.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      const sx = (i - 2.5) * r * .25, sway = Math.sin(tick * .18 + i + d.hinh) * r * .2;
+      c.beginPath(); c.moveTo(sx, r * .18);
+      c.quadraticCurveTo(sx + sway, r * .65, sx - sway * .6, r * 1.05); c.stroke();
+    }
+    const dome = c.createRadialGradient(-r * .28, -r * .43, r * .05, 0, 0, r);
+    dome.addColorStop(0, "#fff"); dome.addColorStop(.28, "#94f7ff"); dome.addColorStop(.75, "#6175e8"); dome.addColorStop(1, "#28449f");
+    c.fillStyle = dome; c.beginPath(); c.moveTo(-r * .88, r * .22);
+    c.quadraticCurveTo(-r * 1.02, -r * .83, 0, -r * .85);
+    c.quadraticCurveTo(r * 1.02, -r * .83, r * .88, r * .22);
+    c.quadraticCurveTo(0, r * .62, -r * .88, r * .22); c.fill();
+    c.shadowBlur = 0; c.fillStyle = "#1b2866";
+    for (const side of [-1, 1]) { c.beginPath(); c.ellipse(side * r * .3, -r * .08, r * .11, r * .18, 0, 0, 6.283); c.fill(); }
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(-r * .34, -r * .15, r * .035, 0, 6.283); c.fill();
+  } else {
+    // Nebula manta: broad pointed wings and a luminous central core.
+    const flap = Math.sin(tick * .17 + d.hinh) * r * .12;
+    const wing = c.createLinearGradient(-r, -r, r, r);
+    wing.addColorStop(0, "#e5c8ff"); wing.addColorStop(.45, "#9667e7"); wing.addColorStop(1, "#47348f");
+    c.fillStyle = wing; c.beginPath(); c.moveTo(0, -r * .65);
+    c.quadraticCurveTo(r * .34, -r * .42, r * 1.17, -r * .2 + flap);
+    c.lineTo(r * .7, r * .45); c.lineTo(r * .42, r * .28);
+    c.lineTo(0, r * .82); c.lineTo(-r * .42, r * .28);
+    c.lineTo(-r * .7, r * .45); c.lineTo(-r * 1.17, -r * .2 - flap);
+    c.quadraticCurveTo(-r * .34, -r * .42, 0, -r * .65); c.fill();
+    c.strokeStyle = "#e2c5ff"; c.lineWidth = Math.max(1, r * .045); c.stroke();
+    c.shadowBlur = 0; c.fillStyle = "#34276f";
+    c.beginPath(); c.ellipse(0, -r * .05, r * .42, r * .6, 0, 0, 6.283); c.fill();
+    c.fillStyle = "#dffaff"; c.shadowColor = "#a5f6ff"; c.shadowBlur = r * .55;
+    c.beginPath(); c.arc(0, -r * .1, r * .25, 0, 6.283); c.fill();
+    c.shadowBlur = 0; c.fillStyle = "#292358";
+    for (const side of [-1, 1]) { c.beginPath(); c.arc(side * r * .24, -r * .34, r * .07, 0, 6.283); c.fill(); }
+  }
+  c.restore();
+}
+function veTauDich(c, x, y, r, d, tick) {
+  const z = r / 22, violet = d.hinh % 2 === 0;
+  const base = violet ? "#8a68e7" : "#e05878", rim = violet ? "#d7c4ff" : "#ffc3a0";
+  c.save(); c.translate(x, y); c.rotate(Math.sin(tick * .045 + d.hinh) * .13); c.scale(z, z);
+  // Exhaust points toward the top while the craft dives nose-first.
+  const flame = c.createLinearGradient(0, -10, 0, -39);
+  flame.addColorStop(0, "#fff"); flame.addColorStop(.35, rim); flame.addColorStop(1, "rgba(255,100,180,0)");
+  c.fillStyle = flame; c.shadowColor = rim; c.shadowBlur = 14;
+  for (const side of [-1, 1]) {
+    c.beginPath(); c.moveTo(side * 9 - 3, -11);
+    c.quadraticCurveTo(side * 9, -37 - Math.sin(tick * .4 + side) * 5, side * 9 + 3, -11); c.fill();
+  }
+  c.shadowBlur = 0; c.fillStyle = "#18133a";
+  c.beginPath(); c.moveTo(0, 27); c.lineTo(13, 8); c.lineTo(28, -4);
+  c.lineTo(22, -15); c.lineTo(6, -8); c.lineTo(-6, -8);
+  c.lineTo(-22, -15); c.lineTo(-28, -4); c.lineTo(-13, 8); c.closePath(); c.fill();
+  const wing = c.createLinearGradient(-26, -7, 26, 10);
+  wing.addColorStop(0, "#29265d"); wing.addColorStop(.4, base); wing.addColorStop(.5, rim); wing.addColorStop(.6, base); wing.addColorStop(1, "#29265d");
+  c.fillStyle = wing; c.strokeStyle = rim; c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(0, 24); c.lineTo(10, 3); c.lineTo(27, -5);
+  c.lineTo(21, -13); c.lineTo(6, -5); c.lineTo(-6, -5);
+  c.lineTo(-21, -13); c.lineTo(-27, -5); c.lineTo(-10, 3); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = "#28214f"; c.beginPath(); c.moveTo(0, 29);
+  c.lineTo(8, 9); c.lineTo(6, -15); c.lineTo(-6, -15); c.lineTo(-8, 9); c.closePath(); c.fill();
+  c.fillStyle = "#95f6ff"; c.shadowColor = "#84eeff"; c.shadowBlur = 8;
+  c.beginPath(); c.ellipse(0, 6, 3.8, 8, 0, 0, 6.283); c.fill();
+  for (const side of [-1, 1]) { c.fillStyle = "#ffe9b1"; c.beginPath(); c.arc(side * 20, -6, 2, 0, 6.283); c.fill(); }
+  c.restore();
+}
+const VFX_DAU = { cv: null, hitTick: -1 };
 function veDua(S, opt) {
   opt = opt || {}; const cv = opt.cv || $("cv-dua"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (!W || !H) return;
@@ -2238,7 +2449,22 @@ function veDua(S, opt) {
   const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const FONT = "'Baloo 2', Tahoma, sans-serif", t = S.tick;
   if (S.chung) { veDuaChung(S, c, W, H, FONT); veDemNguoc(S, c, W, H, FONT); return; }
-  if (S.dau) { veDau(S, c, W, H, FONT); veDemNguoc(S, c, W, H, FONT); return; }
+  if (S.dau) {
+    const hit = S.lan.flatMap(L => L.hieu).filter(h => h.loai === "trung" && S.tick - h.tick >= 0 && S.tick - h.tick <= 2)
+      .sort((a, b) => b.tick - a.tick)[0];
+    if (hit && S.tick > hit.tick && VFX_DAU.hitTick === hit.tick &&
+        VFX_DAU.cv && VFX_DAU.cv.width === cv.width && VFX_DAU.cv.height === cv.height) {
+      c.drawImage(VFX_DAU.cv, 0, 0, W, H); return;
+    }
+    veDau(S, c, W, H, FONT); veDemNguoc(S, c, W, H, FONT);
+    if (hit && S.tick === hit.tick) {
+      if (!VFX_DAU.cv) VFX_DAU.cv = document.createElement("canvas");
+      VFX_DAU.cv.width = cv.width; VFX_DAU.cv.height = cv.height;
+      VFX_DAU.cv.getContext("2d").drawImage(cv, 0, 0);
+      VFX_DAU.hitTick = hit.tick;
+    }
+    return;
+  }
   // nền chung
   const gn = c.createLinearGradient(0, 0, 0, H); gn.addColorStop(0, "#090b1f"); gn.addColorStop(1, "#03040b"); c.fillStyle = gn; c.fillRect(0, 0, W, H);
   // kích thước làn: vuông, rộng tối đa
@@ -2258,6 +2484,8 @@ function veDua(S, opt) {
   ve.forEach((p, i) => {
     const L = S.lan[p], M = MAU_DOI[p], X = x0[i], y0 = y0s[i];
     c.save(); hcnBo(c, X, y0, lw, lh, 14); c.clip();
+    const vaMoi = L.hieu.find(h => h.loai === "va" && t - h.tick >= 0 && t - h.tick < 12);
+    if (vaMoi) { const a = (12 - (t - vaMoi.tick)) * .33; c.translate((bamSo(t + p * 13) - .5) * a, (bamSo(t + p * 31) - .5) * a); }
     const gl = c.createLinearGradient(0, y0, 0, y0 + lh); gl.addColorStop(0, M.nen1); gl.addColorStop(1, M.nen2); c.fillStyle = gl; c.fillRect(X, y0, lw, lh);
     veNenVuTru(c, X, y0, lw, lh, t, M);
     // tinh vân trôi chậm
@@ -2268,7 +2496,9 @@ function veDua(S, opt) {
     // vật cản
     for (const d of L.dich) {
       const dx = X + d.x * s, dy = y0 + d.y * s, r = d.kt * s;
-      if (d.quai) veQuai(c, dx, dy, r * 1.05, d, t); else veTinhThach(c, dx, dy, r, d, t);
+      if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
+      else if (d.quai) veQuaiMoi(c, dx, dy, r * 1.05, d, t);
+      else veTinhThach(c, dx, dy, r, d, t);
       if (d.hp < d.hpMax) { const w = Math.max(16, r * 1.8); c.fillStyle = "rgba(0,0,0,.65)"; hcnBo(c, dx - w / 2, dy - r - 9, w, 5, 2); c.fill(); c.fillStyle = d.hp / d.hpMax > .5 ? "#69db7c" : "#ffa94d"; hcnBo(c, dx - w / 2, dy - r - 9, w * d.hp / d.hpMax, 5, 2); c.fill(); }
     }
     // đạn laser
@@ -2311,7 +2541,7 @@ function veDua(S, opt) {
     // trạng thái lượt chém
     if (n > 1 && !opt.ten && PHONG && PHONG.trangThai === "choi" && PHONG.cau) {
       const tt = PHONG.cau.tt || {}, khoa = tt.khoa && tt.khoa["p" + p], soSai = ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length;
-      const chu = (khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (soSai ? `  ✖${soSai}` : "");
+      const chu = tt.bom && tt.bom["p" + p] ? "💥 Trúng bom" : (khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (soSai ? `  ✖${soSai}` : "");
       c.font = `800 ${fs * .85}px ${FONT}`; const w = c.measureText(chu).width + 18, hy = y0 + lh - hb - 6;
       c.fillStyle = khoa ? "rgba(201,42,42,.85)" : "rgba(43,138,62,.85)"; hcnBo(c, X + 8, hy, w, hb * .85, hb * .42); c.fill();
       c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText(chu, X + 17, hy + hb * .43);
@@ -2355,7 +2585,7 @@ function veDemNguoc(S, c, W, H, FONT) {
 /* ---------- BẦU TRỜI CHUNG: khung lớn ở giữa, ô điểm hai bên ---------- */
 function trangThaiLuot(p) {
   if (!(S_N() > 1 && PHONG && PHONG.trangThai === "choi" && PHONG.cau)) return null;
-  const tt = PHONG.cau.tt || {}; return { khoa: !!(tt.khoa && tt.khoa["p" + p]), sai: ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length };
+  const tt = PHONG.cau.tt || {}; return { khoa: !!(tt.khoa && tt.khoa["p" + p]), bom: !!(tt.bom && tt.bom["p" + p]), sai: ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length };
 }
 const S_N = () => (DUA.S ? DUA.S.lan.length : 0);
 function veODiem(c, x, y, w, h, p, L, hang, FONT, gon) {
@@ -2388,7 +2618,7 @@ function veODiem(c, x, y, w, h, p, L, hang, FONT, gon) {
   if (yy + fn < y + h - fs * 1.4) { c.fillText(`✔ ${dung} câu đúng · 💥 hạ ${L.ha}`, xl, yy, w - pad * 2); }
   const lt = trangThaiLuot(p);
   if (lt) {
-    const chu = (lt.khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (lt.sai ? `  ✖${lt.sai}` : ""), hc = Math.max(18, fs * 1.25);
+    const chu = lt.bom ? "💥 Trúng bom" : (lt.khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (lt.sai ? `  ✖${lt.sai}` : ""), hc = Math.max(18, fs * 1.25);
     c.font = `800 ${fs * .78}px ${FONT}`; const cw = Math.min(w - pad * 2, c.measureText(chu).width + 16);
     c.fillStyle = lt.khoa ? "rgba(201,42,42,.9)" : "rgba(43,138,62,.9)"; hcnBo(c, xl, y + h - pad - hc, cw, hc, hc / 2); c.fill();
     c.fillStyle = "#fff"; c.fillText(chu, xl + 8, y + h - pad - hc / 2, cw - 12);
@@ -2413,6 +2643,8 @@ function veDuaChung(S, c, W, H, FONT) {
   }
   const so = Math.max(.55, s * 1.15);
   c.save(); hcnBo(c, fx, fy, fw, fh, 16); c.clip();
+  const vaMoi = S.lan.some(L => L.hieu.some(h => h.loai === "va" && t - h.tick >= 0 && t - h.tick < 10));
+  if (vaMoi) c.translate((bamSo(t * 7) - .5) * 5, (bamSo(t * 11) - .5) * 5);
   const gl = c.createLinearGradient(0, fy, 0, fy + fh); gl.addColorStop(0, "#111845"); gl.addColorStop(1, "#05071a"); c.fillStyle = gl; c.fillRect(fx, fy, fw, fh);
   veNenVuTru(c, fx, fy, fw, fh, t, MAU_DOI[1]);
   // tinh vân nhiều màu (mỗi vùng một màu của đội)
@@ -2426,7 +2658,9 @@ function veDuaChung(S, c, W, H, FONT) {
   });
   for (const d of S.dich) {
     const dx = fx + d.x * s, dy = fy + d.y * s, r = d.kt * s;
-    if (d.quai) veQuai(c, dx, dy, r * 1.05, d, t); else veTinhThach(c, dx, dy, r, d, t);
+    if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
+    else if (d.quai) veQuaiMoi(c, dx, dy, r * 1.05, d, t);
+    else veTinhThach(c, dx, dy, r, d, t);
     if (d.hp < d.hpMax) { const w = Math.max(16, r * 1.8); c.fillStyle = "rgba(0,0,0,.65)"; hcnBo(c, dx - w / 2, dy - r - 9, w, 5, 2); c.fill(); c.fillStyle = d.hp / d.hpMax > .5 ? "#69db7c" : "#ffa94d"; hcnBo(c, dx - w / 2, dy - r - 9, w * d.hp / d.hpMax, 5, 2); c.fill(); }
   }
   c.lineCap = "round";
@@ -2476,7 +2710,7 @@ const nayLen = (u, a, b) => (u <= a ? u / a : u <= b ? 1 : Math.max(0, 1 - (u - 
 // vẽ một quái vật dễ thương. tu: { tay, chan, mong, dau, choang, vui, xoay, hao }
 const TEN_QUAI = ["🐲 Rồng con", "🐱 Mèo điện", "🦖 Khủng long", "🐝 Ong sấm"];
 const kieuQuai = (p) => { const v = PHONG && PHONG.qv && PHONG.qv["p" + p]; return v >= 0 && v < 4 ? +v : QV[p].kieu; };
-function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
+function veQuaiVatGoc(c, x, y, r, p, huong, tu, tick) {
   const M = QV[p], k = r, kieu = tu.kieu != null ? tu.kieu : kieuQuai(p);
   c.save(); c.translate(x, y); if (tu.xoay) c.rotate(tu.xoay * huong); c.scale(huong, 1);
   const aura = c.createRadialGradient(0, -k * .9, k * .1, 0, -k * .9, k * 1.7);
@@ -2568,6 +2802,35 @@ function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
   if (tu.vuot) { c.strokeStyle = "#fff"; c.lineWidth = k * .05; for (let j = -1; j <= 1; j++) { c.beginPath(); c.moveTo(tx + k * .12, ty + j * k * .09); c.lineTo(tx + k * .34, ty + j * k * .12 - k * .05); c.stroke(); } }
   c.restore();
 }
+const QUAI_SPRITE = new Map();
+function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
+  const kieu = tu.kieu != null ? tu.kieu : kieuQuai(p), now = performance.now();
+  const state = tu.choang ? "ko" : tu.dau ? "hurt" : tu.hao ? "charge" :
+    tu.vuot ? "slash" : tu.chan ? "kick" : tu.tay > .08 ? "attack" :
+    tu.vui ? "win" : tu.mong ? "ready" : "idle";
+  const moving = state === "attack" ? tu.tay : state === "kick" ? tu.chan : state === "slash" ? tu.tay : 0;
+  const frame = moving ? Math.min(5, Math.floor(moving * 5.99)) : Math.floor(now / 120) % 6;
+  const key = p + ":" + kieu + ":" + state + ":" + frame;
+  let sprite = QUAI_SPRITE.get(key);
+  if (!sprite) {
+    sprite = document.createElement("canvas"); sprite.width = 260; sprite.height = 270;
+    const pose = { kieu, mong: state === "ready" || state === "attack" || state === "charge",
+      vui: state === "win", choang: state === "ko", dau: state === "hurt",
+      vuot: state === "slash", tay: state === "attack" || state === "slash" ? frame / 5 : 0,
+      chan: state === "kick" ? frame / 5 : 0, hao: state === "charge" ? 1.7 : 0 };
+    veQuaiVatGoc(sprite.getContext("2d"), 130, 220, 80, p, 1, pose, frame * 6 + p);
+    if (QUAI_SPRITE.size >= 96) QUAI_SPRITE.delete(QUAI_SPRITE.keys().next().value);
+    QUAI_SPRITE.set(key, sprite);
+  }
+  c.save(); c.translate(x, y); c.rotate((tu.xoay || 0) * huong);
+  c.scale(huong * r / 80, r / 80); c.drawImage(sprite, -130, -220);
+  if (tu.hao) {
+    c.strokeStyle = QV[p].phu; c.shadowColor = QV[p].phu; c.shadowBlur = 20;
+    c.globalAlpha = Math.min(.7, tu.hao * .3); c.lineWidth = 2;
+    c.beginPath(); c.arc(0, -80, 92 + Math.sin(now * .014) * 5, 0, 6.283); c.stroke();
+  }
+  c.restore();
+}
 function veNoSao(c, x, y, r, chu, mau, FONT) {   // hình sao nổ + chữ tượng thanh
   c.save(); c.translate(x, y); c.fillStyle = mau || "#ffe066"; c.strokeStyle = "#e8590c"; c.lineWidth = Math.max(2, r * .06);
   c.beginPath(); for (let k = 0; k < 20; k++) { const a = k / 20 * 6.283, rr = k % 2 ? r * .55 : r; k ? c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : c.moveTo(rr, 0); } c.closePath(); c.fill(); c.stroke();
@@ -2602,12 +2865,13 @@ function vePanelDau(c, x, y, w, h, p, L, S, t, FONT, canPhai) {
   c.restore();
   // lượt chém / K.O.
   const lt = trangThaiLuot(p);
-  if (lt || chet) { const chu = chet ? "😵 Đã bị K.O." : (lt.khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (lt.sai ? `  ✖${lt.sai}` : ""), hc = Math.max(18, fs * 1.25); c.font = `800 ${fs * .75}px ${FONT}`; const cw = Math.min(w, c.measureText(chu).width + 16);
+  if (lt || chet) { const chu = chet ? "😵 Đã bị K.O." : lt.bom ? "💥 Trúng bom" : (lt.khoa ? "🔒 Chờ lượt" : "🗡️ Được chém") + (lt.sai ? `  ✖${lt.sai}` : ""), hc = Math.max(18, fs * 1.25); c.font = `800 ${fs * .75}px ${FONT}`; const cw = Math.min(w, c.measureText(chu).width + 16);
     const cx = canPhai ? x + w - cw : x; c.fillStyle = chet ? "rgba(80,80,100,.9)" : lt.khoa ? "rgba(201,42,42,.9)" : "rgba(43,138,62,.9)"; hcnBo(c, cx, y + h + 5, cw, hc, hc / 2); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(chu, cx + cw / 2, y + h + 5 + hc / 2, cw - 8); }
 }
 function veDau(S, c, W, H, FONT) {
   const t = S.tick, n = S.lan.length, VT = viTriDau(n, W, H), tamX = W / 2;
   let rung = 0; for (const L of S.lan) for (const h of L.hieu) if (h.loai === "trung" && (h.chieu === "sieu" || h.chieu === "phi" || h.chieu === "combo") && t >= h.tick && t - h.tick < 18) rung = Math.max(rung, (18 - (t - h.tick)) * (h.chieu === "sieu" ? .9 : .45));
+  for (const L of S.lan) for (const h of L.hieu) if (h.loai === "trung" && t >= h.tick && t - h.tick < 9) rung = Math.max(rung, (9 - (t - h.tick)) * .5);
   c.save(); if (rung) c.translate((bamSo(t) - .5) * rung * 2, (bamSo(t + 9) - .5) * rung * 2);
   const gy = H * .86;
   const gn = c.createLinearGradient(0, 0, 0, H); gn.addColorStop(0, "#1a1046"); gn.addColorStop(.7, "#3b1a5e"); gn.addColorStop(1, "#12082a"); c.fillStyle = gn; c.fillRect(-20, -20, W + 40, H + 40);
@@ -2707,6 +2971,8 @@ function veDau(S, c, W, H, FONT) {
     }
     c.restore();
   } });
+  const hitFlash = S.lan.some(L => L.hieu.some(h => h.loai === "trung" && t - h.tick >= 0 && t - h.tick < 7));
+  if (hitFlash) { c.fillStyle = "rgba(255,244,211,.07)"; c.fillRect(0, 0, W, H); }
   if (ketKO) { const v = Math.min(1, (t - S.ketKO) / 25); c.save(); c.translate(W / 2, H * .45); c.scale(.5 + v * .7, .5 + v * .7); c.font = `900 ${Math.min(110, H * .22)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; chuVien(c, "K.O.!", 0, 0, "#ffd43b", "#c92a2a", 10); c.restore(); }
   c.restore();
   // bảng máu + sức mạnh
@@ -2728,17 +2994,19 @@ const danhDauLc = (k, cls) => { const d = document.querySelector(`#lc-co div[dat
 const TRAI_CAY = [["🍑", "#ff9a8b"], ["🍉", "#ff6b6b"], ["🍊", "#ffa94d"], ["🍎", "#e03131"], ["🥭", "#ffc048"], ["🍐", "#a9e34b"], ["🍋", "#ffe066"], ["🍇", "#9775fa"]];
 function chuNhieuDong(ctx, chu, maxW) { const tu = String(chu).split(" "), dong = []; let d = ""; for (const w of tu) { const thu = d ? d + " " + w : w; if (ctx.measureText(thu).width > maxW && d) { dong.push(d); d = w; } else d = thu; } if (d) dong.push(d); return dong; }
 const CHEM = { raf: 0, qua: [], manh: [], hat: [], vet: [], khoa: true, cho: false, thongBao: null, onChon: null };
-function batDauChem(lc, onChon) {
+function batDauChem(lc, onChon, coBom) {
   cancelAnimationFrame(CHEM.raf);
   const cv = $("cv"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const R0 = Math.max(30, Math.min(42, W / 18)), FONT = "'Baloo 2', Tahoma, sans-serif", tc = TRAI_CAY_CO;
   const lco = $("lc-co"); if (lco) { lco.classList.toggle("an", !lc); lco.innerHTML = (lc || []).map((t, k) => `<div data-k="${k}"><b style="background:${tc[k][2]}">${CHU[k]}</b><i>${tc[k][0]}</i><span>${esc(t)}</span></div>`).join(""); }
-  Object.assign(CHEM, { qua: [], manh: [], hat: [], vet: [], khoa: !lc, cho: false, thongBao: null, onChon });
+  Object.assign(CHEM, { qua: [], manh: [], hat: [], vet: [], khoa: !lc, cho: false, thongBao: null, onChon, biBom: false, no: null });
   (lc || []).forEach((txt, k) => { const g = Math.random() * 6.28, v = 70 + Math.random() * 40, cot = k % 2, hang = Math.floor(k / 2);
     CHEM.qua.push({ k, w: 2 * R0 + 10, h: 2 * R0 + 8, x: W / 2 * cot + W / 2 * (.3 + .4 * Math.random()), y: R0 + 10 + (H - 80) / 2 * hang + 20 * Math.random(), vx: Math.cos(g) * v, vy: Math.sin(g) * v, emo: tc[k][0], mau: tc[k][1], goc: 0, vg: (Math.random() - .5) * 1.5, saiToi: false, saiDoi: false, rung: 0 }); });
+  if (lc && coBom) { const g = Math.random() * 6.28; CHEM.qua.push({ k: 4, bom: true, w: 2 * R0 + 10, h: 2 * R0 + 8, x: W * (.4 + .2 * Math.random()), y: H / 2, vx: Math.cos(g) * 95, vy: Math.sin(g) * 95, emo: "💣", mau: "#495057", goc: 0, vg: (Math.random() - .5) * 2, saiToi: false, saiDoi: false, rung: 0 }); }
   let dangVuot = false, truoc = performance.now();
   const diem = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
   function chem(q) {
+    if (q.bom) { noBom(q); if (CHEM.onChon) CHEM.onChon(4); return; }
     CHEM.cho = true; q.rung = .25; keu("chem");
     CHEM.thongBao = { chu: `Bạn chém ${CHU[q.k]} – đang kiểm tra…`, mau: "#ffe8a3" };
     if (CHEM.onChon) CHEM.onChon(q.k);
@@ -2774,13 +3042,21 @@ function batDauChem(lc, onChon) {
       ctx.save(); ctx.translate(x, q.y); ctx.rotate(q.goc); ctx.fillStyle = q.mau; ctx.beginPath(); ctx.arc(0, 0, R0, 0, 6.28); ctx.fill();
       if (q.saiToi || q.rung > .25) { ctx.strokeStyle = "#ff3b3b"; ctx.lineWidth = 5; ctx.stroke(); }
       ctx.font = `${R0 * 1.45}px serif`; ctx.fillText(q.emo, 0, 3); ctx.restore();
+      if (q.bom) { const t = performance.now() / 1000, fx = x + R0 * .55, fy = q.y - R0 * .78;   // ngòi nổ lấp lánh
+        ctx.fillStyle = `rgba(255,${180 + 70 * Math.sin(t * 20)},60,.95)`; ctx.beginPath(); ctx.arc(fx, fy, 5 + 3 * Math.abs(Math.sin(t * 17)), 0, 6.28); ctx.fill();
+        ctx.font = `800 ${Math.round(R0 * .42)}px ${FONT}`; ctx.fillStyle = "#ffe066"; ctx.fillText("BOM", x, q.y + R0 + 12); ctx.globalAlpha = 1; continue; }
       const bx = x + R0 * .62, by = q.y + R0 * .55, br = R0 * .5; ctx.fillStyle = TRAI_CAY_CO[q.k][2]; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.28); ctx.fill(); ctx.stroke();
       ctx.font = `800 ${Math.round(br * 1.35)}px ${FONT}`; ctx.fillStyle = "#fff"; ctx.fillText(CHU[q.k], bx, by + 1);
       if (q.saiToi || q.saiDoi) { ctx.font = `800 15px ${FONT}`; const nhan = [q.saiToi ? "✖ bạn" : "", q.saiDoi ? (SO_NGUOI === 2 ? "✖ đối thủ" : "✖ người khác") : ""].filter(Boolean).join(" · "); ctx.fillStyle = "rgba(201,42,42,.92)"; const w = ctx.measureText(nhan).width + 12; ctx.fillRect(x - w / 2, q.y - R0 - 24, w, 20); ctx.fillStyle = "#fff"; ctx.fillText(nhan, x, q.y - R0 - 14); }
       ctx.globalAlpha = 1;
     }
     for (const m of CHEM.manh) { ctx.save(); ctx.globalAlpha = Math.max(0, m.t); ctx.translate(m.x, m.y); ctx.rotate(m.goc); ctx.beginPath(); ctx.arc(0, 0, R0, m.nua > 0 ? 0 : Math.PI, m.nua > 0 ? Math.PI : 6.28); ctx.closePath(); ctx.fillStyle = m.mau; ctx.fill(); ctx.restore(); }
-    for (const h of CHEM.hat) { ctx.globalAlpha = Math.max(0, h.t); ctx.fillStyle = h.mau; ctx.beginPath(); ctx.arc(h.x, h.y, 4, 0, 6.28); ctx.fill(); }
+    for (const h of CHEM.hat) { ctx.globalAlpha = Math.max(0, h.t); ctx.fillStyle = h.mau; ctx.beginPath(); ctx.arc(h.x, h.y, h.r || 4, 0, 6.28); ctx.fill(); }
+    if (CHEM.no) { const n = CHEM.no, a = (performance.now() - n.luc) / 1000;   // vụ nổ: chớp sáng + vòng lửa + chữ BÙM
+      if (a > 1.4) CHEM.no = null; else { ctx.globalAlpha = Math.max(0, 1 - a / 1.4);
+        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, R0 * (1 + a * 6)); g.addColorStop(0, "rgba(255,255,220,1)"); g.addColorStop(.35, "rgba(255,170,40,.9)"); g.addColorStop(1, "rgba(255,60,20,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, R0 * (1 + a * 6), 0, 6.28); ctx.fill();
+        ctx.font = `900 ${Math.round(R0 * (1.2 + a * .8))}px ${FONT}`; ctx.lineWidth = 6; ctx.strokeStyle = "#7a1f00"; ctx.fillStyle = "#ffe066"; ctx.strokeText("BÙM!", n.x, n.y - R0 * a * 1.5); ctx.fillText("BÙM!", n.x, n.y - R0 * a * 1.5); ctx.globalAlpha = 1; } }
     ctx.globalAlpha = 1;
     const bayGio = performance.now(); CHEM.vet = CHEM.vet.filter((d) => bayGio - d.t < 160);
     if (CHEM.vet.length > 1) { ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineCap = "round"; ctx.shadowColor = "#ffe8a3"; ctx.shadowBlur = 12; for (let k = 1; k < CHEM.vet.length; k++) { ctx.lineWidth = 2 + k * 6 / CHEM.vet.length; ctx.beginPath(); ctx.moveTo(CHEM.vet[k - 1].x, CHEM.vet[k - 1].y); ctx.lineTo(CHEM.vet[k].x, CHEM.vet[k].y); ctx.stroke(); } ctx.shadowBlur = 0; }
@@ -2792,6 +3068,13 @@ function batDauChem(lc, onChon) {
     CHEM.raf = requestAnimationFrame(vong);
   }
   CHEM.raf = requestAnimationFrame((b) => { truoc = b; vong(b); });
+  function noBom(q) {
+    CHEM.qua = CHEM.qua.filter((x) => x !== q); CHEM.khoa = true; CHEM.biBom = true; CHEM.vet = [];
+    CHEM.no = { x: q.x, y: q.y, luc: performance.now() }; keuGame("no"); keu("sai");
+    for (let n = 0; n < 40; n++) { const g = Math.random() * 6.28, v = 150 + Math.random() * 380; CHEM.hat.push({ x: q.x, y: q.y, vx: Math.cos(g) * v, vy: Math.sin(g) * v - 120, t: .7 + Math.random() * .6, r: 3 + Math.random() * 5, mau: ["#ffd43b", "#ff922b", "#fa5252", "#495057"][n % 4] }); }
+    CHEM.thongBao = { chu: SO_NGUOI === 1 ? "💥 BÙM! Bạn chém trúng bom – mất quyền trả lời câu này!" : `💥 BÙM! Bạn chém trúng bom – câu này chỉ ${SO_NGUOI === 2 ? "đối thủ" : "các bạn khác"} được trả lời!`, mau: "#ff8a80" };
+    const kv = $("cv"); kv.classList.remove("rung-bom"); void kv.offsetWidth; kv.classList.add("rung-bom");
+  }
 }
 function khoaChem(chu, mau) { CHEM.khoa = true; CHEM.cho = false; CHEM.thongBao = chu ? { chu, mau: mau || "#ffe8a3" } : null; }
 function chemSai(k) { danhDauLc(k, "sai"); const q = CHEM.qua.find((x) => x.k === k); if (q) { q.saiToi = true; q.rung = .6; } }
@@ -2900,18 +3183,18 @@ $("nut-bat-dau").onclick = async () => {
 function cpTrangThaiLuot() {
   const khoa = {}, sai = {}, da = {};
   for (const pk of CP.nguoi) { khoa[pk] = cpBiKhoa(pk); sai[pk] = [-1, ...CP.sai[pk]]; da[pk] = CP.da[pk]; }
-  return { khoa, sai, da };
+  return { khoa, sai, da, bom: { ...CP.bom } };
 }
 // Luật: đã chém (sai) thì phải chờ TẤT CẢ các bạn còn lại mỗi người chém ít nhất một lần
 function cpBiKhoa(pk) {
-  const ngoai = (q) => CP.boCuoc[q] || (CP.loai && CP.loai[q]);   // bỏ cuộc hoặc quái vật đã bị K.O.
+  const ngoai = (q) => CP.boCuoc[q] || (CP.loai && CP.loai[q]) || (CP.bom && CP.bom[q]);   // bỏ cuộc, bị K.O. hoặc trúng bom ở câu này
   if (ngoai(pk)) return true;
   const toi = CP.last[pk]; if (toi === undefined) return false;
   return CP.nguoi.some((q) => q !== pk && !ngoai(q) && !(CP.last[q] > toi));
 }
 async function cpGuiCau() {
   if (CP.daKetThuc) return;
-  CP.i++; CP.daGiai = false; CP.last = {}; CP.seq = 0; CP.sai = {}; CP.da = {};
+  CP.i++; CP.daGiai = false; CP.last = {}; CP.seq = 0; CP.sai = {}; CP.da = {}; CP.bom = {};
   CP.nguoi.forEach((pk) => { CP.sai[pk] = []; CP.da[pk] = 0; });
   const q = CP.ds[CP.i];
   await KENH.capNhat(goc(), { trangThai: "choi", cau: { i: CP.i, tong: CP.ds.length, de: q.de, lc: q.lc, giay: CP.giay, tt: cpTrangThaiLuot() }, thu: null, giai: null });
@@ -2941,11 +3224,13 @@ function cpXuLyThu(p) {
   for (const a of moi) {
     const pk = "p" + a.p; if (a.s < CP.da[pk]) continue;
     CP.da[pk] = a.s + 1;
+    if (a.k === 4) { CP.bom[pk] = true; continue; }   // 💣 trúng bom: mất quyền trả lời câu này
     if (cpBiKhoa(pk)) continue;            // đang phải chờ thì lượt chém không tính
     CP.last[pk] = ++CP.seq;
     if (a.k === q.dung) { cpGiaiCau(a.p, a.giay); return; }
     CP.sai[pk].push(a.k);
   }
+  if (CP.nguoi.every((pk) => CP.boCuoc[pk] || (CP.loai && CP.loai[pk]) || CP.bom[pk])) { cpGiaiCau(-1, 0); return; }   // không còn ai được trả lời → sang câu mới
   KENH.capNhat(goc(), { "cau/tt": cpTrangThaiLuot() });
 }
 async function cpGiaiCau(nguoi, giay) {
@@ -3077,7 +3362,7 @@ function xuLy(p) {
 }
 function batDauCau(c) {
   $("cau-nguon").textContent = ""; $("xem-nguon").textContent = "";
-  SV.batDauCauLuc = Date.now(); SV.daGui = 0; SV.saiDaThay = 0; SV.saiKhacDaThay = 0;
+  SV.batDauCauLuc = Date.now(); SV.daGui = 0; SV.saiDaThay = 0; SV.saiKhacDaThay = 0; SV.bomKhacDaThay = 0;
   const nhan = `Câu ${c.i + 1}/${c.tong}: `;
   if (VAI === "xem") {
     $("xem-de").textContent = nhan + c.de;
@@ -3089,7 +3374,7 @@ function batDauCau(c) {
       batDauChem(c.lc, (k) => {
         const s = SV.daGui++;
         KENH.ghi(goc() + "/thu/p" + VAI + "/" + s, { i: c.i, k, s, giay: Math.round((Date.now() - SV.batDauCauLuc) / 100) / 10, luc: gioChung() });
-      });
+      }, true);
       CHEM.thongBao = { chu: SO_NGUOI === 1 ? "Chém quả mang đáp án đúng!" : "Tất cả cùng được chém – nhanh tay lên!", mau: "#8ff0b8" };
     }
   }
@@ -3112,6 +3397,8 @@ function capNhatLuot(c) {
   if (saiToi.length > SV.saiDaThay) { SV.saiDaThay = saiToi.length; chemSai(saiToi[saiToi.length - 1]); keu("sai"); }
   const khacMoiSai = saiKhac.length > SV.saiKhacDaThay; SV.saiKhacDaThay = saiKhac.length;
   if (Date.now() - SV.batDauCauLuc > c.giay * 1000) return;
+  if (CHEM.biBom) return;   // đã trúng bom: đứng ngoài câu này
+  const bomKhac = Object.keys(tt.bom || {}).filter((pk) => pk !== "p" + toi).length, khacMoiBom = bomKhac > (SV.bomKhacDaThay || 0); SV.bomKhacDaThay = bomKhac;
   if (CHEM.cho && daXuLy >= SV.daGui) CHEM.cho = false;
   if (CHEM.cho) return;
   if (khoaToi) {
@@ -3119,7 +3406,7 @@ function capNhatLuot(c) {
   } else {
     CHEM.khoa = false;
     if (SO_NGUOI === 1) CHEM.thongBao = saiToi.length ? { chu: "✖ Chưa đúng – thử quả khác!", mau: "#ffa94d" } : CHEM.thongBao;
-    else CHEM.thongBao = saiToi.length ? { chu: "🗡️ Đến lượt bạn – chém tiếp đi!", mau: "#8ff0b8" } : khacMoiSai || saiKhac.length ? { chu: `${SO_NGUOI === 2 ? "Đối thủ" : "Có bạn"} vừa chém sai – cơ hội của bạn!`, mau: "#8ff0b8" } : CHEM.thongBao;
+    else CHEM.thongBao = khacMoiBom ? { chu: `💥 ${SO_NGUOI === 2 ? "Đối thủ" : "Có bạn"} vừa chém trúng bom – cơ hội của bạn!`, mau: "#8ff0b8" } : saiToi.length ? { chu: "🗡️ Đến lượt bạn – chém tiếp đi!", mau: "#8ff0b8" } : khacMoiSai || saiKhac.length ? { chu: `${SO_NGUOI === 2 ? "Đối thủ" : "Có bạn"} vừa chém sai – cơ hội của bạn!`, mau: "#8ff0b8" } : CHEM.thongBao;
   }
 }
 function hienGiai(p) {
@@ -3131,6 +3418,7 @@ function hienGiai(p) {
     chemCat(g.dung);
     if (g.ai === VAI) { khoaChem(`✔ CHÍNH XÁC! Đạn được nâng ${g.len[VAI]} cấp${g.len[VAI] > 1 ? " ⚡ (chém nhanh)" : ""}!`, "#8ff0b8"); keu("len"); }
     else if (g.ai >= 0) { khoaChem(`${esc(ten[g.ai])} chém đúng trước! Đáp án: ${dapAn}`, "#ffa94d"); keu("sai"); }
+    else if (CHEM.biBom) { khoaChem(`💥 Bạn đã trúng bom! Đáp án: ${dapAn}`, "#ff8a80"); }
     else { khoaChem(`⏰ Hết giờ! Đáp án: ${dapAn}`, "#ff8a80"); keu("sai"); }
   } else {
     c.lc.forEach((_, k) => { const el = $("xlc-" + k); if (!el) return; el.classList.add(k === g.dung ? "dung" : "mo"); });
