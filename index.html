@@ -68,7 +68,19 @@ const FIREBASE_CONFIG = {
   .lc-co div.sai { opacity: .6; border-color: #e03131; } .lc-co div.sai span { text-decoration: line-through; }
   .lc-co div.dung { border-color: #2b8a3e; background: #d3f9d8; }
   @media (max-width: 640px) { .lc-co { grid-template-columns: 1fr; } }
-  .lc-co:not(.an) + canvas.chem { height: max(200px, calc(50vh - 190px)); }
+  .cot-cau:has(.lc-co:not(.an)) + canvas.chem { height: max(200px, calc(50vh - 190px)); }
+  @media (min-width: 900px) {
+    #man-tran.ngang { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "dua cau" "chem chem"; gap: 0 14px; }
+    #man-tran.ngang .dau-truong { grid-area: dua; }
+    #man-tran.ngang #phan-choi { display: contents; }
+    #man-tran.ngang .cot-cau { grid-area: cau; display: flex; flex-direction: column; gap: 8px; margin: 8px 0; min-width: 0; }
+    #man-tran.ngang .cot-cau .lop-hang { align-self: flex-start; margin: 0; }
+    #man-tran.ngang .lc-co { grid-template-columns: 1fr; flex: 1; margin: 0; }
+    #man-tran.ngang .lc-co div { font-size: clamp(18px, 1.6vw, 26px); }
+    #man-tran.ngang { align-items: start; } #man-tran.ngang .cot-cau { align-self: stretch; } #man-tran.ngang .cot-cau .cau { font-size: clamp(16px, 1.45vw, 25px); padding: 6px 14px; } #man-tran.ngang .lc-co div { padding: 4px 12px; }
+    #man-tran.ngang canvas.dua { height: clamp(300px, 50vh, 520px); min-height: 0; aspect-ratio: auto; max-height: none; }
+    #man-tran.ngang canvas.chem { grid-area: chem; margin-top: 0; height: max(210px, calc(100vh - clamp(300px, 50vh, 520px) - 112px)); }
+  }
   .nguon { display: block; font-size: .62em; font-weight: 700; color: #1864ab; margin-top: 2px; }
   .nguon:empty { display: none; }
   .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
@@ -306,9 +318,11 @@ const FIREBASE_CONFIG = {
   <div id="man-tran" class="an">
     <div class="dau-truong"><canvas class="dua" id="cv-dua"></canvas></div>
     <div id="phan-choi">
+      <div class="cot-cau">
       <div class="lop-hang an" id="lop-hang"></div>
       <div class="cau"><span><span id="cau-de">Chuẩn bị…</span><small class="nguon" id="cau-nguon"></small></span><span class="gio" id="cau-gio"></span></div>
       <div class="lc-co an" id="lc-co"></div>
+      </div>
       <canvas class="chem" id="cv"></canvas>
     </div>
     <div id="phan-xem" class="an">
@@ -1958,7 +1972,9 @@ function capNhatSuKien(sk) {
 }
 function batDauDua(seed, batDau, ten, n, chung, dau, mau) {
   DUA.n = n || 2; DUA.dau = !!dau && DUA.n > 1; DUA.mau = mau || 100; DUA.chung = !!chung && DUA.n > 1 && !DUA.dau;
-  $("cv-dua").classList.toggle("n4", DUA.n > 2 && !DUA.chung && !DUA.dau); $("cv-dua").classList.toggle("chung", DUA.chung); $("cv-dua").classList.toggle("dau", DUA.dau);
+  DUA.chiMinh = typeof VAI === "number" && DUA.n > 1 && !DUA.chung && !DUA.dau && !document.body.classList.contains("xem") ? VAI : null;
+  $("man-tran").classList.toggle("ngang", !document.body.classList.contains("xem") && !DUA.chung && !DUA.dau);
+  $("cv-dua").classList.toggle("n4", DUA.n > 2 && !DUA.chung && !DUA.dau && DUA.chiMinh === null); $("cv-dua").classList.toggle("chung", DUA.chung); $("cv-dua").classList.toggle("dau", DUA.dau);
   DUA.opt = null; DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n, DUA.chung, DUA.dau, DUA.mau); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
   if (!DUA.dangChay) { DUA.dangChay = true; DUA.raf = requestAnimationFrame(vongDua); }
 }
@@ -2044,14 +2060,19 @@ function veDua(S, opt) {
   // kích thước làn: vuông, rộng tối đa
   // chia làn theo lưới (1, 2 hoặc 4 làn) – chọn cách xếp cho làn to nhất
   const n = S.lan.length, gap = Math.max(10, W * .012), le = 8;
+  const chi = opt.cv || opt.ten || DUA.chiMinh == null || DUA.chiMinh >= n ? null : DUA.chiMinh, ve = chi !== null ? [chi] : S.lan.map((_, p) => p), nv = ve.length;
+  let cotW = 0, band = 0;   // bảng điểm: cột bên trái hoặc hàng ngay dưới làn – chọn cách cho làn to hơn
+  if (chi !== null) { const cw = Math.max(120, Math.min(210, W * .26)), bh = Math.max(54, Math.min(72, H * .13)), sCot = Math.min((W - cw - 16) / SIM_W, (H - 16) / SIM_H), sHang = Math.min((W - 16) / SIM_W, (H - bh - 22) / SIM_H);
+    if (sHang >= sCot * .85) band = bh; else cotW = cw; }
+  const WL = W - cotW, HL = H - band;
   let tot = null;
-  for (const cot of n === 1 ? [1] : n === 2 ? [2, 1] : [n, 2, 1]) { const hang = Math.ceil(n / cot), s = Math.min((W - le * 2 - gap * (cot - 1)) / cot / SIM_W, (H - le * 2 - gap * (hang - 1)) / hang / SIM_H); if (!tot || s > tot.s * 1.0001) tot = { s, cot, hang }; }
-  const s = tot.s, lw = SIM_W * s, lh = SIM_H * s, so = Math.max(.55, s * 1.15), doc = !(n === 2 && tot.cot === 2);
-  const xb = (W - tot.cot * lw - (tot.cot - 1) * gap) / 2, yb = (H - tot.hang * lh - (tot.hang - 1) * gap) / 2;
-  const x0 = S.lan.map((_, p) => xb + (p % tot.cot) * (lw + gap)), y0s = S.lan.map((_, p) => yb + Math.floor(p / tot.cot) * (lh + gap)), y0 = y0s[0];
+  for (const cot of nv === 1 ? [1] : nv === 2 ? [2, 1] : [nv, 2, 1]) { const hang = Math.ceil(nv / cot), s = Math.min((WL - le * 2 - gap * (cot - 1)) / cot / SIM_W, (HL - le * 2 - gap * (hang - 1)) / hang / SIM_H); if (!tot || s > tot.s * 1.0001) tot = { s, cot, hang }; }
+  const s = tot.s, lw = SIM_W * s, lh = SIM_H * s, so = Math.max(.55, s * 1.15), doc = !(nv === 2 && tot.cot === 2);
+  const xb = cotW + (WL - tot.cot * lw - (tot.cot - 1) * gap) / 2, yb = (HL - tot.hang * lh - (tot.hang - 1) * gap) / 2;
+  const x0 = ve.map((_, i) => xb + (i % tot.cot) * (lw + gap)), y0s = ve.map((_, i) => yb + Math.floor(i / tot.cot) * (lh + gap)), y0 = y0s[0];
   const hangDiem = opt.hang || S.lan.map((L) => 1 + S.lan.filter((K) => K.diem > L.diem).length), HUY = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
-  S.lan.forEach((L, p) => {
-    const M = MAU_DOI[p], X = x0[p], y0 = y0s[p];
+  ve.forEach((p, i) => {
+    const L = S.lan[p], M = MAU_DOI[p], X = x0[i], y0 = y0s[i];
     c.save(); hcnBo(c, X, y0, lw, lh, 14); c.clip();
     const gl = c.createLinearGradient(0, y0, 0, y0 + lh); gl.addColorStop(0, M.nen1); gl.addColorStop(1, M.nen2); c.fillStyle = gl; c.fillRect(X, y0, lw, lh);
     // tinh vân trôi chậm
@@ -2113,6 +2134,16 @@ function veDua(S, opt) {
     // viền phát sáng
     c.save(); c.shadowColor = M.chinh; c.shadowBlur = 16; c.strokeStyle = M.chinh; c.lineWidth = 2; hcnBo(c, X, y0, lw, lh, 14); c.stroke(); c.restore();
   });
+  // cột điểm các bạn (màn cá nhân, chỉ vẽ làn của mình)
+  if (chi !== null && band) {
+    const gp = 6, y = yb + lh + 6, w = (lw - gp * (n - 1)) / n, thu = S.lan.map((_, p) => p).sort((a, b) => S.lan[b].diem - S.lan[a].diem || a - b);
+    thu.forEach((p, k) => { const x = xb + k * (w + gp); veODiem(c, x, y, w, band - 10, p, S.lan[p], hangDiem[p], FONT, true);
+      if (p === chi) { c.save(); c.strokeStyle = "#fff"; c.lineWidth = 2.5; hcnBo(c, x - 2, y - 2, w + 4, band - 6, 13); c.stroke(); c.restore(); } });
+  } else if (chi !== null) {
+    const xs = 8, w = cotW - 10, gp = 6, rh = Math.min(130, (H - 16 - gp * (n - 1)) / n), thu = S.lan.map((_, p) => p).sort((a, b) => S.lan[b].diem - S.lan[a].diem || a - b);
+    thu.forEach((p, k) => { const y = 8 + k * (rh + gp); veODiem(c, xs, y, w, rh, p, S.lan[p], hangDiem[p], FONT, rh < 92);
+      if (p === chi) { c.save(); c.strokeStyle = "#fff"; c.lineWidth = 2.5; hcnBo(c, xs - 3, y - 3, w + 6, rh + 6, 14); c.stroke(); c.restore(); } });
+  }
   // thanh so điểm ở giữa (kéo co)
   if (!doc) {
   const [d0, d1] = [S.lan[0].diem, S.lan[1].diem], tong = d0 + d1, tl = tong ? d0 / tong : .5;
@@ -2633,7 +2664,7 @@ async function cpGiaiCau(nguoi, giay) {
       T.lan.forEach((L) => { const pk = "p" + L.p; if (L.hp <= 0 && !CP.loai[pk]) { CP.loai[pk] = true; capNhat["loai/" + pk] = true; } }); } }
   await KENH.capNhat(goc(), capNhat);
   if (ko) { setTimeout(() => cpKetThuc({ lyDo: "ko" }), 3000); return; }   // chỉ còn một quái vật: kết thúc sau khi xem đòn K.O.
-  setTimeout(() => { if (CP.daKetThuc) return; if (CP.i + 1 >= CP.ds.length) cpKetThuc({ lyDo: "het" }); else cpGuiCau(); }, SO_NGUOI === 1 ? 2400 : CP.dau ? 2600 : 3200);
+  setTimeout(() => { if (CP.daKetThuc) return; if (CP.i + 1 >= CP.ds.length) cpKetThuc({ lyDo: "het" }); else cpGuiCau(); }, SO_NGUOI === 1 ? 1300 : CP.dau ? 2000 : 1800);
 }
 function cpKiemTraConNguoi() {
   const con = CP.nguoi.filter((pk) => !CP.boCuoc[pk]);
@@ -2928,7 +2959,7 @@ async function lpGiai() {
   upd.trangThai = "giai"; upd.giai = { i: LP.i, dung: q.dung, tk, so: soTL, nguon: q.nguon };
   upd["kq/" + LP.i] = { tick: tickLop(p) + 120, ds: kq };   // nâng cấp phi thuyền của các bạn trả lời đúng
   await KENH.capNhat(goc(), upd);
-  setTimeout(() => { if (LP.daKetThuc) return; if (LP.i + 1 >= LP.ds.length) lpKetThuc(); else lpGuiCau(); }, 4500);
+  setTimeout(() => { if (LP.daKetThuc) return; if (LP.i + 1 >= LP.ds.length) lpKetThuc(); else lpGuiCau(); }, 2500);
 }
 async function lpKetThuc() {
   if (!LP || LP.daKetThuc) return; LP.daKetThuc = true; clearTimeout(LP.hen);
