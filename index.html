@@ -2023,32 +2023,183 @@ const MAU_DOI = [
   { chinh: "#b197fc", dam: "#6741d9", sang: "#e5dbff", dan: "#d0bfff", nen1: "#1e1238", nen2: "#07040f", tinhVan: "rgba(160,120,255,.16)", ten: "Tím" },
 ];
 const bamSo = (n) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
-function chuVien(c, chu, x, y, mau, vien, rong) { c.lineJoin = "round"; c.strokeStyle = vien || "rgba(0,0,0,.75)"; c.lineWidth = rong || 4; c.strokeText(chu, x, y); c.fillStyle = mau; c.fillText(chu, x, y); }
-function hcnBo(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
-function veTau(c, x, y, s, hang, M, nhay, tick) {
-  const k = [1, 1.3, 1.6][hang] * s;
-  c.save(); c.translate(x, y);
-  // lửa động cơ
-  const dai = (18 + Math.random() * 10) * k;
-  const g = c.createLinearGradient(0, 8 * k, 0, 8 * k + dai); g.addColorStop(0, "rgba(255,255,220,.95)"); g.addColorStop(.35, "rgba(255,170,60,.85)"); g.addColorStop(1, "rgba(255,60,0,0)");
-  c.fillStyle = g; c.beginPath(); c.moveTo(-5 * k, 8 * k); c.quadraticCurveTo(0, 8 * k + dai * 1.1, 5 * k, 8 * k); c.fill();
-  if (hang >= 1) { for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * 13 * k - 3 * k, 10 * k); c.quadraticCurveTo(b * 13 * k, 10 * k + dai * .7, b * 13 * k + 3 * k, 10 * k); c.fill(); } }
-  c.shadowColor = M.chinh; c.shadowBlur = 14 * s;
-  // cánh
-  const gc = c.createLinearGradient(-22 * k, 0, 22 * k, 0); gc.addColorStop(0, M.dam); gc.addColorStop(.5, M.chinh); gc.addColorStop(1, M.dam);
-  c.fillStyle = gc; c.beginPath(); c.moveTo(0, -6 * k); c.lineTo((hang >= 1 ? 24 : 16) * k, 10 * k); c.lineTo((hang >= 1 ? 20 : 12) * k, 13 * k); c.lineTo(0, 8 * k); c.lineTo(-(hang >= 1 ? 20 : 12) * k, 13 * k); c.lineTo(-(hang >= 1 ? 24 : 16) * k, 10 * k); c.closePath(); c.fill();
-  if (hang >= 2) { c.fillStyle = "#ffd43b"; for (const b of [-1, 1]) { hcnBo(c, b * 21 * k - 2 * k, -2 * k, 4 * k, 12 * k, 2 * k); c.fill(); } }
-  // thân
-  const gt = c.createLinearGradient(-7 * k, 0, 7 * k, 0); gt.addColorStop(0, "#d0d7e2"); gt.addColorStop(.5, "#ffffff"); gt.addColorStop(1, "#9aa5b5");
-  c.fillStyle = gt; c.beginPath(); c.moveTo(0, -22 * k); c.bezierCurveTo(7 * k, -12 * k, 7 * k, 6 * k, 5 * k, 12 * k); c.lineTo(-5 * k, 12 * k); c.bezierCurveTo(-7 * k, 6 * k, -7 * k, -12 * k, 0, -22 * k); c.fill();
-  c.shadowBlur = 0;
-  c.fillStyle = M.chinh; c.fillRect(-5 * k, 2 * k, 10 * k, 3 * k);
-  const gk = c.createLinearGradient(0, -14 * k, 0, -4 * k); gk.addColorStop(0, "#e7f5ff"); gk.addColorStop(1, "#1c3d7a");
-  c.fillStyle = gk; c.beginPath(); c.ellipse(0, -9 * k, 3.2 * k, 6 * k, 0, 0, 6.283); c.fill();
-  // khiên khi bị va
-  if (nhay) { c.strokeStyle = `rgba(255,255,255,${.35 + .3 * Math.sin(tick * .5)})`; c.lineWidth = 2 * s; c.beginPath(); c.arc(0, -2 * k, 26 * k, 0, 6.283); c.stroke(); }
+/* Visual-only game layer. All coordinates and simulation state remain untouched. */
+function veNenVuTru(c, x, y, w, h, t, M) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  const now = performance.now() * .001;
+  const glow = c.createRadialGradient(x + w * .75, y + h * .3, 2, x + w * .75, y + h * .3, Math.max(w, h) * .8);
+  glow.addColorStop(0, M.tinhVan); glow.addColorStop(.55, "rgba(70,55,155,.09)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = glow; c.fillRect(x, y, w, h);
+  // Distant ringed planet, with a dark limb and a lit crescent.
+  const px = x + w * .78, py = y + h * .23 + Math.sin(t * .003) * h * .014, pr = Math.min(w * .16, h * .16);
+  if (pr > 13) {
+    c.save(); c.translate(px, py); c.rotate(-.23);
+    c.strokeStyle = "rgba(183,221,255,.25)"; c.lineWidth = Math.max(2, pr * .13);
+    c.beginPath(); c.ellipse(0, 0, pr * 1.65, pr * .39, -.1, Math.PI * 1.04, Math.PI * 1.96); c.stroke();
+    const pg = c.createRadialGradient(-pr * .5, -pr * .55, pr * .1, 0, 0, pr);
+    pg.addColorStop(0, "#d6ecff"); pg.addColorStop(.3, M.sang); pg.addColorStop(.67, M.dam); pg.addColorStop(1, "#111a3a");
+    c.shadowColor = M.chinh; c.shadowBlur = pr * .75; c.fillStyle = pg;
+    c.beginPath(); c.arc(0, 0, pr, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+    c.strokeStyle = "rgba(210,240,255,.65)"; c.lineWidth = Math.max(2, pr * .16);
+    c.beginPath(); c.ellipse(0, 0, pr * 1.65, pr * .39, -.1, .04, Math.PI - .04); c.stroke();
+    c.restore();
+  }
+  // Parallax dust and fast star streaks give the lanes a sense of depth.
+  for (let i = 0; i < 24; i++) {
+    const xx = x + bamSo(i * 89 + 18) * w, yy = y + ((bamSo(i * 31 + 8) * h + t * (.16 + (i % 3) * .18)) % h);
+    const a = .13 + .2 * bamSo(i * 73), sz = 1 + (i % 4 === 0 ? 1.1 : 0);
+    c.fillStyle = "rgba(189,224,255," + a + ")"; c.fillRect(xx, yy, sz, sz * (i % 4 === 0 ? 4 : 1));
+  }
+  // Small stars twinkle and a distant comet crosses the scene periodically.
+  for (let i = 0; i < 9; i++) {
+    const xx = x + (.07 + bamSo(i * 47 + 6) * .86) * w;
+    const yy = y + (.08 + bamSo(i * 71 + 2) * .73) * h;
+    const a = .18 + .42 * Math.pow(Math.sin(now * (1.3 + i * .17) + i * 2.4), 2);
+    c.strokeStyle = "rgba(210,239,255," + a + ")"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(xx - 2.5, yy); c.lineTo(xx + 2.5, yy);
+    c.moveTo(xx, yy - 2.5); c.lineTo(xx, yy + 2.5); c.stroke();
+  }
+  const comet = ((now * .16 + bamSo(w * .1)) % 1.4) - .2;
+  if (comet < 1) {
+    const cx = x + comet * w, cy = y + (.14 + comet * .24) * h;
+    const cg = c.createLinearGradient(cx - w * .16, cy - h * .1, cx, cy);
+    cg.addColorStop(0, "rgba(148,218,255,0)"); cg.addColorStop(1, "rgba(209,246,255,.65)");
+    c.strokeStyle = cg; c.lineWidth = Math.max(1, w * .004);
+    c.beginPath(); c.moveTo(cx - w * .16, cy - h * .1); c.lineTo(cx, cy); c.stroke();
+    c.fillStyle = "#e8fbff"; c.beginPath(); c.arc(cx, cy, 1.7, 0, 6.283); c.fill();
+  }
+  const horizon = y + h * .76;
+  c.strokeStyle = M.tinhVan; c.lineWidth = 1;
+  for (let j = 0; j < 4; j++) {
+    const yy = horizon + Math.pow((j + (t * .012 % 1)) / 4, 2) * h * .28;
+    c.beginPath(); c.moveTo(x, yy); c.lineTo(x + w, yy); c.stroke();
+  }
+  for (let j = -3; j <= 3; j++) {
+    c.beginPath(); c.moveTo(x + w * .5, horizon); c.lineTo(x + w * (.5 + j * .28), y + h); c.stroke();
+  }
   c.restore();
 }
+function veSanDauMoi(c, W, H, t, gy, mau) {
+  const mist = c.createRadialGradient(W * .5, H * .58, 0, W * .5, H * .58, W * .54);
+  mist.addColorStop(0, "rgba(151,72,248,.22)"); mist.addColorStop(.65, "rgba(62,30,126,.10)"); mist.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = mist; c.fillRect(0, 0, W, H);
+  // Ruins and distant arena pillars in silhouette.
+  for (let j = 0; j < 7; j++) {
+    const x = (j + .25) * W / 7, ph = H * (.09 + .12 * bamSo(j * 17 + 4));
+    c.fillStyle = "rgba(12,12,43,.65)"; c.fillRect(x, gy - ph, Math.max(8, W * .028), ph + H * .12);
+    c.fillStyle = "rgba(169,120,255,.12)"; c.fillRect(x + 2, gy - ph, 2, ph);
+  }
+  for (let j = 0; j < 34; j++) {
+    const sx = bamSo(j * 47 + 4) * W, sy = ((bamSo(j * 23 + 9) * gy + t * (.08 + j % 3 * .06)) % gy);
+    c.fillStyle = j % 4 ? "rgba(211,191,255,.24)" : "rgba(255,212,107,.44)";
+    c.fillRect(sx, sy, j % 4 ? 1.3 : 2, j % 4 ? 1.3 : 2);
+  }
+  const floor = c.createRadialGradient(W / 2, gy, H * .02, W / 2, gy, W * .52);
+  floor.addColorStop(0, "rgba(245,162,255,.23)"); floor.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = floor; c.fillRect(0, gy - H * .12, W, H * .3);
+  const now = performance.now() * .001;
+  for (let j = 0; j < 4; j++) {
+    const bx = W * (.15 + j * .23), beam = c.createLinearGradient(bx, H * .15, bx, gy);
+    beam.addColorStop(0, "rgba(196,150,255,0)");
+    beam.addColorStop(.55, "rgba(172,111,255," + (.025 + .018 * Math.sin(now * 1.5 + j)) + ")");
+    beam.addColorStop(1, "rgba(255,194,255,0)");
+    c.fillStyle = beam; c.beginPath(); c.moveTo(bx, H * .16);
+    c.lineTo(bx - W * .11, gy); c.lineTo(bx + W * .11, gy); c.fill();
+  }
+  // Drifting embers at two depths, kept behind the fighters.
+  for (let i = 0; i < 18; i++) {
+    const px = ((bamSo(i * 41 + 1) + now * (.004 + i % 3 * .002)) % 1) * W;
+    const py = ((bamSo(i * 53 + 6) - now * (.018 + i % 4 * .007) % 1 + 1) % 1) * gy;
+    c.globalAlpha = .22 + .33 * Math.sin(now * 1.5 + i) ** 2;
+    c.fillStyle = i % 3 ? "#cbb2ff" : "#ffdf91";
+    c.beginPath(); c.arc(px, py, 1 + i % 3 * .5, 0, 6.283); c.fill();
+  }
+  c.globalAlpha = 1;
+  c.strokeStyle = "rgba(190,135,255,.18)"; c.lineWidth = 1;
+  for (let k = 1; k < 5; k++) { c.beginPath(); c.ellipse(W / 2, gy + H * .04, W * (.1 + k * .09), H * (.02 + k * .025), 0, 0, Math.PI * 2); c.stroke(); }
+}
+function veTauMoi(c, x, y, s, hang, M, nhay, tick) {
+  const z = Math.max(.45, Math.min(2.5, s * [1.2, 1.46, 1.72][hang])),
+    pulse = Math.sin(performance.now() * .025 + x) * .12;
+  c.save(); c.translate(x, y + Math.sin(performance.now() * .006 + x) * z * .8); c.scale(z, z);
+  const sec = performance.now() * .001;
+  for (let i = 0; i < 11; i++) {
+    const age = (sec * (1.1 + i % 3 * .14) + i * .19) % 1;
+    const drift = (bamSo(i * 29 + Math.floor(x)) - .5) * 14;
+    c.globalAlpha = (1 - age) * .65;
+    c.fillStyle = i % 3 ? M.dan : "#fff4cb";
+    c.beginPath(); c.arc(drift * age, 10 + age * (25 + i % 4 * 9), (1 - age) * 2.2 + .3, 0, 6.283); c.fill();
+  }
+  c.globalAlpha = 1;
+  // Engine bloom and three independent exhaust cones.
+  for (const ex of hang >= 1 ? [-13, 0, 13] : [0]) {
+    const len = (ex ? 23 : 34) * (1 + pulse);
+    const eg = c.createLinearGradient(ex, 8, ex, len + 9);
+    eg.addColorStop(0, "#fff"); eg.addColorStop(.19, M.sang); eg.addColorStop(.48, M.dan); eg.addColorStop(1, "rgba(255,140,40,0)");
+    c.fillStyle = eg; c.shadowColor = M.dan; c.shadowBlur = 15;
+    c.beginPath(); c.moveTo(ex - 4, 9); c.quadraticCurveTo(ex, len + 13, ex + 4, 9); c.fill();
+  }
+  c.shadowBlur = 0;
+  // Swept wings have underside shadows and a separate bright upper plane.
+  c.fillStyle = "#070d22"; c.beginPath(); c.moveTo(0, -8);
+  c.lineTo(25, 10); c.lineTo(30, 19); c.lineTo(7, 10);
+  c.lineTo(-7, 10); c.lineTo(-30, 19); c.lineTo(-25, 10); c.closePath(); c.fill();
+  const wing = c.createLinearGradient(-29, -9, 28, 17);
+  wing.addColorStop(0, M.dam); wing.addColorStop(.23, M.chinh); wing.addColorStop(.5, "#eef8ff");
+  wing.addColorStop(.77, M.chinh); wing.addColorStop(1, M.dam);
+  c.fillStyle = wing; c.strokeStyle = "#c6edff"; c.lineWidth = 1.15;
+  c.beginPath(); c.moveTo(0, -14); c.lineTo(8, -3); c.lineTo(29, 12);
+  c.lineTo(25, 17); c.lineTo(5, 9); c.lineTo(-5, 9);
+  c.lineTo(-25, 17); c.lineTo(-29, 12); c.lineTo(-8, -3); c.closePath(); c.fill(); c.stroke();
+  for (const side of [-1, 1]) {
+    c.fillStyle = M.dam; c.beginPath(); c.moveTo(side * 18, 8); c.lineTo(side * 26, 13);
+    c.lineTo(side * 28, 4); c.lineTo(side * 23, 1); c.closePath(); c.fill();
+    c.fillStyle = M.dan; c.shadowColor = M.dan; c.shadowBlur = 8;
+    c.beginPath(); c.arc(side * 26, 8, 2.2, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+    if (hang >= 1) {
+      c.fillStyle = "#28364f"; c.beginPath(); c.ellipse(side * 14, 10, 4, 6, .16 * side, 0, Math.PI * 2); c.fill();
+      c.fillStyle = M.sang; c.fillRect(side * 14 - 2, 12, 4, 2);
+    }
+    if (hang >= 2) { c.strokeStyle = "#f9df80"; c.lineWidth = 2; c.beginPath(); c.moveTo(side * 8, 0); c.lineTo(side * 22, 8); c.stroke(); }
+  }
+  // Hull: broad shoulders, narrow nose and a raised glass canopy.
+  const hull = c.createLinearGradient(-9, 0, 9, 0);
+  hull.addColorStop(0, "#526684"); hull.addColorStop(.32, "#d8e7f8"); hull.addColorStop(.53, "#fff");
+  hull.addColorStop(.82, "#8da5c4"); hull.addColorStop(1, "#344661");
+  c.fillStyle = hull; c.strokeStyle = "#e8f8ff"; c.lineWidth = 1.1;
+  c.beginPath(); c.moveTo(0, -29); c.bezierCurveTo(5, -23, 8, -4, 8, 7);
+  c.lineTo(5, 15); c.lineTo(-5, 15); c.lineTo(-8, 7); c.bezierCurveTo(-8, -4, -5, -23, 0, -29);
+  c.fill(); c.stroke();
+  const glass = c.createLinearGradient(-4, -20, 5, -5);
+  glass.addColorStop(0, "#f1ffff"); glass.addColorStop(.28, "#5cd9f4"); glass.addColorStop(.8, "#193f7d"); glass.addColorStop(1, "#101b49");
+  c.fillStyle = glass; c.beginPath(); c.ellipse(0, -12, 4.6, 9.2, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = .8;
+  c.beginPath(); c.moveTo(-2.7, -18); c.lineTo(-.5, -13); c.stroke();
+  c.fillStyle = M.chinh; c.fillRect(-5, 6, 10, 2);
+  c.fillStyle = "#ffdf9c"; c.beginPath(); c.arc(0, -27, 1.7, 0, Math.PI * 2); c.fill();
+  if (nhay) {
+    c.strokeStyle = "rgba(184,245,255," + (.65 + .2 * Math.sin(tick * .4)) + ")";
+    c.shadowColor = "#8deaff"; c.shadowBlur = 14; c.lineWidth = 1.7;
+    c.beginPath(); c.ellipse(0, -2, 34, 39, 0, 0, Math.PI * 2); c.stroke();
+  }
+  c.restore();
+}
+function veSongNo(c, x, y, r, u, color, seed) {
+  c.save(); c.globalAlpha = Math.max(0, 1 - u);
+  c.strokeStyle = color; c.shadowColor = color; c.shadowBlur = 14; c.lineWidth = Math.max(1.4, r * .08 * (1 - u));
+  c.beginPath(); c.arc(x, y, Math.max(2, r * (.28 + u * .95)), 0, 6.283); c.stroke();
+  c.shadowBlur = 0;
+  for (let i = 0; i < 12; i++) {
+    const a = i * 2.399 + seed, d = r * (.2 + u * (1 + bamSo(i * 11 + seed) * .6));
+    c.fillStyle = i % 3 ? color : "#fff";
+    c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d,
+      Math.max(.5, r * .055 * (1 - u)), 0, 6.283); c.fill();
+  }
+  c.restore();
+}
+function chuVien(c, chu, x, y, mau, vien, rong) { c.lineJoin = "round"; c.strokeStyle = vien || "rgba(0,0,0,.75)"; c.lineWidth = rong || 4; c.strokeText(chu, x, y); c.fillStyle = mau; c.fillText(chu, x, y); }
+function hcnBo(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+function veTau(c, x, y, s, hang, M, nhay, tick) { veTauMoi(c, x, y, s, hang, M, nhay, tick); }
 function veTinhThach(c, x, y, r, d, tick) {
   const quay = tick * 0.012 * ((d.hinh % 5) - 2), mau = [["#b197fc", "#5f3dc4"], ["#74c0fc", "#1864ab"], ["#63e6be", "#087f5b"], ["#faa2c1", "#a61e4d"]][d.hinh % 4];
   c.save(); c.translate(x, y); c.rotate(quay);
@@ -2067,6 +2218,13 @@ function veQuai(c, x, y, r, d, tick) {
   for (let k = 0; k < 4; k++) { const ox = (k - 1.5) * r * .42, lac = Math.sin(tick * .2 + k) * r * .15; c.beginPath(); c.moveTo(ox, r * .35); c.quadraticCurveTo(ox + lac, r * .8, ox - lac, r * 1.05); c.stroke(); }
   const g = c.createRadialGradient(-r * .3, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, "#fff"); g.addColorStop(.3, mau[0]); g.addColorStop(1, mau[1]);
   c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, r * .95, r * .75, 0, 0, 6.283); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = mau[0]; c.lineWidth = Math.max(1, r * .045); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.56)"; c.lineWidth = Math.max(1, r * .035);
+  c.beginPath(); c.ellipse(-r * .18, -r * .18, r * .53, r * .38, -.2, 3.65, 5.85); c.stroke();
+  c.fillStyle = mau[1]; for (const side of [-1, 1]) {
+    c.beginPath(); c.moveTo(side * r * .64, -r * .42); c.lineTo(side * r * 1.0, -r * .65);
+    c.lineTo(side * r * .83, -r * .1); c.closePath(); c.fill();
+  }
   c.fillStyle = "#fff"; c.beginPath(); c.arc(0, -r * .1, r * .36, 0, 6.283); c.fill();
   c.fillStyle = "#111"; c.beginPath(); c.arc(Math.sin(tick * .05 + d.hinh) * r * .1, -r * .1, r * .17, 0, 6.283); c.fill();
   c.fillStyle = "#fff"; c.beginPath(); c.arc(Math.sin(tick * .05 + d.hinh) * r * .1 - r * .06, -r * .16, r * .06, 0, 6.283); c.fill();
@@ -2101,6 +2259,7 @@ function veDua(S, opt) {
     const L = S.lan[p], M = MAU_DOI[p], X = x0[i], y0 = y0s[i];
     c.save(); hcnBo(c, X, y0, lw, lh, 14); c.clip();
     const gl = c.createLinearGradient(0, y0, 0, y0 + lh); gl.addColorStop(0, M.nen1); gl.addColorStop(1, M.nen2); c.fillStyle = gl; c.fillRect(X, y0, lw, lh);
+    veNenVuTru(c, X, y0, lw, lh, t, M);
     // tinh vân trôi chậm
     for (let k = 0; k < 2; k++) { const nx = X + lw * (.25 + .5 * bamSo(k + 3)), ny = y0 + ((t * .15 + k * 300) % (lh + 400)) - 200, rr = lw * .55; const gt = c.createRadialGradient(nx, ny, 0, nx, ny, rr); gt.addColorStop(0, M.tinhVan); gt.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gt; c.fillRect(X, y0, lw, lh); }
     // sao 3 lớp
@@ -2122,6 +2281,7 @@ function veDua(S, opt) {
       const tuoi = (t - h.tick) / 75, hx = X + h.x * s, hy = y0 + h.y * s, rr = (h.kt + tuoi * 40) * s;
       c.globalAlpha = Math.max(0, 1 - tuoi);
       const gx = c.createRadialGradient(hx, hy, 0, hx, hy, rr); gx.addColorStop(0, "rgba(255,240,200,.9)"); gx.addColorStop(.4, "rgba(255,150,50,.5)"); gx.addColorStop(1, "rgba(255,80,0,0)"); c.fillStyle = gx; c.beginPath(); c.arc(hx, hy, rr, 0, 6.283); c.fill();
+      veSongNo(c, hx, hy, rr, tuoi, M.dan, h.tick);
       c.fillStyle = "#ffd8a8"; for (let k = 0; k < 10; k++) { const a = bamSo(h.tick + k * 17 + h.x) * 6.283, kc = tuoi * (40 + 60 * bamSo(k + h.tick)) * s; c.fillRect(hx + Math.cos(a) * kc, hy + Math.sin(a) * kc, 3, 3); }
       if (h.diem) { c.font = `800 ${Math.max(12, 20 * so)}px ${FONT}`; c.textAlign = "center"; chuVien(c, "+" + h.diem, hx, hy - (20 + tuoi * 40) * s, "#fff3bf", "rgba(0,0,0,.7)", 3); }
       c.globalAlpha = 1;
@@ -2254,6 +2414,7 @@ function veDuaChung(S, c, W, H, FONT) {
   const so = Math.max(.55, s * 1.15);
   c.save(); hcnBo(c, fx, fy, fw, fh, 16); c.clip();
   const gl = c.createLinearGradient(0, fy, 0, fy + fh); gl.addColorStop(0, "#111845"); gl.addColorStop(1, "#05071a"); c.fillStyle = gl; c.fillRect(fx, fy, fw, fh);
+  veNenVuTru(c, fx, fy, fw, fh, t, MAU_DOI[1]);
   // tinh vân nhiều màu (mỗi vùng một màu của đội)
   S.lan.forEach((_, p) => { const nx = fx + (p + .5) * vung * s, ny = fy + ((t * .12 + p * 230) % (fh + 400)) - 200, rr = Math.max(vung * s * .9, fh * .5); const g = c.createRadialGradient(nx, ny, 0, nx, ny, rr); g.addColorStop(0, MAU_DOI[p].tinhVan); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(fx, fy, fw, fh); });
   for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], sl = Math.round([40, 25, 12][lop] * FW / 800); c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
@@ -2278,6 +2439,7 @@ function veDuaChung(S, c, W, H, FONT) {
       const tuoi = (t - h.tick) / 75, hx = fx + h.x * s, hy = fy + h.y * s, rr = (h.kt + tuoi * 40) * s;
       c.globalAlpha = Math.max(0, 1 - tuoi);
       const gx = c.createRadialGradient(hx, hy, 0, hx, hy, rr); gx.addColorStop(0, "rgba(255,240,200,.9)"); gx.addColorStop(.4, "rgba(255,150,50,.5)"); gx.addColorStop(1, "rgba(255,80,0,0)"); c.fillStyle = gx; c.beginPath(); c.arc(hx, hy, rr, 0, 6.283); c.fill();
+      veSongNo(c, hx, hy, rr, tuoi, MAU_DOI[p].dan, h.tick);
       c.fillStyle = "#ffd8a8"; for (let k = 0; k < 10; k++) { const a = bamSo(h.tick + k * 17 + h.x) * 6.283, kc = tuoi * (40 + 60 * bamSo(k + h.tick)) * s; c.fillRect(hx + Math.cos(a) * kc, hy + Math.sin(a) * kc, 3, 3); }
       if (h.diem) { c.font = `800 ${Math.max(12, 20 * so)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; chuVien(c, "+" + h.diem, hx, hy - (20 + tuoi * 40) * s, MAU_DOI[p].sang, "rgba(0,0,0,.75)", 3); }
       c.globalAlpha = 1;
@@ -2317,6 +2479,9 @@ const kieuQuai = (p) => { const v = PHONG && PHONG.qv && PHONG.qv["p" + p]; retu
 function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
   const M = QV[p], k = r, kieu = tu.kieu != null ? tu.kieu : kieuQuai(p);
   c.save(); c.translate(x, y); if (tu.xoay) c.rotate(tu.xoay * huong); c.scale(huong, 1);
+  const aura = c.createRadialGradient(0, -k * .9, k * .1, 0, -k * .9, k * 1.7);
+  aura.addColorStop(0, M.than + "45"); aura.addColorStop(.55, M.than + "17"); aura.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = aura; c.fillRect(-k * 1.8, -k * 2.6, k * 3.6, k * 3.4);
   // bóng
   c.save(); c.scale(1, .25); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.arc(0, 0, k * .9, 0, 6.283); c.fill(); c.restore();
   const tho = tu.choang ? 0 : Math.sin(tick * .12 + p * 2) * k * .03, by = (kieu === 2 ? -k * 1.02 : -k * .95) + tho;
@@ -2351,6 +2516,9 @@ function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
   // thân
   const g = c.createRadialGradient(-k * .3, by - k * .35, k * .1, 0, by, k * 1.05); g.addColorStop(0, "#fff"); g.addColorStop(.18, M.than); g.addColorStop(1, M.dam);
   c.fillStyle = g; c.beginPath(); c.ellipse(0, by, rx, ry, 0, 0, 6.283); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = M.dam; c.lineWidth = Math.max(1.3, k * .035); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.56)"; c.lineWidth = Math.max(1, k * .025);
+  c.beginPath(); c.ellipse(-k * .12, by - k * .08, rx * .72, ry * .8, -.2, Math.PI * 1.05, Math.PI * 1.48); c.stroke();
   if (kieu === 3) {   // sọc ong
     c.save(); c.beginPath(); c.ellipse(0, by, rx, ry, 0, 0, 6.283); c.clip(); c.fillStyle = "#3b2f1e";
     for (const ox of [-.62, -.3]) { c.beginPath(); c.ellipse(k * ox, by, k * .09, ry * 1.1, .12, 0, 6.283); c.fill(); } c.restore();
@@ -2358,6 +2526,12 @@ function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
   if (kieu === 2) { c.fillStyle = M.bung; c.beginPath(); c.ellipse(k * .12, by + k * .3, k * .42, k * .5, 0, 0, 6.283); c.fill();
     c.strokeStyle = "rgba(47,158,68,.35)"; c.lineWidth = k * .03; for (let j = 0; j < 3; j++) { c.beginPath(); c.moveTo(-k * .18, by + k * (.12 + j * .17)); c.quadraticCurveTo(k * .12, by + k * (.2 + j * .17), k * .42, by + k * (.12 + j * .17)); c.stroke(); } }
   else if (kieu !== 3) { c.fillStyle = M.bung; c.beginPath(); c.ellipse(k * .1, by + k * .28, k * .48, k * .38, 0, 0, 6.283); c.fill(); }
+  // Small luminous crest and armor seams make each combatant read at a distance.
+  c.fillStyle = M.phu; c.shadowColor = M.phu; c.shadowBlur = k * .13;
+  c.beginPath(); c.moveTo(k * .02, by - k * .67); c.lineTo(k * .15, by - k * .55);
+  c.lineTo(k * .02, by - k * .43); c.lineTo(-k * .11, by - k * .55); c.closePath(); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = "rgba(255,255,255,.42)"; c.lineWidth = Math.max(1, k * .022);
+  c.beginPath(); c.arc(k * .1, by + k * .25, k * .38, .15, 1.5); c.stroke();
   // trang trí đầu
   if (kieu === 0) { c.fillStyle = M.phu; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .32 + k * .05, by - k * .68); c.lineTo(b * k * .48 + k * .08, by - k * 1.12); c.lineTo(b * k * .14 + k * .05, by - k * .76); c.fill(); } }
   else if (kieu === 1) { c.fillStyle = M.dam; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .55, by - k * .45); c.lineTo(b * k * .62, by - k * 1.0); c.lineTo(b * k * .18, by - k * .7); c.fill(); }
@@ -2369,6 +2543,10 @@ function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
   if (tu.choang) { c.strokeStyle = "#222"; c.lineWidth = k * .045; for (const [b, s] of MAT) { c.beginPath(); for (let a = 0; a < 12; a += .4) { const rr = a * k * .012 * s; c.lineTo(ex + b * k * .28 + Math.cos(a + tick * .3) * rr, ey + Math.sin(a + tick * .3) * rr); } c.stroke(); } }
   else if (tu.dau) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const [b, s] of MAT) { const cx = ex + b * k * .28, d = b || 1; c.beginPath(); c.moveTo(cx - k * .1 * d * s, ey - k * .1 * s); c.lineTo(cx + k * .08 * d * s, ey); c.lineTo(cx - k * .1 * d * s, ey + k * .1 * s); c.stroke(); } }
   else if (tu.vui) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const [b, s] of MAT) { c.beginPath(); c.arc(ex + b * k * .28, ey + k * .04, k * .11 * s, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
+  else if ((performance.now() * .001 + p * 1.13) % 4.4 < .12) {
+    c.strokeStyle = "#29223b"; c.lineWidth = k * .048; c.lineCap = "round";
+    for (const [b, s] of MAT) { c.beginPath(); c.arc(ex + b * k * .28, ey + k * .03, k * .13 * s, .15, Math.PI - .15); c.stroke(); }
+  }
   else for (const [b, s] of MAT) {
     const cx = ex + b * k * .28; c.fillStyle = "#fff"; c.beginPath(); c.ellipse(cx, ey, k * .17 * s, k * .2 * s, 0, 0, 6.283); c.fill();
     if (kieu === 2) { c.strokeStyle = M.dam; c.lineWidth = k * .04; c.stroke(); }
@@ -2434,9 +2612,12 @@ function veDau(S, c, W, H, FONT) {
   const gy = H * .86;
   const gn = c.createLinearGradient(0, 0, 0, H); gn.addColorStop(0, "#1a1046"); gn.addColorStop(.7, "#3b1a5e"); gn.addColorStop(1, "#12082a"); c.fillStyle = gn; c.fillRect(-20, -20, W + 40, H + 40);
   for (let k = 0; k < 60; k++) { c.fillStyle = `rgba(255,255,255,${.25 + .5 * bamSo(k * 3)})`; c.fillRect(bamSo(k * 7) * W, bamSo(k * 11) * gy * .7, 2, 2); }
+  veSanDauMoi(c, W, H, t, gy);
   VT.forEach((v, p) => { const gl = c.createRadialGradient(v.x, v.y, 0, v.x, v.y, H * .55); gl.addColorStop(0, QV[p].than + "30"); gl.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gl; c.fillRect(0, 0, W, H); });
   const sanH = n > 2 ? H * .2 : VT[0].r * .45, sanY = n > 2 ? gy - H * .1 : gy + VT[0].r * .1;
-  c.fillStyle = "#2a1650"; c.beginPath(); c.ellipse(W / 2, sanY, W * .47, sanH, 0, 0, 6.283); c.fill();
+  const nenSan = c.createRadialGradient(W / 2, sanY, W * .03, W / 2, sanY, W * .48);
+  nenSan.addColorStop(0, "#654288"); nenSan.addColorStop(.55, "#342257"); nenSan.addColorStop(1, "#150e34");
+  c.fillStyle = nenSan; c.beginPath(); c.ellipse(W / 2, sanY, W * .47, sanH, 0, 0, 6.283); c.fill();
   c.strokeStyle = "rgba(255,212,59,.5)"; c.lineWidth = 3; c.beginPath(); c.ellipse(W / 2, sanY, W * .47, sanH, 0, 0, 6.283); c.stroke();
   const ketKO = S.ketKO !== null && t >= S.ketKO;
   const tt = S.lan.map((L, p) => {
@@ -2475,7 +2656,21 @@ function veDau(S, c, W, H, FONT) {
   });
   // vẽ theo chiều sâu, con đang ra đòn vẽ sau cùng
   const thuTu = tt.map((q, p) => p).sort((a, b) => (!!tt[a].banner - !!tt[b].banner) || (tt[a].y - tt[b].y));
-  for (const p of thuTu) { const q = tt[p]; if (q.tu.vui && t % 40 < 20) q.tu.mong = true; c.save(); if (q.chet && n > 2) c.globalAlpha = .75; veQuaiVat(c, q.x, q.y, q.r, p, q.huong, q.tu, t); c.restore();
+  for (const p of thuTu) { const q = tt[p]; if (q.tu.vui && t % 40 < 20) q.tu.mong = true; c.save(); if (q.chet && n > 2) c.globalAlpha = .75;
+    if (q.banner) {
+      const power = Math.sin(Math.min(1, q.banner.u) * Math.PI), rr = q.r * (1.2 + power * .45);
+      if (q.banner.u < .7) {
+        const g = c.createLinearGradient(q.x - q.huong * q.r * 1.9, 0, q.x, 0);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, QV[p].phu + "99");
+        c.fillStyle = g; c.beginPath(); c.ellipse(q.x - q.huong * q.r * .7, q.y - q.r,
+          q.r * (.55 + power * .8), q.r * .27, 0, 0, 6.283); c.fill();
+      }
+      c.strokeStyle = QV[p].phu; c.shadowColor = QV[p].phu; c.shadowBlur = 24;
+      c.globalAlpha *= .25 + power * .4; c.lineWidth = Math.max(2, q.r * .035);
+      for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(q.x, q.y - q.r, rr + j * q.r * .13, -.75 + j * .45, 1.6 + j * .45); c.stroke(); }
+      c.shadowBlur = 0; c.globalAlpha = q.chet && n > 2 ? .75 : 1;
+    }
+    veQuaiVat(c, q.x, q.y, q.r, p, q.huong, q.tu, t); c.restore();
     const fn = Math.max(10, q.r * .2); c.font = `800 ${fn}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; const tw = c.measureText(DUA.ten[p]).width + 12;
     c.fillStyle = "rgba(0,0,0,.55)"; hcnBo(c, q.x - tw / 2, q.y + fn * .3, tw, fn * 1.4, fn * .7); c.fill(); c.fillStyle = QV[p].than; c.fillText(DUA.ten[p], q.x, q.y + fn, tw);
     if (q.chet) { for (let k = 0; k < 4; k++) { const a = t * .08 + k * 1.57; c.font = `${q.r * .26}px ${FONT}`; c.fillText("⭐", q.x + Math.cos(a) * q.r * .6, q.y - q.r * .9 + Math.sin(a) * q.r * .2); } if (n > 2 && !ketKO) { c.font = `900 ${q.r * .38}px ${FONT}`; chuVien(c, "K.O.", q.x, q.y - q.r * 1.55, "#ffd43b", "#c92a2a", 5); } }
@@ -2499,6 +2694,19 @@ function veDau(S, c, W, H, FONT) {
       const ten = b.h.chieu === "combo" ? `🔥 COMBO x${b.h.chuoi}!` : C.ten; chuVien(c, ten, q.x, q.y - r * 2.4 - b.u * r * .3, b.h.chieu === "sieu" ? "#ffd43b" : "#fff", QV[p].dam, 6); c.globalAlpha = 1; }
   });
   S.lan.forEach((L, p) => { for (const h of L.hieu) if (h.loai === "trung" && t >= h.tick && t - h.tick < 60) { const v = (t - h.tick) / 60; c.globalAlpha = 1 - v; c.font = `900 ${Math.max(16, tt[p].r * .5)}px ${FONT}`; c.textAlign = "center"; chuVien(c, "−" + h.dmg, tt[p].x, tt[p].y - tt[p].r * 2 - v * tt[p].r * .8, "#ff6b6b", "#fff", 5); c.globalAlpha = 1; } });
+  S.lan.forEach((L, p) => { for (const h of L.hieu) {
+    if (h.loai !== "trung" || t < h.tick || t - h.tick >= 35) continue;
+    const u = (t - h.tick) / 35, q = tt[p], hx = q.x, hy = q.y - q.r * .95;
+    c.save(); c.globalAlpha = (1 - u) * .8; c.strokeStyle = QV[p].phu; c.lineWidth = Math.max(1, q.r * .045);
+    c.shadowColor = QV[p].phu; c.shadowBlur = 12;
+    c.beginPath(); c.arc(hx, hy, q.r * (.5 + u * 1.2), 0, 6.283); c.stroke();
+    for (let i = 0; i < 10; i++) {
+      const a = i * 2.399 + h.tick, dist = q.r * (.55 + u * 1.8) * (.75 + bamSo(i * 19 + p) * .5);
+      const sx = hx + Math.cos(a) * dist, sy = hy + Math.sin(a) * dist;
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a) * q.r * .2, sy + Math.sin(a) * q.r * .2); c.stroke();
+    }
+    c.restore();
+  } });
   if (ketKO) { const v = Math.min(1, (t - S.ketKO) / 25); c.save(); c.translate(W / 2, H * .45); c.scale(.5 + v * .7, .5 + v * .7); c.font = `900 ${Math.min(110, H * .22)}px ${FONT}`; c.textAlign = "center"; c.textBaseline = "middle"; chuVien(c, "K.O.!", 0, 0, "#ffd43b", "#c92a2a", 10); c.restore(); }
   c.restore();
   // bảng máu + sức mạnh
