@@ -28,9 +28,10 @@ const FIREBASE_CONFIG = {
 <style>
   :root { --giay: #f6e7c8; --go: #6b3a1e; --go2: #4a2410; --son: #b3261e; --son2: #8c1a14; --vang: #f2b134; --vang2: #ffe8a3; --muc: #3b2414; --muc2: #6b4a2e; }
   * { box-sizing: border-box; }
-  html { background: #0b0a24; }
-  body { margin: 0; min-height: 100vh; font-family: "Baloo 2", Tahoma, sans-serif; color: var(--vang2);
-    background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 72% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 46% 35%, #fff 50%, transparent 51%), linear-gradient(180deg, #0b0a24, #1d1446 60%, #3a1f4f); background-attachment: fixed; overflow-x: hidden; }
+  html { background: #a5d8ff; }
+  /* nền sáng: trời xanh nhạt → tím hồng nhạt */
+  body { margin: 0; min-height: 100vh; font-family: "Baloo 2", Tahoma, sans-serif; color: #1b1b2f;
+    background: radial-gradient(900px 500px at 10% 0%, rgba(255,255,255,.75), transparent 60%), radial-gradient(800px 500px at 95% 15%, rgba(255,255,255,.5), transparent 60%), linear-gradient(180deg, #a5d8ff 0%, #d0bfff 55%, #fcc2d7 100%); background-attachment: fixed; overflow-x: hidden; }
   .khung { max-width: 1200px; margin: 0 auto; padding: 8px 14px 16px; }
   .an { display: none !important; }
   .dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: linear-gradient(180deg, #2b3a8a, #1b2560 60%, #11173f); border: 3px solid #74c0fc; border-radius: 14px; padding: 5px 14px; box-shadow: 0 5px 0 rgba(0,0,0,.3); }
@@ -71,7 +72,7 @@ const FIREBASE_CONFIG = {
   canvas.dua.chung { height: clamp(300px, 50vh, 640px); }
   canvas.dua.lop { height: auto; aspect-ratio: 6.3 / 1; max-height: 36vh; min-height: 120px; }
   .lop-giua { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.2vw; margin-top: 1vh; align-items: start; }
-  .lop-dem { color: var(--vang2); font-weight: 800; font-size: clamp(16px, 2.3vh, 24px); margin: .7vh 2px; }
+  .lop-dem { color: #1b2b6b; font-weight: 800; font-size: clamp(16px, 2.3vh, 24px); margin: .7vh 2px; }
   .lop-lc div { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 10px; }
   .lop-lc .thanh { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(116,192,252,.38); transition: width .8s ease-out; }
   .lop-lc div.dung .thanh { background: rgba(105,219,124,.55); }
@@ -93,8 +94,11 @@ const FIREBASE_CONFIG = {
   #man-bode input, #man-bode textarea { font: inherit; font-size: 16px; color: var(--muc); background: #fffdf6; border: 2px solid #b98a4a; border-radius: 10px; padding: 5px 10px; }
   #man-bode textarea { width: 100%; min-height: 120px; box-sizing: border-box; }
   .bd-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-  .bd-the { background: #fffdf6; border: 2px solid #e8d3a8; border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; }
+  .bd-the { background: #fffdf6; border: 2px solid #e8d3a8; border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; align-content: start; }
   .bd-the span { font-size: 14px; color: var(--muc2); } .bd-the .nut { justify-self: start; }
+  .bd-the.khoa { border-color: #868e96; background: #f1f3f5; } .bd-the.mo { border-color: #2b8a3e; }
+  .bd-the input { font-size: 14px !important; padding: 3px 8px !important; }
+  .bd-khoa-hop { background: #fff4e6; border: 2px dashed #f08c00; border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
   .bd-buoc p { margin: 8px 0; } .bd-che-do { font-size: 18px; }
   .bd-bang { border-collapse: collapse; width: 100%; font-size: 14px; background: #fffdf6; }
   .bd-bang th, .bd-bang td { border: 1px solid #e8d3a8; padding: 3px 6px; text-align: left; vertical-align: top; } .bd-bang td.dung { color: #2b8a3e; font-weight: 800; }
@@ -112,16 +116,54 @@ const FIREBASE_CONFIG = {
   .the-ds label b { min-width: 26px; text-align: center; color: #fff; background: #868e96; border-radius: 6px; font-size: 14px; }
   .the-ds label.thay b { background: #2b8a3e; }
   .the-ds input { flex: 1; min-width: 0; font-size: 14px !important; padding: 3px 6px !important; border-width: 1px !important; }
-  .the-tran-dau { color: var(--vang2); font-weight: 800; margin: 10px 2px 4px; }
+  .the-tran-dau { color: #1b2b6b; font-weight: 800; margin: 10px 2px 4px; }
   .the-luoi { display: flex; flex-wrap: wrap; gap: 5px; }
-  .the-luoi span { background: rgba(255,255,255,.12); color: #dee2e6; border-radius: 8px; padding: 2px 8px; font-size: 14px; font-weight: 700; border: 2px solid transparent; transition: .3s; }
-  .the-luoi span b { color: #a5d8ff; margin-right: 2px; }
+  .the-luoi span { background: rgba(255,255,255,.88); color: #1b1b2f; border-radius: 8px; padding: 2px 8px; font-size: 14px; font-weight: 700; border: 2px solid transparent; transition: .3s; }
+  .the-luoi span b { color: #1864ab; margin-right: 4px; } .the-luoi span.da b, .the-luoi span.dung b, .the-luoi span.sai b { color: #fff; } .the-luoi span em { font-style: normal; }
   .the-luoi span.da { background: #1864ab; color: #fff; border-color: #74c0fc; }
   .the-luoi span.dung { background: #2b8a3e; color: #fff; } .the-luoi span.sai { background: #c92a2a; color: #fff; }
   .the-cam-nho { position: fixed; right: 12px; bottom: 12px; width: 240px; z-index: 8; background: #000; border: 2px solid #74c0fc; border-radius: 10px; overflow: hidden; }
   .the-cam-nho canvas { width: 100%; aspect-ratio: 16 / 9; display: block; }
   .the-cam-nho span { position: absolute; left: 6px; top: 4px; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
   @media (max-width: 900px) { .the-hai-cot { grid-template-columns: 1fr; } }
+  /* ===== khung câu hỏi & đáp án nổi bật (chế độ Cả lớp và thẻ mã) ===== */
+  #man-lop .xem-cau { background: #fff; color: #1b1b2f; border: .55vh solid #ffd43b; border-radius: 18px; padding: 1.6vh 1.8vw; font-size: clamp(22px, 4.3vh, 54px); line-height: 1.22;
+    box-shadow: 0 0 0 .5vh rgba(255,212,59,.28), 0 0 4vh rgba(255,212,59,.35), 0 1.6vh 4vh rgba(0,0,0,.55); }
+  #man-lop .xem-cau .nguon { font-size: .45em; color: #1864ab; }
+  #man-lop .xem-cau .gio { flex: none; min-width: 2.1em; height: 2.1em; border-radius: 50%; display: grid; place-items: center; background: #c92a2a; color: #fff; font-size: clamp(22px, 4.6vh, 56px); box-shadow: 0 0 0 .4vh #ffc9c9; }
+  #man-lop .xem-cau .gio:empty { display: none; }
+  #man-lop .lop-dem { font-size: clamp(17px, 2.8vh, 32px); margin: 1.2vh 4px .8vh; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+  #man-lop .lop-lc { gap: 1.4vh 1.4vw; margin-top: 0; }
+  #man-lop .lop-lc div { background: #fff; color: #1b1b2f; border: .5vh solid var(--m); border-radius: 16px; padding: 1.2vh 1.2vw; font-size: clamp(18px, 3.7vh, 46px); font-weight: 800; align-items: center; min-height: 7.5vh; box-shadow: 0 1vh 2.4vh rgba(0,0,0,.45); }
+  #man-lop .lop-lc .noi { display: flex; align-items: center; gap: .55em; }
+  #man-lop .lop-lc .noi b { flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; display: grid; place-items: center; background: var(--m); color: #fff; font-size: .95em; box-shadow: inset 0 -.15em 0 rgba(0,0,0,.25); }
+  #man-lop .lop-lc .so { color: #1864ab; font-size: .75em; }
+  #man-lop .lop-lc div.dung { border-color: #2b8a3e; background: #ebfbee; box-shadow: 0 0 0 .6vh #8ff0b8, 0 0 4vh #69db7c; }
+  #man-lop .lop-lc div.dung .noi b { background: #2b8a3e; }
+  #man-lop .lop-lc div.mo { opacity: .4; }
+  /* ===== danh sách thẻ đã giơ ở hai bên (màn rộng ≥ 1500 px, chế độ thẻ) ===== */
+  .the-ben { display: none; }
+  @media (min-width: 1500px) {
+    body.che-do-the .the-ben { display: flex; flex-direction: column; gap: 4px; position: fixed; top: 74px; bottom: 12px; width: min(330px, calc((100vw - 1200px) / 2 - 22px)); z-index: 5; overflow: hidden; }
+    body.che-do-the .the-ben.trai { left: 10px; } body.che-do-the .the-ben.phai { right: 10px; bottom: 170px; }
+    .the-ben-ds { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 46px); gap: 4px; align-content: start; }
+    .the-ben-ds.hai-cot { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--hang, 30), minmax(0, 1fr)); }
+    .the-ben-ds > span { min-height: 0; }
+    .the-ben-ds.tk > span { position: relative; background: rgba(255,255,255,.88); }
+    .the-ben-ds.tk > span { padding: 0 8px; gap: 6px; }
+    .the-ben-ds.tk > span i { margin-left: auto; font-style: normal; font-weight: 800; color: #1b1b2f; min-width: 1.6em; text-align: right; position: relative; z-index: 1; }
+    .the-ben-ds.tk > span::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--tl-dong, 0%); background: rgba(64,192,87,.45); border-radius: 9px; }
+    .the-ben-ds.tk > span > * { position: relative; z-index: 1; }
+    body.che-do-the #the-tran { display: none; }
+    .the-ben-dau { flex: none; color: var(--vang2); font-weight: 800; font-size: clamp(15px, 2vh, 22px); text-align: center; padding: 4px; background: rgba(10,14,40,.85); border: 2px solid #74c0fc; border-radius: 10px; }
+    .the-ben-ds > span { flex: 1 1 0; max-height: 46px; min-height: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; background: rgba(255,255,255,.88); color: #1b1b2f; font-weight: 700; font-size: clamp(12px, 1.75vh, 21px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 2px solid rgba(27,43,107,.12); transition: background .3s, color .3s; box-shadow: 0 2px 6px rgba(27,43,107,.12); }
+    .the-ben-ds > span em { font-style: normal; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .the-ben-ds > span b { flex: none; min-width: 1.8em; text-align: center; color: #1864ab; }
+    .the-ben-ds > span.da b, .the-ben-ds > span.dung b, .the-ben-ds > span.sai b { color: #fff; }
+    .the-ben-ds > span.da { background: #1864ab; color: #fff; border-color: #74c0fc; } .the-ben-ds > span.da::after { content: "✋"; margin-left: auto; }
+    .the-ben-ds > span.dung { background: #2b8a3e; color: #fff; } .the-ben-ds > span.dung::after { content: "✔"; margin-left: auto; }
+    .the-ben-ds > span.sai { background: #c92a2a; color: #fff; } .the-ben-ds > span.sai::after { content: "✖"; margin-left: auto; }
+  }
   .lop-hang { display: inline-block; margin: 0 0 6px; background: rgba(10,14,40,.85); border: 2px solid var(--vang); color: var(--vang2); border-radius: 30px; padding: 3px 16px; font-weight: 700; font-size: 17px; }
   .buc-lop { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 14px auto 4px; max-width: 560px; }
   .bac-lop { flex: 1; max-width: 180px; display: grid; justify-items: center; gap: 2px; }
@@ -162,6 +204,7 @@ const FIREBASE_CONFIG = {
       <span class="chip an" id="chip-phong">Phòng <b id="chip-ma"></b></span>
       <span class="chip an" id="chip-ket-noi">🟢 Đã kết nối</span>
       <button class="nut lam nho an" id="nut-chieu" title="Mở cuộc đua thành cửa sổ lớn để chiếu lên máy chiếu (HDMI)">📺 Chiếu lên máy chiếu</button>
+      <button class="nut nho lam an" id="nut-bode" title="Tải lên, cập nhật, tải về các bộ câu hỏi">📚 Quản lý bộ đề</button>
       <button class="nut nho lam" id="nut-am">🔊</button>
       <button class="nut nho an" id="nut-dung" title="Đề nghị dừng trận đấu">⏹ Dừng trận</button>
     </div>
@@ -178,13 +221,6 @@ const FIREBASE_CONFIG = {
 
   <div id="man-dau" class="giay giua an">
     <h1>Cuộc đua vũ trụ</h1>
-    <ul class="luat">
-      <li><b>Các chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>, ai <b>chém đúng trước</b> thì thắng câu đó · 🏫 <b>Cả lớp</b> – thầy cô mở phòng, bao nhiêu bạn cũng vào được, mỗi câu chém một lần, đúng càng nhanh càng nhiều điểm · 📷 <b>Cả lớp bằng thẻ</b> – chỉ cần một máy có camera, mỗi bạn giơ một thẻ mã in sẵn.</li>
-      <li>Lúc đầu mọi người cùng được chém. Chém <b>sai</b> thì quả không vỡ, và bạn phải <b>chờ tất cả các bạn còn lại mỗi người chém một lượt</b> rồi mới được chém tiếp (chơi 1 người thì thử lại ngay).</li>
-      <li>Thắng câu: <b>đạn phi thuyền được nâng cấp</b> (nhiều tia hơn, to hơn). Đúng nhanh: nâng 2 cấp ⚡. Lên cấp 4 và cấp 8: <b>phi thuyền to hơn</b>.</li>
-      <li>Phi thuyền tự bay, tự bắn tinh thạch 💎 và quái vật vũ trụ 👾 để ghi điểm. Đạn càng mạnh, bắn hạ càng nhanh.</li>
-      <li>Bị tinh thạch hoặc quái vật va phải: <b>mất nửa cấp sức mạnh</b>. Hết số câu, phi thuyền nhiều điểm hơn thắng!</li>
-    </ul>
     <p><input type="text" id="o-ten" maxlength="16" placeholder="Tên gọi của bạn" style="text-align:center;width:260px"></p>
     <p class="loi" id="loi-dau"></p>
     <div class="hang-nut">
@@ -193,7 +229,6 @@ const FIREBASE_CONFIG = {
       <button class="nut" id="nut-tao4">👥 Tạo trận 4 người</button>
       <button class="nut" id="nut-lop">🏫 Cả lớp (không giới hạn)</button>
       <button class="nut" id="nut-the">📷 Cả lớp bằng thẻ (1 máy)</button>
-      <button class="nut lam" id="nut-bode">📚 Quản lý bộ đề</button>
       <button class="nut lam" id="nut-vao-hien">🔑 Vào trận bằng mã</button>
     </div>
     <div id="o-vao" class="an" style="margin-top:14px">
@@ -260,7 +295,10 @@ const FIREBASE_CONFIG = {
       <p id="bd-che-do" class="bd-che-do"></p>
       <p id="bd-tom-tat"></p>
       <div id="bd-bang"></div>
-      <p><b>④ Mật khẩu:</b> <input type="password" id="bd-mk" autocomplete="off" style="width:220px"> <button class="nut xanh" id="bd-luu" disabled>☁️ Lưu lên mạng</button></p>
+      <div class="bd-khoa-hop"><label><input type="checkbox" id="bd-khoa-bat"> 🔒 <b>Khóa bộ đề</b> – mã hóa ngay trên máy, chỉ ai biết <b>khóa mở</b> mới dùng được (kể cả chủ Firebase cũng không đọc được)</label>
+        <div id="bd-khoa-o" class="the-hang an"><input type="password" id="bd-khoa" placeholder="Khóa mở (≥ 6 ký tự)" autocomplete="new-password" style="width:200px"><input type="password" id="bd-khoa-lai" placeholder="Nhập lại khóa mở" autocomplete="new-password" style="width:200px"><label style="font-weight:400"><input type="checkbox" id="bd-khoa-nho" checked> nhớ khóa trên máy này</label>
+          <span class="loi" style="font-size:14px">⚠️ Quên khóa mở là mất bộ đề vĩnh viễn – không ai khôi phục được. Hãy giữ bản Excel gốc.</span></div></div>
+      <p><b>④ Mật khẩu tải lên:</b> <input type="password" id="bd-mk" autocomplete="off" style="width:220px"> <button class="nut xanh" id="bd-luu" disabled>☁️ Lưu lên mạng</button></p>
       <p id="bd-kq" style="font-weight:700"></p>
     </div>
     <details class="goi"><summary>🔧 Cài đặt một lần trên Firebase (Rules) để lưu được bộ đề</summary>
@@ -367,6 +405,7 @@ const FIREBASE_CONFIG = {
   <div id="man-ket" class="giay giua an"></div>
 </div>
 <button class="nut nho lam nut-toan an" id="nut-toan">⛶ Toàn màn hình</button>
+<div id="the-ben-trai" class="the-ben trai"></div><div id="the-ben-phai" class="the-ben phai"></div>
 <div id="the-cam-hop" class="the-cam-nho an"><canvas id="the-cv-nho"></canvas><span id="the-nho-chu"></span></div>
 <div id="hop" class="hop an"><div class="hop-noi"><p id="hop-chu"></p><div class="hang-nut" id="hop-nut"></div></div></div>
 
@@ -1629,7 +1668,7 @@ const BO_CAU = {"toan": [["Trong số 778.636, chữ số 8 có giá trị bằn
 const $ = (id) => document.getElementById(id);
 const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode"].forEach((x) => $(x).classList.toggle("an", x !== id)); $("nut-bode").classList.toggle("an", id !== "man-dau"); };
 const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
 const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
 let amBat = true, am = null;
@@ -2876,7 +2915,7 @@ function veManLop(p) {
   const c = p.cau;
   if (c && tt === "choi" && LOP.cauChieu !== c.i) {
     LOP.cauChieu = c.i; $("lop-de").textContent = `Câu ${c.i + 1}/${c.tong}: ${c.de}`; $("lop-nguon").textContent = "";
-    $("lop-lc").innerHTML = c.lc.map((t, k) => `<div id="llc-${k}" style="--m:${MAU_LC[k]}"><i class="thanh"></i><span><b>${CHU[k]}.</b> ${esc(t)}</span><span class="so" id="llc-so-${k}"></span></div>`).join("");
+    $("lop-lc").innerHTML = c.lc.map((t, k) => `<div id="llc-${k}" style="--m:${MAU_LC[k]}"><i class="thanh"></i><span class="noi"><b>${CHU[k]}</b><span>${esc(t)}</span></span><span class="so" id="llc-so-${k}"></span></div>`).join("");
     clearInterval(LOP.demGio);
     const ve = () => { const con = Math.max(0, Math.ceil(c.giay - (gioChung() - c.bd) / 1000)); $("lop-gio").textContent = con; if (con <= 0) clearInterval(LOP.demGio); };
     ve(); LOP.demGio = setInterval(ve, 250);
@@ -3168,12 +3207,20 @@ function veLuoiThe(p) {
   if (!p.the) return;
   const hs = dsHocSinh(p).sort((a, b) => a.vao - b.vao), c = p.cau, g = p.giai, tl = (c && p.tl && p.tl[c.i]) || {};
   $("the-dem").textContent = `${hs.length} bạn đã điểm danh`;
-  $("the-luoi").innerHTML = hs.map((h) => {
+  const ngan = (t) => t.trim().split(/\s+/).slice(-2).join(" ");   // cột hẹp: chỉ hiện tên đệm + tên
+  const o = hs.map((h) => {
     let lop = ""; const d = p.diem && p.diem[h.id];
     if (g && p.trangThai !== "choi" && d && d.i === g.i) lop = d.them > 0 ? "dung" : d.k >= 0 ? "sai" : "";
     else if (p.trangThai === "choi" && tl[h.id]) lop = "da";
-    return `<span class="${lop}"><b>${h.vao}</b> ${esc(h.ten)}</span>`;
-  }).join("");
+    return `<span class="${lop}" title="${esc(h.ten)}"><b>${h.vao}</b><em>${esc(ngan(h.ten))}</em></span>`;
+  });
+  $("the-luoi").innerHTML = o.join("");
+  // màn rộng – bên TRÁI: các bạn giơ thẻ (nhiều hơn 24 bạn thì chia 2 cột)
+  const daGio = p.trangThai === "choi" ? Object.keys(tl).length : hs.filter((h) => p.diem && p.diem[h.id] && g && p.diem[h.id].i === g.i && p.diem[h.id].k >= 0).length;
+  $("the-ben-trai").innerHTML = `<div class="the-ben-dau">🃏 Giơ thẻ: ${daGio}/${hs.length}</div><div class="the-ben-ds${o.length > 24 ? " hai-cot" : ""}" style="--hang:${Math.ceil(o.length / 2)}">${o.join("")}</div>`;
+  // bên PHẢI: thống kê tổng số câu đúng của từng bạn (nhiều câu đúng ở trên)
+  const soCauQua = g ? g.i + 1 : c ? c.i : 0, tk = hs.map((h) => ({ ...h, dg: (p.diem && p.diem[h.id] && p.diem[h.id].dg) || 0 })).sort((a, b) => b.dg - a.dg || a.vao - b.vao);
+  $("the-ben-phai").innerHTML = `<div class="the-ben-dau">📊 Số câu đúng <small>(sau ${soCauQua} câu)</small></div><div class="the-ben-ds tk${tk.length > 24 ? " hai-cot" : ""}" style="--hang:${Math.ceil(tk.length / 2)}">${tk.map((h) => `<span style="--tl-dong:${soCauQua ? Math.round(h.dg / soCauQua * 100) : 0}%"><b>${h.vao}</b><em>${esc(tk.length > 24 && !/^Thẻ \d+$/.test(h.ten) ? h.ten.trim().split(/\s+/).pop() : ngan(h.ten))}</em><i>${h.dg}</i></span>`).join("")}</div>`;
 }
 
 /* ---------- vào chế độ & bắt đầu ---------- */
@@ -3190,13 +3237,13 @@ $("the-bat-dau").onclick = async () => {
   LOP.seed = null; LOP.sims.clear(); LOP.ketChieu = false; LOP.cauChieu = -1; LOP.giaiChieu = -1; $("lop-ten").innerHTML = ""; $("lop-bxh").innerHTML = "";
   const nguoi = {}; Object.keys(THE.diemDanh).forEach((n) => (nguoi["t" + n] = { ten: tenThe(+n), online: true, vao: +n }));
   await KENH.ghi(goc(), { taoLuc: Date.now(), kieu: "lop", the: true, trangThai: "cho", nguoi });
-  moManLop(); $("nut-chieu").classList.add("an"); $("the-tran").classList.remove("an"); $("the-cam-hop").classList.remove("an");
+  moManLop(); document.body.classList.add("che-do-the"); $("nut-chieu").classList.add("an"); $("the-tran").classList.remove("an"); $("the-cam-hop").classList.remove("an");
   $("lop-bo").value = $("the-bo").value; $("lop-so").value = $("the-so-cau").value; $("lop-giay").value = $("the-giay").value;
   KENH.nghe(goc(), (p) => { PHONG = p; LOP.p = p; if (!p) return; veManLop(p); veLuoiThe(p); if (LP && !LP.daKetThuc) lpKiemTra(p); });
   $("lop-bat-dau").disabled = false; $("lop-bat-dau").click();
 };
 function veManThe() {   // chơi ván mới: quay lại màn thiết lập (giữ máy quay, danh sách lớp, điểm danh)
-  LP = null; THE.dangChoi = false; $("the-cam-hop").classList.add("an"); $("the-tran").classList.add("an"); $("lop-ket").classList.add("an");
+  LP = null; THE.dangChoi = false; document.body.classList.remove("che-do-the"); $("the-cam-hop").classList.add("an"); $("the-tran").classList.add("an"); $("lop-ket").classList.add("an");
   hien("man-the"); veBangTen();
 }
 
@@ -3206,7 +3253,28 @@ function veManThe() {   // chơi ván mới: quay lại màn thiết lập (gi�
    Mật khẩu KHÔNG nằm trong trang này: Firebase tự kiểm tra bằng Rules (xem hướng dẫn trong màn Quản lý bộ đề). */
 const BO_GOC = {}; Object.keys(BO_CAU).forEach((k) => (BO_GOC[k] = BO_CAU[k]));      // 5 bộ có sẵn trong trang
 const TEN_BO_GOC = { toan: "Toán 6 – Kết nối tri thức", van: "Ngữ văn 6 – Kết nối tri thức", su: "Lịch sử 6 – Kết nối tri thức", dia: "Địa lí 6 – Kết nối tri thức", ai: "AI và Tin học – CLB" };
-const BO_ONLINE = {};   // khoá → { ten, cau: {...}, soCau, capNhat }
+const BO_ONLINE = {};   // khoá → { ten, cau: {...}, soCau, capNhat }  hoặc bộ đã khóa: { ten, khoa: true, ma: {salt, iv, ct}, soCau, capNhat }
+const BO_MO = {};       // bộ đã khóa được mở trên máy này: khoá → { cau }
+/* Mã hóa ngay trên máy (AES-256-GCM, khóa sinh từ "khóa mở" bằng PBKDF2-SHA256 200.000 vòng).
+   Firebase chỉ nhận chuỗi đã mã hóa – không ai đọc được nếu không biết khóa mở, kể cả chủ Firebase. Khóa mở không bao giờ rời khỏi máy. */
+const sangB64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
+const tuB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function khoaTuChu(khoaMo, salt) {
+  const k0 = await crypto.subtle.importKey("raw", new TextEncoder().encode(khoaMo), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, k0, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function maHoa(obj, khoaMo) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await khoaTuChu(khoaMo, salt);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(obj))));
+  return { v: 1, salt: sangB64(salt), iv: sangB64(iv), ct: sangB64(ct) };
+}
+async function giaiMa(ma, khoaMo) {   // sai khóa → lỗi (AES-GCM tự kiểm tra)
+  const k = await khoaTuChu(khoaMo, tuB64(ma.salt));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: tuB64(ma.iv) }, k, tuB64(ma.ct))));
+}
+function khoaDaNho() { try { return JSON.parse(localStorage.getItem("dk-khoa-bo") || "{}"); } catch (e) { return {}; } }
+function nhoKhoa(k, khoaMo) { const d = khoaDaNho(); if (khoaMo) d[k] = khoaMo; else delete d[k]; try { localStorage.setItem("dk-khoa-bo", JSON.stringify(d)); } catch (e) {} }
+async function moKhoaBo(k, khoaMo) { const o = BO_ONLINE[k]; if (!o || !o.khoa) return false; const d = await giaiMa(o.ma, khoaMo); BO_MO[k] = { cau: d.cau || {} }; return true; }
 const chuanHoa = (t) => String(t || "").normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
 const maCau = (de) => { let h = 5381; for (const ch of chuanHoa(de)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return "c" + h.toString(36); };
 const khoaTuTen = (ten) => { const goc = Object.keys(TEN_BO_GOC).find((k) => chuanHoa(TEN_BO_GOC[k]) === chuanHoa(ten)); if (goc) return goc;
@@ -3214,19 +3282,25 @@ const khoaTuTen = (ten) => { const goc = Object.keys(TEN_BO_GOC).find((k) => chu
 const tenBo = (k) => (BO_ONLINE[k] && BO_ONLINE[k].ten) || TEN_BO_GOC[k] || k;
 // gộp bộ có sẵn + phần làm giàu online → BO_CAU, rồi cập nhật các ô chọn bộ câu hỏi
 function gopBoDe() {
-  const tat = new Set([...Object.keys(BO_GOC), ...Object.keys(BO_ONLINE)]);
+  const tat = new Set([...Object.keys(BO_GOC), ...Object.keys(BO_ONLINE)]), dangKhoa = [];
+  for (const k of [...tat]) { if (BO_ONLINE[k] && BO_ONLINE[k].khoa && !BO_MO[k]) { tat.delete(k); dangKhoa.push(k); delete BO_CAU[k]; } }
   for (const k of tat) {
     const m = new Map(); (BO_GOC[k] || []).forEach((q, i) => { const ma = maCau(q[0]); m.set(m.has(ma) ? ma + "_" + i : ma, q); });   // giữ nguyên mọi câu có sẵn
-    Object.entries((BO_ONLINE[k] && BO_ONLINE[k].cau) || {}).forEach(([ma, q]) => { if (Array.isArray(q) && q.length >= 5) m.set(ma, q); });
+    Object.entries((BO_MO[k] && BO_MO[k].cau) || (BO_ONLINE[k] && BO_ONLINE[k].cau) || {}).forEach(([ma, q]) => { if (Array.isArray(q) && q.length >= 5) m.set(ma, q); });
     BO_CAU[k] = [...m.values()];
   }
-  const tuyChon = [...tat].map((k) => `<option value="${esc(k)}">${esc(tenBo(k))} (${BO_CAU[k].length} câu)</option>`).join("") + `<option value="tron">Trộn tất cả (${Object.values(BO_CAU).flat().length} câu)</option>`;
+  const tuyChon = [...tat].map((k) => `<option value="${esc(k)}">${BO_ONLINE[k] && BO_ONLINE[k].khoa ? "🔓 " : ""}${esc(tenBo(k))} (${BO_CAU[k].length} câu)</option>`).join("")
+    + dangKhoa.map((k) => `<option value="" disabled>🔒 ${esc(tenBo(k))} – mở khóa trong Quản lý bộ đề</option>`).join("") + `<option value="tron">Trộn tất cả (${Object.values(BO_CAU).flat().length} câu)</option>`;
   for (const id of ["bo-cau", "lop-bo", "the-bo"]) { const s = $(id); if (!s) continue; const cu = s.value; s.innerHTML = tuyChon + (id === "bo-cau" ? `<option value="tu">Tự nhập câu hỏi</option>` : ""); if ([...s.options].some((o) => o.value === cu)) s.value = cu; }
   veDsBoDe();
 }
 async function napBoDeOnline() {
   if (!CO_MANG || !KENH || !KENH.doc) return;
-  try { const d = (await KENH.doc("bode")) || {}; Object.keys(BO_ONLINE).forEach((k) => delete BO_ONLINE[k]); Object.assign(BO_ONLINE, d); $("bd-loi-doc").textContent = ""; gopBoDe(); }
+  try { const d = (await KENH.doc("bode")) || {}; Object.keys(BO_ONLINE).forEach((k) => delete BO_ONLINE[k]); Object.assign(BO_ONLINE, d); $("bd-loi-doc").textContent = "";
+    // tự mở các bộ đã khóa mà máy này được dặn nhớ khóa
+    for (const [k, km] of Object.entries(khoaDaNho())) { if (BO_ONLINE[k] && BO_ONLINE[k].khoa && !BO_MO[k]) { try { await moKhoaBo(k, km); } catch (e) { nhoKhoa(k, null); } } }
+    Object.keys(BO_MO).forEach((k) => { if (!BO_ONLINE[k] || !BO_ONLINE[k].khoa) delete BO_MO[k]; });
+    gopBoDe(); }
   catch (e) { $("bd-loi-doc").textContent = "⚠️ Chưa đọc được bộ đề online (" + (e.code || e.message || e) + "). Kiểm tra Rules của Firebase theo hướng dẫn bên dưới."; }
 }
 
@@ -3252,7 +3326,7 @@ function hangThanhCau(hang) {
   hang.forEach((h, k) => {
     const o = (h || []).map((x) => String(x == null ? "" : x).trim());
     if (!o.some(Boolean)) return;
-    if (k === 0 && /câu hỏi|cau hoi/i.test(o[0])) return;      // bỏ dòng tiêu đề
+    if (k === 0 && /^\s*(câu hỏi|cau hoi)\s*$/i.test(o[0]) && /đáp án|dap an|đúng|dung/i.test(o[1] || "")) return;      // bỏ dòng tiêu đề
     const [de, d, s1, s2, s3, nguon] = o;
     if (!de || !d || !s1 || !s2 || !s3) { loi.push(`Dòng ${k + 1}: thiếu câu hỏi hoặc đủ 4 đáp án`); return; }
     if (new Set([d, s1, s2, s3].map(chuanHoa)).size < 4) { loi.push(`Dòng ${k + 1}: có 2 đáp án giống nhau`); return; }
@@ -3273,17 +3347,21 @@ async function docNguon() {
   BD.cau = ok; BD.loi = loi; veXemTruoc();
 }
 function veXemTruoc() {
-  const ten = $("bd-ten").value.trim(), k = ten ? khoaTuTen(ten) : null, cu = k ? BO_CAU[k] || [] : [];
+  const ten = $("bd-ten").value.trim(), k = ten ? khoaTuTen(ten) : null, cu = k ? BO_CAU[k] || [] : [], boKhoa = !!(k && BO_ONLINE[k] && BO_ONLINE[k].khoa);
+  // bộ đã khóa: bắt buộc giữ khóa, chỉ cần nhập khóa mở (không cần nhập lại); bộ có sẵn: không khóa được
+  $("bd-khoa-bat").checked = boKhoa || ($("bd-khoa-bat").checked && !(k && BO_GOC[k])); $("bd-khoa-bat").disabled = boKhoa || !!(k && BO_GOC[k]);
+  $("bd-khoa-o").classList.toggle("an", !$("bd-khoa-bat").checked); $("bd-khoa-lai").classList.toggle("an", boKhoa);
   const coSan = new Set(cu.map((q) => maCau(q[0]))), moi = BD.cau.filter((q) => !coSan.has(maCau(q[0]))).length, sua = BD.cau.length - moi;
   $("bd-che-do").innerHTML = !ten ? "Nhập tên bộ đề (chọn tên có sẵn để <b>làm giàu</b> bộ đó, hoặc gõ tên mới để <b>tạo bộ mới</b>)."
-    : cu.length ? `🔁 <b>Cập nhật</b> bộ “${esc(tenBo(k))}” (đang có ${cu.length} câu)` : `🆕 <b>Tạo bộ mới</b> “${esc(ten)}”`;
+    : boKhoa ? `🔁 <b>Cập nhật</b> bộ 🔒 “${esc(tenBo(k))}” – bộ này đã khóa, cần nhập đúng <b>khóa mở</b>${BO_MO[k] ? ` (đang có ${cu.length} câu)` : ""}`
+    : cu.length ? `🔁 <b>Cập nhật</b> bộ “${esc(tenBo(k))}” (đang có ${cu.length} câu)` : `🆕 <b>Tạo bộ mới</b> “${esc(ten)}”${$("bd-khoa-bat").checked ? " 🔒 có khóa" : ""}`;
   $("bd-tom-tat").innerHTML = BD.cau.length || BD.loi.length ? `Đọc được <b>${BD.cau.length}</b> câu hợp lệ${ten ? ` → thêm mới <b>${moi}</b>, sửa <b>${sua}</b> câu trùng` : ""}.${BD.loi.length ? ` <span class="loi">${BD.loi.length} dòng lỗi:</span> ${BD.loi.slice(0, 5).map(esc).join("; ")}${BD.loi.length > 5 ? "…" : ""}` : ""}` : "";
   $("bd-bang").innerHTML = BD.cau.length ? `<table class="bd-bang"><tr><th>#</th><th>Câu hỏi</th><th>Đúng</th><th>Sai 1</th><th>Sai 2</th><th>Sai 3</th><th>Nguồn</th></tr>${BD.cau.slice(0, 8).map((q, i) => `<tr><td>${i + 1}</td>${q.map((x, j) => `<td class="${j === 1 ? "dung" : ""}">${esc(x)}</td>`).join("")}</tr>`).join("")}${BD.cau.length > 8 ? `<tr><td colspan="7">… và ${BD.cau.length - 8} câu nữa</td></tr>` : ""}</table>` : "";
   $("bd-luu").disabled = !(ten && BD.cau.length);
 }
 $("bd-file").onchange = () => { $("bd-dan").value = ""; docNguon().catch((e) => ($("bd-tom-tat").innerHTML = `<span class="loi">${esc(e.message)}</span>`)); };
 $("bd-dan").oninput = () => { $("bd-file").value = ""; docNguon(); };
-$("bd-ten").oninput = veXemTruoc; $("bd-nguon").oninput = () => docNguon();
+$("bd-ten").oninput = veXemTruoc; $("bd-khoa-bat").onchange = veXemTruoc; $("bd-nguon").oninput = () => docNguon();
 
 /* ---------- lưu lên Firebase ---------- */
 $("bd-luu").onclick = async () => {
@@ -3292,14 +3370,23 @@ $("bd-luu").onclick = async () => {
   if (!CO_MANG) { $("bd-kq").innerHTML = `<span class="loi">Chưa kết nối Firebase nên chưa lưu online được.</span>`; return; }
   $("bd-luu").disabled = true; $("bd-kq").textContent = "⏳ Đang lưu…";
   try {
-    const cu = (await KENH.doc("bode/" + k)) || {}, cau = { ...(cu.cau || {}) };
+    const cu = (await KENH.doc("bode/" + k)) || {}, khoaMo = $("bd-khoa").value, coKhoa = !!cu.khoa || $("bd-khoa-bat").checked;
+    const dung = (t) => { $("bd-kq").innerHTML = `<span class="loi">${t}</span>`; $("bd-luu").disabled = false; };
+    if (coKhoa && BO_GOC[k]) return dung("Bộ có sẵn không khóa được – hãy đặt tên bộ mới.");
+    if (coKhoa && !khoaMo) { $("bd-khoa").focus(); return dung("Nhập khóa mở cho bộ đề."); }
+    let cauCu = cu.cau || {};
+    if (cu.khoa) { try { cauCu = (await giaiMa(cu.ma, khoaMo)).cau || {}; } catch (e) { return dung("❌ Sai khóa mở – không cập nhật được bộ đề đã khóa này."); } }
+    else if (coKhoa) { if (khoaMo.length < 6) return dung("Khóa mở cần ít nhất 6 ký tự (nên dài hơn 10, có chữ và số)."); if (khoaMo !== $("bd-khoa-lai").value) return dung("Hai lần nhập khóa mở chưa giống nhau."); }
+    const cau = { ...cauCu };
     let moi = 0, sua = 0; for (const q of BD.cau) { const ma = maCau(q[0]); if (cau[ma] || (BO_GOC[k] || []).some((x) => maCau(x[0]) === ma)) sua++; else moi++; cau[ma] = q; }
     // Firebase chỉ cho ghi khi khoaGhi.mk đúng mật khẩu VÀ được gửi cùng lúc (cùng dấu thời gian máy chủ)
     const T = typeof KenhFirebase !== "undefined" && KENH instanceof KenhFirebase ? firebase.database.ServerValue.TIMESTAMP : Date.now();
-    const ban = { ten: cu.ten || TEN_BO_GOC[k] || ten, cau, soCau: Object.keys(cau).length, capNhat: T };
+    const tenLuu = cu.ten || TEN_BO_GOC[k] || ten;
+    const ban = coKhoa ? { ten: tenLuu, khoa: true, ma: await maHoa({ cau }, khoaMo), soCau: Object.keys(cau).length, capNhat: T } : { ten: tenLuu, cau, soCau: Object.keys(cau).length, capNhat: T };
     await KENH.capNhatGoc({ ["bode/" + k]: ban, khoaGhi: { mk, t: T } });
-    BD.cau = []; $("bd-file").value = ""; $("bd-dan").value = ""; await napBoDeOnline(); veXemTruoc();
-    $("bd-kq").innerHTML = `✅ Đã lưu bộ “${esc(ban.ten)}”: thêm <b>${moi}</b> câu mới, sửa <b>${sua}</b> câu. Bộ này giờ có <b>${(BO_CAU[k] || []).length}</b> câu – đã có ngay trong mục chọn bộ câu hỏi.`;
+    if (coKhoa) { BO_MO[k] = { cau }; if ($("bd-khoa-nho").checked) nhoKhoa(k, khoaMo); }
+    BD.cau = []; $("bd-file").value = ""; $("bd-dan").value = ""; $("bd-khoa").value = ""; $("bd-khoa-lai").value = ""; await napBoDeOnline(); veXemTruoc();
+    $("bd-kq").innerHTML = `✅ Đã lưu bộ ${coKhoa ? "🔒 " : ""}“${esc(ban.ten)}”${coKhoa ? " (đã mã hóa)" : ""}: thêm <b>${moi}</b> câu mới, sửa <b>${sua}</b> câu. Bộ này giờ có <b>${(BO_CAU[k] || []).length}</b> câu – đã có ngay trong mục chọn bộ câu hỏi.`;
   } catch (e) {
     const tuChoi = /permission|denied|PERMISSION/i.test(String(e.code || e.message || e));
     $("bd-kq").innerHTML = `<span class="loi">${tuChoi ? "❌ Sai mật khẩu (hoặc Rules của Firebase chưa được cập nhật theo hướng dẫn)." : "❌ Không lưu được: " + esc(e.message || e)}</span>`;
@@ -3310,11 +3397,18 @@ $("bd-luu").onclick = async () => {
 /* ---------- danh sách bộ đề, tải về, file mẫu ---------- */
 function veDsBoDe() {
   const el = $("bd-ds"); if (!el) return;
-  const ks = Object.keys(BO_CAU);
-  el.innerHTML = ks.map((k) => { const o = BO_ONLINE[k], them = o ? Object.keys(o.cau || {}).length : 0;
+  const ks = Object.keys(BO_CAU), khoa = Object.keys(BO_ONLINE).filter((k) => BO_ONLINE[k].khoa && !BO_MO[k]), nho = khoaDaNho();
+  el.innerHTML = ks.map((k) => { const o = BO_ONLINE[k], them = o ? Object.keys((BO_MO[k] && BO_MO[k].cau) || o.cau || {}).length : 0;
+    if (o && o.khoa) return `<div class="bd-the mo"><b>🔓 ${esc(tenBo(k))}</b><span>${BO_CAU[k].length} câu · đã mở trên máy này${nho[k] ? " (đang nhớ khóa)" : ""}</span><div class="the-hang"><button class="nut nho lam" data-k="${esc(k)}">⬇️ Tải về Excel</button><button class="nut nho" data-quen="${esc(k)}">🔒 Khóa lại</button></div></div>`;
     return `<div class="bd-the"><b>${esc(tenBo(k))}</b><span>${BO_CAU[k].length} câu${BO_GOC[k] ? (them ? ` · có sẵn ${BO_GOC[k].length} + online ${them}` : " · có sẵn") : " · online"}${o && o.capNhat ? ` · cập nhật ${new Date(o.capNhat).toLocaleDateString("vi-VN")}` : ""}</span><button class="nut nho lam" data-k="${esc(k)}">⬇️ Tải về Excel</button></div>`; }).join("");
-  el.querySelectorAll("button").forEach((b) => (b.onclick = () => taiExcel(tenBo(b.dataset.k), BO_CAU[b.dataset.k])));
-  $("bd-goi-y").innerHTML = ks.map((k) => `<option value="${esc(tenBo(k))}">`).join("");
+  el.innerHTML += khoa.map((k) => `<div class="bd-the khoa"><b>🔒 ${esc(tenBo(k))}</b><span>${BO_ONLINE[k].soCau || "?"} câu · đã khóa${BO_ONLINE[k].capNhat ? ` · cập nhật ${new Date(BO_ONLINE[k].capNhat).toLocaleDateString("vi-VN")}` : ""}</span>
+    <div class="the-hang"><input type="password" placeholder="Khóa mở" data-mo="${esc(k)}" style="width:130px"><button class="nut nho xanh" data-mo-nut="${esc(k)}">🔓 Mở</button><label style="font-size:13px"><input type="checkbox" data-nho="${esc(k)}"> nhớ trên máy này</label></div><span class="loi" data-loi="${esc(k)}"></span></div>`).join("");
+  el.querySelectorAll("button[data-k]").forEach((b) => (b.onclick = () => taiExcel(tenBo(b.dataset.k), BO_CAU[b.dataset.k])));
+  el.querySelectorAll("button[data-quen]").forEach((b) => (b.onclick = () => { const k = b.dataset.quen; delete BO_MO[k]; nhoKhoa(k, null); gopBoDe(); }));
+  el.querySelectorAll("button[data-mo-nut]").forEach((b) => { const k = b.dataset.moNut, o = el.querySelector(`input[data-mo="${k}"]`);
+    const mo = async () => { b.disabled = true; b.textContent = "⏳"; try { await moKhoaBo(k, o.value); if (el.querySelector(`input[data-nho="${k}"]`).checked) nhoKhoa(k, o.value); gopBoDe(); } catch (e) { el.querySelector(`[data-loi="${k}"]`).textContent = "Sai khóa mở."; b.disabled = false; b.textContent = "🔓 Mở"; } };
+    b.onclick = mo; o.onkeydown = (e) => { if (e.key === "Enter") mo(); }; });
+  $("bd-goi-y").innerHTML = [...ks, ...khoa].map((k) => `<option value="${esc(tenBo(k))}">`).join("");
 }
 async function taiExcel(ten, ds) {
   const tieuDe = ["Câu hỏi", "Đáp án ĐÚNG", "Đáp án sai 1", "Đáp án sai 2", "Đáp án sai 3", "Nguồn (không bắt buộc)"];
