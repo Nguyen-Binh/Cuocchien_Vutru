@@ -204,6 +204,7 @@ const FIREBASE_CONFIG = {
       <span class="chip an" id="chip-phong">Phòng <b id="chip-ma"></b></span>
       <span class="chip an" id="chip-ket-noi">🟢 Đã kết nối</span>
       <button class="nut lam nho an" id="nut-chieu" title="Mở cuộc đua thành cửa sổ lớn để chiếu lên máy chiếu (HDMI)">📺 Chiếu lên máy chiếu</button>
+      <button class="nut nho lam an" id="nut-nha" title="Về trang chủ">🏠 Trang chủ</button>
       <button class="nut nho lam an" id="nut-bode" title="Tải lên, cập nhật, tải về các bộ câu hỏi">📚 Quản lý bộ đề</button>
       <button class="nut nho lam" id="nut-am">🔊</button>
       <button class="nut nho an" id="nut-dung" title="Đề nghị dừng trận đấu">⏹ Dừng trận</button>
@@ -1668,7 +1669,7 @@ const BO_CAU = {"toan": [["Trong số 778.636, chữ số 8 có giá trị bằn
 const $ = (id) => document.getElementById(id);
 const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode"].forEach((x) => $(x).classList.toggle("an", x !== id)); $("nut-bode").classList.toggle("an", id !== "man-dau"); };
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode"].forEach((x) => $(x).classList.toggle("an", x !== id)); $("nut-bode").classList.toggle("an", id !== "man-dau"); $("nut-nha").classList.toggle("an", id === "man-dau"); };
 const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
 const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
 let amBat = true, am = null;
@@ -3430,6 +3431,17 @@ const MAU_CAU = [["Thủ đô của Việt Nam là thành phố nào?", "Hà N�
 $("bd-mau").onclick = () => taiExcel("Mau_nhap_cau_hoi", MAU_CAU);
 $("nut-bode").onclick = () => { hien("man-bode"); gopBoDe(); napBoDeOnline(); $("bd-ket-noi").innerHTML = CO_MANG ? "🟢 Đã kết nối Firebase – bộ đề online sẽ được tải vào trò chơi." : "🔴 Chưa kết nối Firebase: vẫn xem/tải về được bộ có sẵn, nhưng chưa lưu online được."; };
 
+// nút Trang chủ: đang trong trận / phòng thì hỏi lại trước khi thoát
+$("nut-nha").onclick = () => {
+  const ve = () => (location.href = location.pathname + (CHE_DO_THU ? "?thu=1" : ""));
+  const dangChoi = (PHONG && ["dem", "choi", "giai"].includes(PHONG.trangThai)) || THE.dangChoi;
+  if (!dangChoi && !(VAI === 0 && SO_NGUOI > 1 && PHONG) && !LOP.laChu) { ve(); return; }
+  const loi = LOP.laChu ? "Về trang chủ sẽ <b>đóng phòng</b> và kết thúc trận của cả lớp. Thầy cô chắc chắn chứ?"
+    : VAI === 0 && SO_NGUOI === 1 ? "Thoát ván đang chơi và về trang chủ?"
+    : VAI === 0 ? "Về trang chủ sẽ <b>đóng phòng</b>, các bạn trong phòng cũng phải dừng. Bạn chắc chắn chứ?" : "Về trang chủ sẽ <b>rời trận đấu</b>. Bạn chắc chắn chứ?";
+  hopThoai(loi,
+    [["🏠 Về trang chủ", "", ve], ["Ở lại", "xanh", dongHop]]);
+};
 /* ================== KHỞI ĐỘNG ================== */
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
 if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
