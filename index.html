@@ -2428,6 +2428,11 @@ function veDau(S, c, W, H, FONT) {
     if (bi && !(L.koLuc !== null && t >= L.koLuc)) { const v = 1 - (t - bi.tick) / 34, A = VT[bi.tu], lui = Math.sign(goc.x - A.x) || 1; x += lui * r * .45 * v * (bi.chieu === "sieu" ? 2 : 1); tu.dau = true; tu.xoay = .25 * v; huong = -lui; }
     if (L.koLuc !== null && t >= L.koLuc) { const v = Math.min(1, (t - L.koLuc) / 40); tu.choang = true; tu.xoay = 1.45 * v; tu.dau = false; tu.mong = false; tu.tay = 0; }
     else if (ketKO) { tu.vui = !don; y -= Math.abs(Math.sin((t - S.ketKO) * .12)) * r * .35; }
+    else if (!don && !bi) {   // thế thủ: nhún nhảy tại chỗ, nhích tới lui, thỉnh thoảng giơ nắm đấm
+      const ph = performance.now() / 1000 * 6.5 + p * 1.7, nhun = Math.abs(Math.sin(ph));
+      y -= nhun * r * .2; x += huong * Math.sin(ph * .5) * r * .06; tu.xoay = -.07 * nhun;
+      if (Math.sin(ph * .23 + p) > .8) { tu.tay = .35 + .25 * Math.sin(ph * 2); tu.mong = true; }
+    }
     return { x, y, r, huong, tu, banner, chet: L.koLuc !== null && t >= L.koLuc };
   });
   // vẽ theo chiều sâu, con đang ra đòn vẽ sau cùng
