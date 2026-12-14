@@ -81,6 +81,22 @@ const FIREBASE_CONFIG = {
     #man-tran.ngang canvas.dua { height: clamp(300px, 50vh, 520px); min-height: 0; aspect-ratio: auto; max-height: none; }
     #man-tran.ngang canvas.chem { grid-area: chem; margin-top: 0; height: max(210px, calc(100vh - clamp(300px, 50vh, 520px) - 112px)); }
   }
+  @media (min-width: 900px) {
+    body.dang-choi .khung { max-width: none; padding: 6px 8px 6px 102px; }
+    body.dang-choi .dau { position: fixed; z-index: 20; left: 6px; top: 6px; bottom: 6px; width: 86px; box-sizing: border-box; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; padding: 10px 6px; overflow-y: auto; }
+    body.dang-choi .dau .logo { display: none; }
+    body.dang-choi .dau > div { flex-direction: column; align-items: stretch !important; flex-wrap: nowrap !important; width: 100%; }
+    body.dang-choi .dau .nut, body.dang-choi .dau .chip { width: 100%; box-sizing: border-box; padding: 7px 4px; font-size: 13px; line-height: 1.2; white-space: normal; text-align: center; border-radius: 12px; }
+    body.dang-choi .dau .chip b { display: block; font-size: 20px; }
+    body.dang-choi .dau-truong { margin: 0 0 8px; }
+    body.dang-choi #man-tran.ngang .cot-cau { margin: 0 0 8px; max-height: calc(58vh - 14px); overflow: auto; }
+    body.dang-choi #man-tran.ngang canvas.dua { height: calc(58vh - 16px); }
+    body.dang-choi #man-tran.ngang canvas.chem { height: calc(42vh - 22px); }
+    body.dang-choi #man-tran:not(.ngang) canvas.dua { height: calc(76vh - 250px); min-height: 220px; }
+    body.dang-choi #man-tran:not(.ngang) canvas.chem { height: max(170px, 24vh); }
+  }
+  .the-dc { flex: none; margin-left: auto; display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); line-height: 1; }
+  span:has(> .the-dc)::after { display: none !important; }
   .nguon { display: block; font-size: .62em; font-weight: 700; color: #1864ab; margin-top: 2px; }
   .nguon:empty { display: none; }
   .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
@@ -1732,7 +1748,7 @@ const $ = (id) => document.getElementById(id);
 const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escA = (t) => esc(t).replace(/"/g, "&quot;");
-const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode", "man-nh"].forEach((x) => $(x).classList.toggle("an", x !== id)); $("nut-bode").classList.toggle("an", id !== "man-dau"); $("nut-nh").classList.toggle("an", id !== "man-dau"); $("nut-nha").classList.toggle("an", id === "man-dau"); };
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode", "man-nh"].forEach((x) => $(x).classList.toggle("an", x !== id)); $("nut-bode").classList.toggle("an", id !== "man-dau"); $("nut-nh").classList.toggle("an", id !== "man-dau"); $("nut-nha").classList.toggle("an", id === "man-dau"); document.body.classList.toggle("dang-choi", id === "man-tran" && !document.body.classList.contains("xem")); };
 const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
 const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
 let amBat = true, am = null;
@@ -3293,7 +3309,9 @@ function veLuoiThe(p) {
     let lop = ""; const d = p.diem && p.diem[h.id];
     if (g && p.trangThai !== "choi" && d && d.i === g.i) lop = d.them > 0 ? "dung" : d.k >= 0 ? "sai" : "";
     else if (p.trangThai === "choi" && tl[h.id]) lop = "da";
-    return `<span class="${lop}" title="${esc(h.ten)}"><b>${h.vao}</b><em>${esc(ngan(h.ten))}</em></span>`;
+    const k = lop === "da" ? tl[h.id].k : (lop === "dung" || lop === "sai") ? d.k : -1;
+    const dc = k >= 0 && k < 4 ? `<i class="the-dc" style="background:${TRAI_CAY_CO[k][2]}">${CHU[k]}</i>` : "";
+    return `<span class="${lop}" title="${esc(h.ten)}"><b>${h.vao}</b><em>${esc(ngan(h.ten))}</em>${dc}</span>`;
   });
   $("the-luoi").innerHTML = o.join("");
   // màn rộng – bên TRÁI: các bạn giơ thẻ (nhiều hơn 24 bạn thì chia 2 cột)
