@@ -322,6 +322,7 @@ const FIREBASE_CONFIG = {
         <label>Số câu mỗi trận:<br><select id="so-cau"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
         <label>Thời gian mỗi câu:<br><select id="giay-cau"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
         <label id="o-kieu">Kiểu đua:<br><select id="kieu-dua"><option value="rieng">🛤️ Đường bay riêng – mỗi bạn một khung</option><option value="chung">🌌 Bầu trời chung – cùng bắn một đàn thiên thạch</option><option value="dau" id="kieu-dau">⚔️ Quái vật đấu nhau – mỗi bạn một quái vật</option></select></label>
+        <label id="o-bot" class="an">Sức mạnh Bot:<br><select id="bot-muc"><option value="de">😊 Dễ – hay trả lời sai</option><option value="vua" selected>😠 Vừa</option><option value="kho">😈 Khó – nhanh, ít sai</option></select></label>
       </div>
       <p class="goi an" id="goi-kieu" style="margin:6px 0 0">🌌 <b>Bầu trời chung:</b> mọi phi thuyền bay trong một khung lớn, mỗi bạn giữ một vùng trời. Bắn trúng thiên thạch nào là được điểm theo sát thương gây ra – đạn càng mạnh càng giành được nhiều.</p>
       <div id="o-tu-nhap" class="an" style="text-align:left;margin-top:8px">
@@ -2594,12 +2595,12 @@ function chemCat(k) {
 }
 
 /* ================== PHÒNG & LƯỢT CHƠI (1, 2 hoặc 4 người) ================== */
-let VAI = null, MA = null, TEN = "", PHONG = null, SO_NGUOI = 2;
+let VAI = null, MA = null, TEN = "", PHONG = null, SO_NGUOI = 2, BOT = false, CHE_DO_MOT = false;
 const SV = { cauDangChoi: -1, giaiDaHien: -1, daKetThuc: false, batDauCauLuc: 0, demNguoc: null, seedDangChay: null, daGui: 0, saiDaThay: 0, saiKhacDaThay: 0, hopDung: false, soDung: [0, 0, 0, 0], daBoCuoc: false };
 const BIEU_TUONG = ["🔴", "🔵", "🟢", "🟡"], TEN_MAU = ["Đỏ", "Xanh dương", "Xanh lá", "Vàng"];
 const goc = () => "phong/" + MA;
 const laNguoiChoi = () => typeof VAI === "number";
-function hienThanhDau() { if (SO_NGUOI > 1) { $("chip-phong").classList.remove("an"); $("chip-ma").textContent = MA; if (!CHE_DO_THU) $("chip-ket-noi").classList.remove("an"); } }
+function hienThanhDau() { if (SO_NGUOI > 1 && !BOT) { $("chip-phong").classList.remove("an"); $("chip-ma").textContent = MA; if (!CHE_DO_THU) $("chip-ket-noi").classList.remove("an"); } }
 function kiemTen() {
   const t = $("o-ten").value.trim().replace(/\s+/g, " ");
   if (t.replace(/[^\p{L}]/gu, "").length < 2) { $("loi-dau").textContent = "Bạn nhập tên gọi (ít nhất 2 chữ cái) nhé!"; return null; }
@@ -2614,7 +2615,7 @@ const tenTuPhong = (p) => Array.from({ length: p.soNguoi || 2 }, (_, k) => (p.ng
 let CP = null;
 async function taoPhong(n) {
   if (n > 1 && !CO_MANG) { if (THIEU_THU_VIEN) $("loi-dau").textContent = "Không tải được thư viện Firebase – kiểm tra Internet rồi tải lại trang. (Chế độ 1 người vẫn chơi được.)"; else hien("man-cau-hinh"); return; }
-  const t = kiemTen(); if (!t) return; TEN = t; VAI = 0; SO_NGUOI = n;
+  const t = kiemTen(); if (!t) return; TEN = t; VAI = 0; SO_NGUOI = n; CHE_DO_MOT = n === 1; BOT = false;
   document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = true));
   if (n === 1) { KENH = new KenhNoiBo(); LECH_GIO = 0; MA = "solo"; await KENH.ghi(goc(), { taoLuc: Date.now(), soNguoi: 1, trangThai: "cho", nguoi: { p0: { ten: TEN, online: true } } }); }
   else {
@@ -2628,7 +2629,7 @@ async function taoPhong(n) {
   }
   hienThanhDau(); hien("man-cho");
   $("cho-tieu-de").textContent = n === 1 ? "🎯 Luyện tập một mình" : `Phòng ${n} người`;
-  $("cho-ma-hop").classList.toggle("an", n === 1); $("o-kieu").classList.toggle("an", n === 1); $("kieu-dau").hidden = $("kieu-dau").disabled = n < 2; $("cho-ma").textContent = MA;
+  $("cho-ma-hop").classList.toggle("an", n === 1); $("o-kieu").classList.remove("an"); $("kieu-dau").hidden = $("kieu-dau").disabled = false; datKieuMot(n === 1); $("cho-ma").textContent = MA;
   if (n === 1) { $("cho-doi-thu").textContent = "Chọn bộ câu hỏi rồi bấm bắt đầu nhé!"; $("nut-bat-dau").disabled = false; }
   KENH.nghe(goc(), (p) => {
     PHONG = p; if (!p) return;
@@ -2653,15 +2654,29 @@ async function taoPhong(n) {
 $("nut-mot").onclick = () => taoPhong(1);
 $("nut-tao").onclick = () => taoPhong(2);
 $("nut-tao4").onclick = () => taoPhong(4);
+function datKieuMot(mot) {   // phòng 1 người: chỉ có "Luyện tập phi thuyền" hoặc "Đấu với quái vật Bot"
+  const s = $("kieu-dua"), oc = s.querySelector('option[value="chung"]'), orr = s.querySelector('option[value="rieng"]');
+  oc.hidden = oc.disabled = mot; orr.textContent = mot ? "🚀 Luyện tập bắn phi thuyền" : "🛤️ Đường bay riêng – mỗi bạn một khung";
+  $("kieu-dau").textContent = mot ? "⚔️ Đấu với quái vật Bot" : "⚔️ Quái vật đấu nhau – mỗi bạn một quái vật";
+  if (mot && s.value === "chung") s.value = "rieng"; capNhatGoiKieu();
+}
 function capNhatGoiKieu() {
-  const k = $("kieu-dua").value, g = $("goi-kieu"), N = +$("so-cau").value, mau = mauTheoSoCau(N, SO_NGUOI);
+  const k = $("kieu-dua").value, g = $("goi-kieu"), N = +$("so-cau").value, mau = mauTheoSoCau(N, CHE_DO_MOT && k === "dau" ? 2 : SO_NGUOI);
+  $("o-bot").classList.toggle("an", !(CHE_DO_MOT && k === "dau"));
+  if (KENH && MA && VAI === 0 && !LOP.laChu && (!PHONG || PHONG.kieuDua !== k)) KENH.capNhat(goc(), { kieuDua: k });   // báo cho cả phòng biết kiểu đua
   g.classList.toggle("an", k === "rieng");
   if (k === "chung") g.innerHTML = "🌌 <b>Bầu trời chung:</b> mọi phi thuyền bay trong một khung lớn, mỗi bạn giữ một vùng trời. Bắn trúng thiên thạch nào là được điểm theo sát thương gây ra – đạn càng mạnh càng giành được nhiều.";
   if (k === "dau") g.innerHTML = `⚔️ <b>Quái vật đấu nhau:</b> mỗi quái vật có <b>${mau} máu</b> (tính theo ${N} câu). Trả lời đúng là tung chiêu: 👊 đấm, 🦶 đá, ⚔️ chém; đúng thật nhanh thì 🚀 phi người; đúng liên tiếp thành 🔥 combo; đủ 3 câu đúng thì 🌟 tuyệt chiêu gấp đôi. Hết máu là K.O.; hết câu thì ai còn nhiều máu hơn thắng.${SO_NGUOI > 2 ? " <b>4 con đánh loạn:</b> mỗi đòn trúng ngẫu nhiên một con còn trụ; con bị K.O. thì ra sân, chỉ còn một con là thắng ngay." : ""}`;
+  if (k === "dau" && CHE_DO_MOT) g.innerHTML += " 🤖 <b>Bot cũng giải từng câu</b> – bạn chém đúng trước thì bạn ra đòn, Bot đúng trước thì Bot đánh bạn!";
 }
 $("kieu-dua").onchange = capNhatGoiKieu; $("so-cau").addEventListener("change", capNhatGoiKieu);
 $("bo-cau").onchange = () => $("o-tu-nhap").classList.toggle("an", $("bo-cau").value !== "tu");
 $("nut-bat-dau").onclick = async () => {
+  if (CHE_DO_MOT) {
+    BOT = $("kieu-dua").value === "dau"; SO_NGUOI = BOT ? 2 : 1;
+    const toi = kieuQuai(0), khac = [0, 1, 2, 3].filter((k) => k !== toi), kb = khac[Math.floor(Math.random() * khac.length)];
+    await KENH.capNhat(goc(), { soNguoi: SO_NGUOI, "nguoi/p1": BOT ? { ten: "🤖 Bot " + TEN_QUAI[kb].split(" ").slice(1).join(" "), online: true, bot: true } : null, "qv/p1": BOT ? kb : null });
+  }
   const bo = $("bo-cau").value;
   const kho = bo === "tu" ? $("cau-tu").value.split(/\n/).map((d) => d.split("|").map((x) => x.trim())).filter((q) => q.length >= 5 && q.every((x) => x))
     : khoTheoBo(bo);
@@ -2669,7 +2684,7 @@ $("nut-bat-dau").onclick = async () => {
   if (!kho || kho.length < 3) { $("loi-cho").textContent = bo === "nh" ? "Chưa chọn đủ câu hỏi: bấm 📚 Chọn chương để tích các chương cần dùng." : "Cần ít nhất 3 câu hỏi hợp lệ (mỗi dòng 5 phần, ngăn cách bằng dấu |)."; return; }
   $("loi-cho").textContent = "";
   let ds = tron(kho); while (ds.length < soCau) ds = ds.concat(tron(kho));
-  CP = { ds: ds.slice(0, soCau).map((q) => { const t = tron([0, 1, 2, 3]); return { de: q[0], lc: t.map((i) => q[i + 1]), dung: t.indexOf(0), nguon: q[5] || "" }; }), i: -1, giay, bo, daGiai: true, daKetThuc: false, hen: null, nSk: 0, nguoi: Array.from({ length: SO_NGUOI }, (_, k) => "p" + k), boCuoc: {}, dau, mau, skDs: [], loai: {} };
+  CP = { ds: ds.slice(0, soCau).map((q) => { const t = tron([0, 1, 2, 3]); return { de: q[0], lc: t.map((i) => q[i + 1]), dung: t.indexOf(0), nguon: q[5] || "" }; }), i: -1, giay, bo, daGiai: true, daKetThuc: false, hen: null, nSk: 0, nguoi: Array.from({ length: SO_NGUOI }, (_, k) => "p" + k), boCuoc: {}, dau, mau, skDs: [], loai: {}, botMuc: $("bot-muc").value };
   const batDau = gioChung() + (SO_NGUOI === 1 ? 3000 : 4000), seed = Math.floor(Math.random() * 2 ** 31);
   await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo, chung, dau }, dua: { seed, batDau, chung, dau, mau }, sk: null, cau: null, thu: null, giai: null, ketThuc: null, dung: null, boCuoc: null, loai: null });
   setTimeout(() => { if (!CP.daKetThuc) cpGuiCau(); }, SO_NGUOI === 1 ? 3300 : 4500);
@@ -2693,6 +2708,21 @@ async function cpGuiCau() {
   const q = CP.ds[CP.i];
   await KENH.capNhat(goc(), { trangThai: "choi", cau: { i: CP.i, tong: CP.ds.length, de: q.de, lc: q.lc, giay: CP.giay, tt: cpTrangThaiLuot() }, thu: null, giai: null });
   clearTimeout(CP.hen); CP.hen = setTimeout(() => cpGiaiCau(-1, 0), CP.giay * 1000 + 1500);
+  CP.batDauCau = Date.now(); clearTimeout(CP.botHen);
+  if (BOT) { const m = BOT_MUC[CP.botMuc] || BOT_MUC.vua, i = CP.i; CP.botHen = setTimeout(() => botChem(i), CP.giay * 1000 * (m.nhanh[0] + Math.random() * (m.nhanh[1] - m.nhanh[0]))); }
+}
+/* ---------- QUÁI VẬT BOT (chơi 1 người) ---------- */
+const BOT_MUC = { de: { dung: .45, nhanh: [.28, .55] }, vua: { dung: .65, nhanh: [.15, .4] }, kho: { dung: .85, nhanh: [.07, .25] } };
+function botChem(i) {   // Bot chém một lượt cho câu i (theo đúng luật lượt như người)
+  if (!BOT || !CP || CP.daGiai || CP.daKetThuc || CP.i !== i || (CP.loai && CP.loai.p1)) return;
+  const pk = "p1", q = CP.ds[i];
+  if (cpBiKhoa(pk)) { CP.botHen = setTimeout(() => botChem(i), 300); return; }
+  const m = BOT_MUC[CP.botMuc] || BOT_MUC.vua, conSai = [0, 1, 2, 3].filter((k) => k !== q.dung && !CP.sai[pk].includes(k));
+  const k = !conSai.length || Math.random() < m.dung ? q.dung : conSai[Math.floor(Math.random() * conSai.length)];
+  CP.last[pk] = ++CP.seq;
+  if (k === q.dung) { cpGiaiCau(1, (Date.now() - CP.batDauCau) / 1000); return; }
+  CP.sai[pk].push(k); KENH.capNhat(goc(), { "cau/tt": cpTrangThaiLuot() });
+  CP.botHen = setTimeout(() => botChem(i), 500 + Math.random() * 1000);
 }
 function cpXuLyThu(p) {
   if (CP.daGiai || !p.cau || p.cau.i !== CP.i) return;
@@ -2731,7 +2761,7 @@ function cpKiemTraConNguoi() {
   else if (!CP.daGiai && PHONG) KENH.capNhat(goc(), { "cau/tt": cpTrangThaiLuot() });
 }
 async function cpKetThuc(them) {
-  if (CP.daKetThuc) return; CP.daKetThuc = true; CP.daGiai = true; clearTimeout(CP.hen);
+  if (CP.daKetThuc) return; CP.daKetThuc = true; CP.daGiai = true; clearTimeout(CP.hen); clearTimeout(CP.botHen);
   await KENH.capNhat(goc(), { trangThai: "ketthuc", ketThuc: { tick: tickHienTai() + (them.lyDo === "het" ? 300 : them.lyDo === "ko" ? 150 : 60), ...them }, dung: null });
 }
 
@@ -2774,12 +2804,12 @@ function hopThoai(chu, nut) {
 function dongHop() { $("hop").classList.add("an"); }
 $("nut-dung").onclick = () => {
   if (!laNguoiChoi() || !PHONG || PHONG.trangThai === "ketthuc") return;
-  if (SO_NGUOI === 1) { hopThoai("Dừng luyện tập và xem kết quả?", [["✔ Dừng", "xanh", () => { dongHop(); cpKetThuc({ lyDo: "dung" }); }], ["Chơi tiếp", "lam", dongHop]]); return; }
+  if (SO_NGUOI === 1 || BOT) { hopThoai(BOT ? "Dừng trận đấu với Bot và xem kết quả?" : "Dừng luyện tập và xem kết quả?", [["✔ Dừng", "xanh", () => { dongHop(); cpKetThuc({ lyDo: "dung" }); }], ["Chơi tiếp", "lam", dongHop]]); return; }
   KENH.ghi(goc() + "/dung", { yc: { tu: VAI, luc: gioChung() } });
   hopThoai(`⏳ Đã gửi yêu cầu <b>dừng trận</b>.<br>Đang chờ ${SO_NGUOI === 2 ? "đối thủ" : "các bạn khác"} xác nhận…`, [["Hủy yêu cầu", "lam", () => { KENH.ghi(goc() + "/dung", null); dongHop(); }]]);
 };
 function xuLyDung(p) {
-  if (!laNguoiChoi() || SO_NGUOI === 1 || SV.daBoCuoc) return;
+  if (!laNguoiChoi() || SO_NGUOI === 1 || BOT || SV.daBoCuoc) return;
   const d = p.dung;
   if (!d || !d.yc) { if (SV.hopDung) { SV.hopDung = false; dongHop(); } return; }
   if (p.trangThai === "ketthuc") return;
@@ -2801,11 +2831,11 @@ function xuLyDung(p) {
 let CQ_CU = "";
 function veChonQuai(ph) {   // ô chọn quái vật trong phòng chờ (2 hoặc 4 người)
   const el = $("chon-quai"); if (!el) return;
-  const co = typeof VAI === "number" && SO_NGUOI > 1 && SO_NGUOI <= 4 && ph && ph.trangThai === "cho";
+  const co = typeof VAI === "number" && (SO_NGUOI > 1 || CHE_DO_MOT) && SO_NGUOI <= 4 && ph && ph.trangThai === "cho" && ph.kieuDua === "dau";
   el.classList.toggle("an", !co); if (!co) { CQ_CU = ""; return; }
   const ten = tenTuPhong(ph), ai = [0, 1, 2, 3].map((k) => ten.map((t, p) => (ph.nguoi && ph.nguoi["p" + p] && kieuQuai(p) === k ? t : null)).filter(Boolean));
   const toi = kieuQuai(VAI), ky = toi + "|" + VAI + "|" + JSON.stringify(ai); if (ky === CQ_CU) return; CQ_CU = ky;
-  el.innerHTML = `<p><b>👾 Chọn quái vật của bạn</b> <small>– dùng khi chơi ⚔️ Quái vật đấu nhau; màu quái vật theo màu chỗ của bạn</small></p><div class="cq-ds">${[0, 1, 2, 3].map((k) =>
+  el.innerHTML = `<p><b>👾 Chọn quái vật của bạn</b> <small>– trận này là ⚔️ Quái vật đấu nhau; màu quái vật theo màu chỗ của bạn</small></p><div class="cq-ds">${[0, 1, 2, 3].map((k) =>
     `<button data-k="${k}" class="${k === toi ? "chon" : ""}"><canvas width="110" height="104"></canvas><span>${TEN_QUAI[k]}</span><small>${esc(ai[k].join(", "))}</small></button>`).join("")}</div>`;
   el.querySelectorAll("button").forEach((b) => { const k = +b.dataset.k, c = b.querySelector("canvas").getContext("2d");
     veQuaiVat(c, 58, 96, 40, VAI, 1, { kieu: k, mong: k === toi }, 10);
@@ -2827,7 +2857,7 @@ function xuLy(p) {
     if (VAI === "xem") { $("phan-xem").classList.remove("an"); $("phan-choi").classList.add("an"); }
     else { batDauChem(null, null); khoaChem("Chuẩn bị xuất phát…"); $("cau-de").textContent = "Cuộc đua sắp bắt đầu…"; }
   }
-  if (laNguoiChoi() && p.trangThai !== "ketthuc" && !SV.daBoCuoc) { $("nut-dung").classList.remove("an"); if (SO_NGUOI > 1) $("nut-chieu").classList.remove("an"); }
+  if (laNguoiChoi() && p.trangThai !== "ketthuc" && !SV.daBoCuoc) { $("nut-dung").classList.remove("an"); if (SO_NGUOI > 1 && !BOT) $("nut-chieu").classList.remove("an"); }
   capNhatSuKien(p.sk);
   if (p.cau && p.trangThai === "choi" && SV.cauDangChoi !== p.cau.i) { SV.cauDangChoi = p.cau.i; batDauCau(p.cau); }
   if (p.cau && p.trangThai === "choi") capNhatLuot(p.cau);
@@ -2916,7 +2946,7 @@ function choKetThuc(p) {
     else tieuDe = hangToi === 0 ? "🏆 BẠN VỀ NHẤT!" : n === 2 ? "💪 Thua rồi – đua lại nhé!" : `Bạn về hạng ${hangToi + 1} – cố lên nhé!`;
     keu(n === 1 || hangToi === 0 || toi === null ? "thang" : "thua");
     if (DUA.dau && kt.lyDo === "ko" && !ds[0].bo) tieuDe = toi === null ? `💥 ${esc(ten[ds[0].k])} hạ gục đối thủ!` : ds[0].k === toi ? "💥 K.O.! BẠN THẮNG RỒI!" : "😵 Quái vật của bạn bị K.O. – đấu lại nhé!";
-    const lyDo = kt.lyDo === "ko" ? (n === 2 ? `💥 K.O.! Quái vật của ${esc(ten[ds[1].k])} đã hết máu.` : `💥 Chỉ còn quái vật của ${esc(ten[ds[0].k])} trụ lại!`) : DUA.dau && kt.lyDo === "het" ? "⏱ Hết câu hỏi – quái vật còn nhiều máu hơn thắng." : kt.lyDo === "bocuoc" ? `🏳️ ${ds.filter((r) => r.bo).map((r) => esc(ten[r.k])).join(", ")} đã thoát trận (bỏ cuộc).` : kt.lyDo === "dung" ? (n === 1 ? "⏹ Bạn đã dừng luyện tập." : "⏹ Mọi người đồng ý dừng trận – tính theo điểm hiện tại.") : "";
+    const lyDo = kt.lyDo === "ko" ? (n === 2 ? `💥 K.O.! Quái vật của ${esc(ten[ds[1].k])} đã hết máu.` : `💥 Chỉ còn quái vật của ${esc(ten[ds[0].k])} trụ lại!`) : DUA.dau && kt.lyDo === "het" ? "⏱ Hết câu hỏi – quái vật còn nhiều máu hơn thắng." : kt.lyDo === "bocuoc" ? `🏳️ ${ds.filter((r) => r.bo).map((r) => esc(ten[r.k])).join(", ")} đã thoát trận (bỏ cuộc).` : kt.lyDo === "dung" ? (n === 1 ? "⏹ Bạn đã dừng luyện tập." : BOT ? "⏹ Bạn đã dừng trận đấu với Bot – tính theo máu hiện tại." : "⏹ Mọi người đồng ý dừng trận – tính theo điểm hiện tại.") : "";
     const huy = ["🥇", "🥈", "🥉", "4"];
     const bang = DUA.dau ? `<table class="bxh"><tr><th>Hạng</th><th>Quái vật</th><th>Máu còn</th><th>Câu đúng</th><th>Sát thương gây ra</th><th>Hạ gục</th><th>Combo / Tuyệt chiêu</th></tr>${ds.map((r, h) => `<tr class="${r.k === toi ? "toi" : ""}"><td>${r.bo ? "🏳️" : huy[h]}</td><td>${BIEU_TUONG[r.k]} ${esc(ten[r.k])}${r.bo ? " (bỏ cuộc)" : ""}</td><td><b>${r.diem} / ${DUA.mau}</b></td><td>${r.cap}</td><td>${r.dmg}</td><td>${r.ha}</td><td>${r.combo} / ${r.sieu}</td></tr>`).join("")}</table>` : `<table class="bxh"><tr><th>Hạng</th><th>Phi thuyền</th><th>Điểm</th><th>Câu đúng</th><th>Cấp đạn</th><th>Hạ / Bị va</th></tr>${ds.map((r, h) => `<tr class="${r.k === toi ? "toi" : ""}"><td>${r.bo ? "🏳️" : huy[h]}</td><td>${BIEU_TUONG[r.k]} ${esc(ten[r.k])}${r.bo ? " (bỏ cuộc)" : ""}</td><td><b>${r.diem.toLocaleString("vi-VN")}</b></td><td>${DUA.suKien.filter((e) => e.p === r.k).length}</td><td>${r.cap}</td><td>${r.ha} / ${r.va}</td></tr>`).join("")}</table>`;
     let kyLuc = "";
@@ -2925,7 +2955,7 @@ function choKetThuc(p) {
     khoaChem(""); $("cau-de").textContent = tieuDe;
     const k = $("man-ket"); k.classList.remove("an");
     k.innerHTML = `<h1>${tieuDe}</h1>${lyDo ? `<p style="font-size:19px">${lyDo}</p>` : ""}${kyLuc}${bang}
-      <div class="hang-nut" style="margin-top:14px">${VAI === 0 ? `<button class="nut xanh" id="nut-dua-lai">${DUA.dau ? "⚔️ Đấu lại (cùng phòng)" : n === 1 ? "🚀 Chơi lại" : "🚀 Đua lại (cùng phòng)"}</button>` : "<p>Chờ chủ phòng bấm “Đua lại”…</p>"}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
+      <div class="hang-nut" style="margin-top:14px">${VAI === 0 ? `<button class="nut xanh" id="nut-dua-lai">${BOT ? "⚔️ Đấu lại với Bot" : DUA.dau ? "⚔️ Đấu lại (cùng phòng)" : n === 1 ? "🚀 Chơi lại" : "🚀 Đua lại (cùng phòng)"}</button>` : "<p>Chờ chủ phòng bấm “Đua lại”…</p>"}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
     $("phan-choi").classList.add("an"); $("man-tran").after(k);
     if (VAI === 0) $("nut-dua-lai").onclick = () => { k.classList.add("an"); $("phan-choi").classList.remove("an"); hien("man-cho"); $("nut-bat-dau").disabled = false; KENH.capNhat(goc(), { trangThai: "cho" }); };
   };
@@ -3597,7 +3627,7 @@ $("nut-nha").onclick = () => {
   const dangChoi = (PHONG && ["dem", "choi", "giai"].includes(PHONG.trangThai)) || THE.dangChoi;
   if (!dangChoi && !(VAI === 0 && SO_NGUOI > 1 && PHONG) && !LOP.laChu) { ve(); return; }
   const loi = LOP.laChu ? "Về trang chủ sẽ <b>đóng phòng</b> và kết thúc trận của cả lớp. Thầy cô chắc chắn chứ?"
-    : VAI === 0 && SO_NGUOI === 1 ? "Thoát ván đang chơi và về trang chủ?"
+    : VAI === 0 && (SO_NGUOI === 1 || BOT) ? "Thoát ván đang chơi và về trang chủ?"
     : VAI === 0 ? "Về trang chủ sẽ <b>đóng phòng</b>, các bạn trong phòng cũng phải dừng. Bạn chắc chắn chứ?" : "Về trang chủ sẽ <b>rời trận đấu</b>. Bạn chắc chắn chứ?";
   hopThoai(loi,
     [["🏠 Về trang chủ", "", ve], ["Ở lại", "xanh", dongHop]]);
