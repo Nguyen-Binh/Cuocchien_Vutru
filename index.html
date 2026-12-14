@@ -98,6 +98,13 @@ const FIREBASE_CONFIG = {
   .the-dc { flex: none; margin-left: auto; display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); line-height: 1; }
   span:has(> .the-dc)::after { display: none !important; }
   #nut-nha { order: -1; }
+  .chon-quai { margin-top: 14px; border-top: 2px dashed #d9b77a; padding-top: 10px; }
+  .chon-quai p { margin: 2px 0 8px; font-size: 18px; } .chon-quai p small { color: var(--muc2); font-size: 14px; }
+  .cq-ds { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cq-ds button { font: inherit; background: linear-gradient(#2b3a8a, #1b2560); color: #e7f5ff; border: 3px solid #74c0fc; border-radius: 14px; padding: 4px 6px 6px; cursor: pointer; display: grid; justify-items: center; gap: 1px; width: 128px; transition: transform .15s; }
+  .cq-ds button:hover { transform: translateY(-3px); }
+  .cq-ds button.chon { border-color: #ffd43b; box-shadow: 0 0 0 3px rgba(255,212,59,.35), 0 0 18px #ffd43b; }
+  .cq-ds button span { font-weight: 800; font-size: 15px; } .cq-ds button small { font-size: 12px; color: #a5d8ff; min-height: 1.3em; }
   .nguon { display: block; font-size: .62em; font-weight: 700; color: #1864ab; margin-top: 2px; }
   .nguon:empty { display: none; }
   .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
@@ -330,6 +337,7 @@ const FIREBASE_CONFIG = {
       <p style="font-size:18px" id="cho-ds"></p>
       <p>⏳ Chờ chủ phòng bấm bắt đầu…</p>
     </div>
+    <div id="chon-quai" class="chon-quai an"></div>
   </div>
 
   <div id="man-tran" class="an">
@@ -2303,8 +2311,10 @@ const QV = [
 ];
 const nayLen = (u, a, b) => (u <= a ? u / a : u <= b ? 1 : Math.max(0, 1 - (u - b) / (1 - b)));   // lao tới – giữ – quay về
 // vẽ một quái vật dễ thương. tu: { tay, chan, mong, dau, choang, vui, xoay, hao }
+const TEN_QUAI = ["🐲 Rồng con", "🐱 Mèo điện", "🦖 Khủng long", "🐝 Ong sấm"];
+const kieuQuai = (p) => { const v = PHONG && PHONG.qv && PHONG.qv["p" + p]; return v >= 0 && v < 4 ? +v : QV[p].kieu; };
 function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
-  const M = QV[p], k = r, kieu = M.kieu;
+  const M = QV[p], k = r, kieu = tu.kieu != null ? tu.kieu : kieuQuai(p);
   c.save(); c.translate(x, y); if (tu.xoay) c.rotate(tu.xoay * huong); c.scale(huong, 1);
   // bóng
   c.save(); c.scale(1, .25); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.arc(0, 0, k * .9, 0, 6.283); c.fill(); c.restore();
@@ -2788,7 +2798,21 @@ function xuLyDung(p) {
 }
 
 /* ---------- XỬ LÝ CHUNG (người chơi + màn chiếu) ---------- */
+let CQ_CU = "";
+function veChonQuai(ph) {   // ô chọn quái vật trong phòng chờ (2 hoặc 4 người)
+  const el = $("chon-quai"); if (!el) return;
+  const co = typeof VAI === "number" && SO_NGUOI > 1 && SO_NGUOI <= 4 && ph && ph.trangThai === "cho";
+  el.classList.toggle("an", !co); if (!co) { CQ_CU = ""; return; }
+  const ten = tenTuPhong(ph), ai = [0, 1, 2, 3].map((k) => ten.map((t, p) => (ph.nguoi && ph.nguoi["p" + p] && kieuQuai(p) === k ? t : null)).filter(Boolean));
+  const toi = kieuQuai(VAI), ky = toi + "|" + VAI + "|" + JSON.stringify(ai); if (ky === CQ_CU) return; CQ_CU = ky;
+  el.innerHTML = `<p><b>👾 Chọn quái vật của bạn</b> <small>– dùng khi chơi ⚔️ Quái vật đấu nhau; màu quái vật theo màu chỗ của bạn</small></p><div class="cq-ds">${[0, 1, 2, 3].map((k) =>
+    `<button data-k="${k}" class="${k === toi ? "chon" : ""}"><canvas width="110" height="104"></canvas><span>${TEN_QUAI[k]}</span><small>${esc(ai[k].join(", "))}</small></button>`).join("")}</div>`;
+  el.querySelectorAll("button").forEach((b) => { const k = +b.dataset.k, c = b.querySelector("canvas").getContext("2d");
+    veQuaiVat(c, 58, 96, 40, VAI, 1, { kieu: k, mong: k === toi }, 10);
+    b.onclick = () => { KENH.capNhat(goc() + "/qv", { ["p" + VAI]: k }); keu("chem"); }; });
+}
 function xuLy(p) {
+  veChonQuai(p);
   if (!p) return;
   SO_NGUOI = p.soNguoi || SO_NGUOI;
   const ten = tenTuPhong(p); DUA.ten = ten;
