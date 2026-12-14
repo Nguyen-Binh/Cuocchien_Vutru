@@ -93,8 +93,16 @@ const FIREBASE_CONFIG = {
     body.dang-choi #man-tran.ngang .cot-cau { margin: 0 0 8px; max-height: calc(58vh - 14px); overflow: auto; }
     body.dang-choi #man-tran.ngang canvas.dua { height: calc(58vh - 16px); }
     body.dang-choi #man-tran.ngang canvas.chem { height: calc(42vh - 22px); }
-    body.dang-choi #man-tran:not(.ngang) canvas.dua { height: calc(76vh - 250px); min-height: 220px; }
-    body.dang-choi #man-tran:not(.ngang) canvas.chem { height: max(170px, 24vh); }
+    body.dang-choi #man-tran:not(.ngang) canvas.dua { height: 46vh; min-height: 0; }
+    body.dang-choi #man-tran:not(.ngang) .cot-cau .cau { font-size: max(15px, 2.7vh); padding: .8vh 1.4vh; margin: 1vh 0 0; }
+    body.dang-choi #man-tran:not(.ngang) .lc-co { gap: .8vh 1vh; margin-top: .8vh; }
+    body.dang-choi #man-tran:not(.ngang) .lc-co div { font-size: max(15px, 2.5vh); padding: .5vh 1.2vh; }
+    body.dang-choi #man-tran:not(.ngang) canvas.chem { margin-top: 1vh; }
+    body.dang-choi #man-tran:not(.ngang) { display: flex; flex-direction: column; height: calc(100vh - 12px); box-sizing: border-box; }
+    body.dang-choi #man-tran:not(.ngang) > .dau-truong { flex: none; }
+    body.dang-choi #man-tran:not(.ngang) > #phan-choi:not(.an) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    body.dang-choi #man-tran:not(.ngang) .cot-cau { flex: none; }
+    body.dang-choi #man-tran:not(.ngang) canvas.chem { flex: 1 1 0; min-height: 150px; height: auto; }   /* vùng chém kéo dài tới đáy, bằng chân cột menu */
   }
   .the-dc { flex: none; margin-left: auto; display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); line-height: 1; }
   span:has(> .the-dc)::after { display: none !important; }
@@ -249,6 +257,13 @@ const FIREBASE_CONFIG = {
   @media (max-width: 700px) { canvas.dua.dau { height: 82vw; } }
   @media (max-width: 700px) { canvas.dua.chung { height: calc(52vw + 72px); } }
   body.xem canvas.dua { height: 68vh; }
+  /* màn chiếu: cả trận vừa khít một màn hình (game co giãn, câu hỏi + 4 đáp án luôn thấy) */
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) { height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) > * { flex: none; }
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) > #man-tran { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) #man-tran > .dau-truong { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) #man-tran canvas.dua { flex: 1 1 0; min-height: 0; height: auto !important; max-height: none; aspect-ratio: auto; }
+  body.xem .khung:has(#man-tran:not(.an)):not(:has(#man-ket:not(.an))) #phan-xem { flex: none; padding-bottom: .5vh; }
   .xem-cau { background: var(--giay); color: var(--muc); border-radius: 12px; padding: 1.2vh 2vw; font-size: 3.6vh; font-weight: 800; line-height: 1.25; display: flex; justify-content: space-between; gap: 2vw; align-items: center; }
   .xem-cau .gio { color: var(--son); font-size: 5vh; }
   .xem-lc { display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 1.4vw; margin-top: 1vh; }
@@ -2074,8 +2089,8 @@ function capNhatSuKien(sk) {
 }
 function batDauDua(seed, batDau, ten, n, chung, dau, mau) {
   DUA.n = n || 2; DUA.dau = !!dau && DUA.n > 1; DUA.mau = mau || 100; DUA.chung = !!chung && DUA.n > 1 && !DUA.dau;
-  DUA.chiMinh = typeof VAI === "number" && DUA.n > 1 && !DUA.chung && !DUA.dau && !document.body.classList.contains("xem") ? VAI : null;
-  $("man-tran").classList.toggle("ngang", !document.body.classList.contains("xem") && !DUA.chung);
+  DUA.chiMinh = null;   // bố trí trên–dưới: khung game rộng, hiện đủ các làn
+  $("man-tran").classList.toggle("ngang", false);   // mọi chế độ: game trên – câu hỏi giữa – chém dưới (không lệch cổ)
   $("man-tran").classList.toggle("dao", typeof VAI === "number");   // 1 người & đối kháng: câu hỏi bên trái, game bên phải (cả lớp giữ nguyên)
   $("cv-dua").classList.toggle("n4", DUA.n > 2 && !DUA.chung && !DUA.dau && DUA.chiMinh === null); $("cv-dua").classList.toggle("chung", DUA.chung); $("cv-dua").classList.toggle("dau", DUA.dau);
   DUA.opt = null; DUA.seed = seed; DUA.batDau = batDau; DUA.S = taoMoPhong(seed, DUA.n, DUA.chung, DUA.dau, DUA.mau); DUA.suKien = []; DUA.tickCuoi = null; DUA.ten = ten;
@@ -2996,9 +3011,13 @@ function chuNhieuDong(ctx, chu, maxW) { const tu = String(chu).split(" "), dong 
 const CHEM = { raf: 0, qua: [], manh: [], hat: [], vet: [], khoa: true, cho: false, thongBao: null, onChon: null };
 function batDauChem(lc, onChon, coBom) {
   cancelAnimationFrame(CHEM.raf);
-  const cv = $("cv"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const R0 = Math.max(30, Math.min(42, W / 18)), FONT = "'Baloo 2', Tahoma, sans-serif", tc = TRAI_CAY_CO;
-  const lco = $("lc-co"); if (lco) { lco.classList.toggle("an", !lc); lco.innerHTML = (lc || []).map((t, k) => `<div data-k="${k}"><b style="background:${tc[k][2]}">${CHU[k]}</b><i>${tc[k][0]}</i><span>${esc(t)}</span></div>`).join(""); }
+  const tc = TRAI_CAY_CO, lco = $("lc-co");   // dựng khung đáp án TRƯỚC rồi mới đo vùng chém (vùng chém co giãn theo phần còn lại)
+  if (lco) { lco.classList.toggle("an", !lc); lco.innerHTML = (lc || []).map((t, k) => `<div data-k="${k}"><b style="background:${tc[k][2]}">${CHU[k]}</b><i>${tc[k][0]}</i><span>${esc(t)}</span></div>`).join(""); }
+  const cv = $("cv"), dpr = window.devicePixelRatio || 1; let W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (CHEM.ro) CHEM.ro.disconnect();   // vùng chém đổi cỡ (câu dài/ngắn, đổi cửa sổ) → co giãn theo, quả không bị lọt ra ngoài
+  if (window.ResizeObserver) { CHEM.ro = new ResizeObserver(() => { const W2 = cv.clientWidth, H2 = cv.clientHeight; if (!W2 || !H2 || (W2 === W && H2 === H)) return;
+    for (const q of CHEM.qua) { q.x *= W2 / W; q.y *= H2 / H; } W = W2; H = H2; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }); CHEM.ro.observe(cv); }
+  const R0 = Math.max(30, Math.min(42, W / 18)), FONT = "'Baloo 2', Tahoma, sans-serif";
   Object.assign(CHEM, { qua: [], manh: [], hat: [], vet: [], khoa: !lc, cho: false, thongBao: null, onChon, biBom: false, no: null });
   (lc || []).forEach((txt, k) => { const g = Math.random() * 6.28, v = 70 + Math.random() * 40, cot = k % 2, hang = Math.floor(k / 2);
     CHEM.qua.push({ k, w: 2 * R0 + 10, h: 2 * R0 + 8, x: W / 2 * cot + W / 2 * (.3 + .4 * Math.random()), y: R0 + 10 + (H - 80) / 2 * hang + 20 * Math.random(), vx: Math.cos(g) * v, vy: Math.sin(g) * v, emo: tc[k][0], mau: tc[k][1], goc: 0, vg: (Math.random() - .5) * 1.5, saiToi: false, saiDoi: false, rung: 0 }); });
