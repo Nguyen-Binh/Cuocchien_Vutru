@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuộc đua vũ trụ – CLB AI THCS</title>
+<title>Hà Nội – Điện Biên Phủ trên không | Cuộc đua tri thức</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Lobster&display=swap" rel="stylesheet">
@@ -306,7 +306,7 @@ const FIREBASE_CONFIG = {
 <body>
 <div class="khung">
   <div class="dau">
-    <div class="logo">🚀 Cuộc đua vũ trụ</div>
+    <div class="logo" id="logo-chu">🚀 Cuộc đua vũ trụ</div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span class="chip an" id="chip-phong">Phòng <b id="chip-ma"></b></span>
       <span class="chip an" id="chip-ket-noi">🟢 Đã kết nối</span>
@@ -329,7 +329,7 @@ const FIREBASE_CONFIG = {
   </div>
 
   <div id="man-dau" class="giay giua an">
-    <h1>Cuộc đua vũ trụ</h1>
+    <h1 id="h1-chu">Cuộc đua vũ trụ</h1>
     <p><input type="text" id="o-ten" maxlength="16" placeholder="Tên gọi của bạn" style="text-align:center;width:260px"></p>
     <p class="loi" id="loi-dau"></p>
     <div class="hang-nut">
@@ -358,10 +358,11 @@ const FIREBASE_CONFIG = {
         <label>Bộ câu hỏi:<br><select id="bo-cau"><option value="toan">Toán 6 – Kết nối tri thức (100 câu)</option><option value="van">Ngữ văn 6 – Kết nối tri thức (100 câu)</option><option value="su">Lịch sử 6 – Kết nối tri thức (100 câu)</option><option value="dia">Địa lí 6 – Kết nối tri thức (100 câu)</option><option value="ai">AI &amp; Tin học – CLB (100 câu)</option><option value="tron">🎲 Trộn tất cả (500 câu)</option><option value="tu">✍️ Tự nhập câu hỏi</option></select></label><button class="nut nho xanh nh-mo" data-ve="man-cho" data-s="bo-cau" title="Chọn lớp, môn, học kỳ, chương">📚 Chọn chương</button>
         <label>Số câu mỗi trận:<br><select id="so-cau"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
         <label>Thời gian mỗi câu:<br><select id="giay-cau"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
-        <label id="o-kieu">Kiểu đua:<br><select id="kieu-dua"><option value="rieng">🛤️ Đường bay riêng – mỗi bạn một khung</option><option value="chung">🌌 Bầu trời chung – cùng bắn một đàn thiên thạch</option><option value="dau" id="kieu-dau">⚔️ Quái vật đấu nhau – mỗi bạn một quái vật</option></select></label>
+        <label id="o-chude">Chủ đề:<br><select id="chu-de"><option value="hn1972" selected>🇻🇳 Bảo vệ bầu trời Hà Nội</option><option value="dbp1954">⭐ Điện Biên Phủ 1954 – pháo binh đánh cứ điểm</option><option value="vutru">🚀 Chiến tranh vì sao</option><option value="quai">👾 Quái vật đại chiến</option></select></label>
+        <label id="o-kieu">Kiểu chơi:<br><select id="kieu-dua"><option value="rieng">🛤️ Trận địa riêng – mỗi bạn một khung</option><option value="chung">🌌 Bầu trời chung – phối hợp bảo vệ Hà Nội</option><option value="dau" id="kieu-dau">⚔️ Quái vật đấu nhau – mỗi bạn một quái vật</option></select></label>
         <label id="o-bot" class="an">Sức mạnh Bot:<br><select id="bot-muc"><option value="de">😊 Dễ – hay trả lời sai</option><option value="vua" selected>😠 Vừa</option><option value="kho">😈 Khó – nhanh, ít sai</option></select></label>
       </div>
-      <p class="goi an" id="goi-kieu" style="margin:6px 0 0">🌌 <b>Bầu trời chung:</b> mọi phi thuyền bay trong một khung lớn, mỗi bạn giữ một vùng trời. Bắn trúng thiên thạch nào là được điểm theo sát thương gây ra – đạn càng mạnh càng giành được nhiều.</p>
+      <p class="goi an" id="goi-kieu" style="margin:6px 0 0">🛡️ <b>Bầu trời Hà Nội:</b> các trận địa cùng bảo vệ một vùng trời. Bắn trúng mục tiêu sẽ được điểm theo sát thương gây ra; hỏa lực càng mạnh càng giành được nhiều.</p>
       <div id="o-tu-nhap" class="an" style="text-align:left;margin-top:8px">
         <p class="goi" style="margin:2px 0">Mỗi dòng một câu: <b>Câu hỏi | Đáp án ĐÚNG | Sai 1 | Sai 2 | Sai 3</b></p>
         <textarea id="cau-tu" placeholder="7 × 8 = ? | 56 | 54 | 64 | 48"></textarea>
@@ -469,7 +470,7 @@ const FIREBASE_CONFIG = {
           <textarea id="the-dan" placeholder="1. Nguyễn Minh Anh&#10;2. Trần Bảo Ngọc&#10;…&#10;(hoặc chỉ gõ tên, mỗi dòng một bạn theo thứ tự thẻ 1, 2, 3…)"></textarea>
           <button class="nut nho lam" id="the-nut-dan">Điền vào bảng</button>
         </details>
-        <p class="goi" style="margin:6px 0 0">Tên được lưu trên máy này theo từng lớp. Khi phi thuyền của bạn nào vào top 5, màn chung hiện đúng tên bạn ấy.</p>
+        <p class="goi" style="margin:6px 0 0">Tên được lưu trên máy này theo từng lớp. Khi trận địa của bạn nào vào top 5, màn chung hiện đúng tên bạn ấy.</p>
         <div class="the-hang"><span>🖨️ In thẻ (chỉ có số, in một lần dùng mãi) từ số</span><input type="number" id="the-in-tu" min="1" max="60" value="1" style="width:64px"><span>đến</span><input type="number" id="the-in-den" min="1" max="60" value="60" style="width:64px"><button class="nut nho" id="the-nut-in">In thẻ</button></div>
       </div>
     </div>
@@ -497,9 +498,9 @@ const FIREBASE_CONFIG = {
         <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left">
           <label>Bộ câu hỏi:<br><select id="lop-bo"></select></label><button class="nut nho xanh nh-mo" data-ve="man-lop" data-s="lop-bo" title="Chọn lớp, môn, học kỳ, chương">📚 Chọn chương</button>
           <label>Số câu:<br><select id="lop-so"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
-          <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label>
+          <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label><label >Chủ đề:<br><select id="lop-chu-de"><option value="hn1972" selected>🇻🇳 Bảo vệ bầu trời Hà Nội</option><option value="dbp1954">⭐ Điện Biên Phủ 1954 – pháo binh đánh cứ điểm</option><option value="vutru">🚀 Chiến tranh vì sao</option></select></label>
         </div>
-        <p class="goi">Mỗi câu mỗi bạn chém <b>một lần</b>. Đúng: 500–1000 điểm tuỳ độ nhanh · đúng liên tiếp thưởng thêm +100 mỗi câu (tối đa +500). Màn chung hiện phi thuyền của 5 bạn dẫn đầu và bảng xếp hạng trực tiếp.</p>
+        <p class="goi">Mỗi câu mỗi bạn chém <b>một lần</b>. Đúng: 500–1000 điểm tuỳ độ nhanh · đúng liên tiếp thưởng thêm +100 mỗi câu (tối đa +500). Màn chung hiện trận địa của 5 bạn dẫn đầu và bảng xếp hạng trực tiếp.</p>
         <div class="lop-vai"><b>Máy này là:</b>
           <label><input type="radio" name="lop-vai" value="gv" checked> 👩‍🏫 <b>Giáo viên</b> – điều khiển &amp; chiếu</label>
           <label><input type="radio" name="lop-vai" value="hs"> 🧑‍🎓 <b>Học sinh</b> – vừa điều khiển vừa chơi</label>
@@ -1831,6 +1832,7 @@ function keuGame(loai) {
   try {
     am = am || new (window.AudioContext || window.webkitAudioContext)();
     if (am.state === "suspended") { am.resume(); return; }
+    if (loai === "phong") { amNgan(145, .45, "sawtooth", .034, 650); amNgan(64, .55, "triangle", .038, 35, .04); }
     if (loai === "laser") { amNgan(880, .12, "sawtooth", .014, 310); amNgan(1280, .08, "sine", .016, 660); }
     if (loai === "no") { amNgan(240, .28, "sawtooth", .032, 55); amNgan(110, .32, "triangle", .026, 36); }
     if (loai === "va" || loai === "trung") { amNgan(310, .18, "square", .024, 95); amNgan(92, .23, "sine", .025, 42); }
@@ -1865,10 +1867,10 @@ function amHieuGame(S) {
     if (AM_GAME.daNghe.has(key)) return;
     AM_GAME.daNghe.add(key);
     if (h.loai === "no" || h.loai === "va" || h.loai === "len" ||
-        h.loai === "trung" || h.loai === "don") fresh.push(h);
+        h.loai === "trung" || h.loai === "don" || h.loai === "phong") fresh.push(h);
   }));
   if (AM_GAME.daNghe.size > 600) AM_GAME.daNghe.clear();
-  const rank = { no: 1, va: 2, trung: 3, don: 4, len: 5 };
+  const rank = { no: 1, va: 2, trung: 3, don: 4, phong: 5, len: 6 };
   fresh.sort((a, b) => (rank[a.loai] || 9) - (rank[b.loai] || 9));
   const h = fresh[0];
   if (h && performance.now() - AM_GAME.lanCuoi > 110) {
@@ -1952,8 +1954,8 @@ function taoMoPhong(seed, n, chung, dau, mau) {
   if (dau && n > 1) return taoTranDau(mau || 100, n);
   n = n || 2; chung = !!chung && n > 1;
   const W = chung ? RONG_CHUNG(n) : SIM_W, vung = W / n;
-  return { tick: 0, rng: rngTD(seed), skXong: 0, id: 1, tSinh: 90, chung, W, dich: [], heSo: 0.5 + 0.3 * n,
-    lan: Array.from({ length: n }, (_, p) => ({ p, x: chung ? vung * (p + 0.5) : 400, y: 540, cap: 0, nl: 0, diem: 0, batTu: 0, tBan: 0, ha: 0, va: 0, dan: [], dich: [], hieu: [] })) };
+  return { tick: 0, rng: rngTD(seed), skXong: 0, id: 1, tSinh: 90, tB52: 260, bom: [], chung, W, dich: [], heSo: 0.5 + 0.3 * n, chuDe: CHU_DE, tamDan: CHU_DE === "dbp1954" ? 66 : 36, cdXong: 0, tCd: 200,
+    lan: Array.from({ length: n }, (_, p) => ({ p, x: chung ? vung * (p + 0.5) : 400, y: 540, cap: 0, nl: 0, diem: 0, batTu: 0, tBan: 0, tTenLua: 115 + p * 19, tenLua: [], ha: 0, va: 0, dan: [], dich: [], bom: [], hieu: [], cdXong: 0, tCd: 200, cd: 0 })) };
 }
 function apSuKien(S, suKien) {
   while (S.skXong < suKien.length && suKien[S.skXong].tick <= S.tick) {
@@ -1962,6 +1964,183 @@ function apSuKien(S, suKien) {
     L.hieu.push({ loai: "len", tick: S.tick, cap: L.cap, so: e.so, hangMoi: hangTau(L.cap) > truoc });
   }
 }
+
+// Điện Biên Phủ 1954: lần lượt đánh 8 cứ điểm qua 3 đợt tấn công (13/3 – 7/5/1954)
+const CU_DIEM = [["Him Lam", 1], ["Độc Lập", 1], ["Bản Kéo", 1], ["Đồi E1", 2], ["Đồi D1", 2], ["Đồi C1", 2], ["Đồi A1", 3], ["Hầm Đờ Cát-xtơ-ri", 3]];
+function sinhCuDiem(S, giu, ds, x) {   // giu: làn (đường riêng) hoặc cả trận (chiến trường chung)
+  if (giu.cdXong >= CU_DIEM.length || ds.some((d) => d.cuDiem)) return;
+  if (--giu.tCd > 0) return;
+  const i = giu.cdXong, hpMax = 135 + i * 32;   // trả lời đúng nhiều (pháo mạnh) mới đánh hết 8 cứ điểm
+  ds.push({ id: S.id++, cuDiem: true, ten: CU_DIEM[i][0], dot: CU_DIEM[i][1], so: i, x, y: 118, vx: 0, vy: 0, hp: hpMax, hpMax, kt: 40, hinh: i, tBom: 90 });
+}
+function banCuDiem(S, d, boms, lan, FW) {   // cứ điểm bắn trả trận địa gần nhất
+  if (--d.tBom > 0) return;
+  let gan = lan[0]; for (const L of lan) if (Math.abs(L.x - d.x) < Math.abs(gan.x - d.x)) gan = L;
+  const lech = (S.rng() - .5) * 220;   // bắn không chính xác: trận địa vẫn bị trúng nhưng không phải phát nào cũng trúng
+  boms.push({ x: d.x, y: d.y + 26, vy: 1.6, dx: (gan.x + lech - d.x) / 105, het: false }); d.tBom = 150 - d.so * 8;
+}
+function chiemCuDiem(S, giu, L, d) {
+  d.chiem = true; giu.cdXong++; giu.tCd = 240; L.cd++; L.diem += 300;
+  L.hieu.push({ loai: "chiem", ten: d.ten, dot: d.dot, cuoi: giu.cdXong >= CU_DIEM.length, x: d.x, y: d.y, tick: S.tick });
+}
+// đạn cầu vồng: bay theo đường parabol từ trận địa tới cứ điểm (tất định: chỉ phụ thuộc số bước u)
+const CAU_T = 64, CAU_CAO = 250;
+const tuanTra = (t, bien) => { const m = t % 480, tg = m < 240 ? m : 480 - m; return (tg - 120) / 120 * bien; };   // pháo cơ động qua lại trong trận địa (số nguyên, mọi máy như nhau)
+const viTriCau = (b, u) => { const k = u / CAU_T; return [b.x0 + (b.tx - b.x0) * k, b.y0 + (b.ty - b.y0) * k - CAU_CAO * 4 * k * (1 - k)]; };
+function banPhao(S, L, cd, kt, muc) {   // máy bay → đạn thẳng lên trời; không có máy bay đáng bắn → đạn cầu vồng vào cứ điểm
+  if (S.chuDe === "dbp1954" && muc && muc.cuDiem) {
+    L.tBan = 24;
+    for (let k = 0; k < cd.so; k++) { const lech = k - (cd.so - 1) / 2; L.dan.push({ cau: true, mucId: muc.id, x0: L.x + lech * 6, y0: L.y - kt, tx: muc.x + lech * 14, ty: muc.y + 6, u: 0, x: L.x, y: L.y - kt, vx: 0, dmg: cd.dmg * 2, het: false, con: CAU_T + 2 }); }
+    return;
+  }
+  L.tBan = 13; for (let k = 0; k < cd.so; k++) { const lech = k - (cd.so - 1) / 2; L.dan.push({ x: L.x + lech * 9, y: L.y - kt, vx: lech * 0.45, dmg: cd.dmg, het: false, con: S.tamDan }); }
+}
+function chayDan(L) { for (const b of L.dan) { if (b.cau) { b.u++; [b.x, b.y] = viTriCau(b, b.u); b.con--; } else { b.y -= 8; b.x += b.vx; b.con--; } } }
+function cauRoi(S, L, b, ds, giu) {   // đạn cầu vồng chạm đất ở cứ điểm
+  b.het = true; const d = ds.find((x) => x.id === b.mucId && x.cuDiem && x.hp > 0);
+  if (!d || Math.abs(d.x - b.x) > d.kt + 18) { L.hieu.push({ loai: "no", x: b.x, y: b.y, kt: 8, tick: S.tick, diem: 0 }); return; }
+  const an = b.dmg < d.hp ? b.dmg : d.hp; d.hp -= b.dmg; L.diem += an * 10;
+  L.hieu.push({ loai: "no", x: b.x, y: b.y - 4, kt: 12, tick: S.tick, diem: 0 });
+  if (S.chung) { d.gop = d.gop || []; d.gop[L.p] = (d.gop[L.p] || 0) + an; }
+  if (d.hp <= 0 && !d.chiem) { let tot = L.p; if (S.chung) { tot = 0; d.gop.forEach((v, q) => { if (v > (d.gop[tot] || 0)) tot = q; }); } chiemCuDiem(S, giu, S.lan[tot], d); }
+}
+
+function mucPhao1954(S, L, ds, boms, minX, maxX) {
+  if (S.chuDe !== "dbp1954") return null;
+  let bomGan = null, diemBom = -1;
+  for (const b of boms) {
+    if (b.het || b.y < 255 || b.y > L.y - 14) continue;
+    const steps = Math.min(80, (L.y - b.y) / Math.max(2, b.vy));
+    const xRoi = b.x + b.dx * steps;
+    if (xRoi < minX - 30 || xRoi > maxX + 30) continue;
+    const gan = Math.abs(xRoi - L.x);
+    if (gan > 72) continue;
+    const diem = b.y - gan * .65;
+    if (diem > diemBom) { diemBom = diem; bomGan = b; }
+  }
+  if (bomGan) return { bom: true, x: bomGan.x + bomGan.dx * 12, y: bomGan.y };
+  let mayBay = null, diemMayBay = -Infinity;
+  for (const d of ds) {
+    if (d.cuDiem || d.hp <= 0 || d.y < 305 || d.y > L.y - 25 || d.x < minX || d.x > maxX) continue;
+    const xGan = d.x + d.vx * Math.min(70, (L.y - d.y) / Math.max(.9, d.vy));
+    const gan = Math.abs(xGan - L.x);
+    if (d.y < 405 && gan > 95) continue;
+    if (d.y >= 405 && gan > 150) continue;
+    const diem = d.y - gan * .4;
+    if (diem > diemMayBay) { diemMayBay = diem; mayBay = d; }
+  }
+  return mayBay;
+}
+function neDan1954(S, L, boms, tx, minX, maxX) {
+  if (S.chuDe !== "dbp1954") return tx;
+  for (const b of boms) {
+    if (b.het || b.y < 335) continue;
+    const steps = Math.min(65, (L.y - b.y) / Math.max(2, b.vy));
+    if (steps < 0) continue;
+    const xRoi = b.x + b.dx * steps;
+    if (Math.abs(xRoi - L.x) < 60) {
+      const left = xRoi - 92, right = xRoi + 92;
+      tx = left >= minX + 26 && (right > maxX - 26 || Math.abs(left - L.x) < Math.abs(right - L.x)) ? left : right;
+      break;
+    }
+  }
+  return Math.max(minX + 26, Math.min(maxX - 26, tx));
+}
+// Hai B-52 bay ngang mỗi đợt; cả phòng dùng cùng RNG và cùng nhịp mô phỏng.
+function sinhDotB52(S) {
+  if (--S.tB52 > 0) return;
+  const dir = S.rng() < .5 ? 1 : -1;
+  const y = 110 + Math.floor(S.rng() * 105);
+  const speed = 2.05 + S.rng() * .35;
+  for (let i = 0; i < 2; i++) {
+    const x = dir > 0 ? -90 - i * 112 : S.W + 90 + i * 112;
+    const hpMax = 13 + Math.floor(S.tick / 2400) + i * 2;
+    const d = { id:S.id++, b52Ngang:true, x,y:y+i*38, vx:dir*speed,vy:0,
+      hp:hpMax,hpMax,kt:31,hinh:i,tBom:48+i*29 };
+    if (S.chung) S.dich.push(d);
+    else for (const L of S.lan) L.dich.push({ ...d });
+  }
+  S.tB52 = 575 + Math.floor(S.rng() * 140);
+}
+function trungBomBangDan(S,L,boms) {
+  for (const b of L.dan) {
+    if (b.het || b.cau) continue;
+    for (const bom of boms) {
+      if (bom.het) continue;
+      const dx=b.x-bom.x,dy=b.y-bom.y;
+      if (dx*dx+dy*dy > 100) continue;
+      b.het=true; bom.het=true; L.diem+=5;
+      L.hieu.push({loai:"no",x:bom.x,y:bom.y,kt:10,tick:S.tick,diem:5});
+      break;
+    }
+  }
+}
+function capNhatBom(S,boms,lan,FW) {
+  for (const bom of boms) {
+    if (bom.het) continue;
+    bom.y+=bom.vy; bom.x+=bom.dx; bom.vy=Math.min(5.3,bom.vy+.05);
+    for (const L of lan) {
+      const kt=KT_TAU[hangTau(L.cap)];
+      const dx=L.x-bom.x,dy=L.y-bom.y,rr=kt+9;
+      if (dx*dx+dy*dy>=rr*rr) continue;
+      bom.het=true;
+      L.hieu.push({loai:"no",x:bom.x,y:bom.y,kt:14,tick:S.tick,diem:0});
+      if (L.batTu<=0) {
+        L.nl=Math.max(0,L.nl-5);L.cap=Math.floor(L.nl/10);
+        L.batTu=150;L.va++;L.hieu.push({loai:"va",tick:S.tick});
+      }
+      break;
+    }
+    if (!bom.het && bom.y>=SIM_H-13) {
+      bom.het=true;
+      const target=lan.find(L=>Math.abs(L.x-bom.x)<55);
+      (target||lan[0]).hieu.push({loai:"no",x:bom.x,y:SIM_H-13,kt:15,tick:S.tick,diem:0});
+    }
+    if (bom.x < -30 || bom.x > FW+30) bom.het=true;
+  }
+  for (let i=boms.length-1;i>=0;i--) if(boms[i].het) boms.splice(i,1);
+}
+
+
+// Tên lửa dẫn hướng là một phần của mô phỏng tất định.
+function capNhatTenLua(S,L,dich,shared) {
+  if(S.chuDe !== "hn1972") return;
+  const W=shared?S.W:SIM_W;
+  if(--L.tTenLua<=0) {
+    const targets=dich.filter(d=>d.hp>0&&d.x>20&&d.x<W-20&&d.y<L.y-45);
+    targets.sort((a,b)=>(!!b.b52Ngang-!!a.b52Ngang)||
+      Math.abs(a.x-L.x)-Math.abs(b.x-L.x)||a.id-b.id);
+    if(targets.length){
+      L.tenLua.push({x:L.x,y:L.y-30,startX:L.x,startY:L.y-30,age:0,vx:0,vy:-6,con:135,
+        targetId:targets[0].id,duoi:[]});
+      L.hieu.push({loai:"phong",tick:S.tick,x:L.x,y:L.y-30});
+      L.tTenLua=195+L.p*11;
+    } else L.tTenLua=22;
+  }
+  for(const m of L.tenLua){
+    m.con--;m.age++;m.duoi.push({x:m.x,y:m.y});if(m.duoi.length>16)m.duoi.shift();
+    let target=dich.find(d=>d.id===m.targetId&&d.hp>0);
+    if(!target){target=dich.find(d=>d.hp>0&&d.x>0&&d.x<W&&d.y<m.y);if(target)m.targetId=target.id;}
+    if(target){
+      const dx=target.x-m.x,dy=target.y-m.y,len=Math.hypot(dx,dy)||1;
+      m.vx=m.vx*.78+dx/len*8.4*.22;m.vy=m.vy*.78+dy/len*8.4*.22;
+    }else{m.vx*=.95;m.vy=Math.max(-8,m.vy-.08);}
+    m.x+=m.vx;m.y+=m.vy;
+    if(target){
+      const dx=target.x-m.x,dy=target.y-m.y,rr=target.kt+11;
+      if(dx*dx+dy*dy<rr*rr){
+        const dmg=Math.min(target.hp,7+Math.floor(L.cap/3)*2);
+        target.hp-=dmg;m.het=true;
+        if(shared)L.diem+=dmg*10;
+        if(target.hp<=0){L.ha++;if(!shared)L.diem+=target.hpMax*10;}
+        L.hieu.push({loai:"no",x:target.x,y:target.y,kt:target.kt,
+          tick:S.tick,diem:target.hp<=0&&!shared?target.hpMax*10:0});
+      }
+    }
+  }
+  L.tenLua=L.tenLua.filter(m=>!m.het&&m.con>0&&m.y>-40&&m.x>-60&&m.x<W+60);
+}
+
 function buocChung(S) {
   const n = S.lan.length, FW = S.W, vung = FW / n;
   if (--S.tSinh <= 0) {
@@ -1977,30 +2156,42 @@ function buocChung(S) {
     S.dich.push({ id: S.id++, quai, tauDich, x, y: -kt, vx, vy, hp: hpMax, hpMax, kt, hinh });
     S.tSinh = Math.max(10, Math.round((Math.max(19, 46 - Math.floor(S.tick / 900) * 2) + Math.floor(r() * 12)) / S.heSo));
   }
-  for (const d of S.dich) { d.y += d.vy; d.x += d.vx; if ((d.x < 20 && d.vx < 0) || (d.x > FW - 20 && d.vx > 0)) d.vx = -d.vx; }
+  for (const d of S.dich) {
+    if (d.cuDiem) { banCuDiem(S, d, S.bom, S.lan, FW); continue; }
+    if (d.b52Ngang) {
+      d.x+=d.vx;
+      if (--d.tBom<=0) { if(d.x>30 && d.x<FW-30) S.bom.push({x:d.x,y:d.y+12,vy:1.7,dx:d.vx*.12,het:false}); d.tBom=92; }
+    } else { d.y+=d.vy; d.x+=d.vx; if ((d.x<20 && d.vx<0)||(d.x>FW-20 && d.vx>0)) d.vx=-d.vx; }
+  }
   for (const L of S.lan) {
     const cd = capDan(L.cap), kt = KT_TAU[hangTau(L.cap)], suc = cd.so * cd.dmg * 2;
     // mỗi phi thuyền tuần tra vùng trời của mình, nhưng nhắm cả mục tiêu lấn sang mép vùng bên cạnh
     const zl = L.p * vung, zr = zl + vung, ml = zl - vung * 0.3, mr = zr + vung * 0.3, bien = 26;
     let muc = null; for (const d of S.dich) if (d.x > ml && d.x < mr && d.y < L.y - 20 && (d.hp <= suc || d.y < L.y - 260) && (!muc || d.y > muc.y)) muc = d;
-    let tx = muc ? muc.x : zl + vung / 2;
+    muc = S.chuDe === "dbp1954" ? (mucPhao1954(S, L, S.dich, S.bom, ml, mr) || S.dich.find(d => d.cuDiem && d.hp > 0)) : muc;
+    let tx = muc ? (muc.cuDiem ? zl + vung / 2 + tuanTra(S.tick, vung * .3) : muc.x) : zl + vung / 2;
     let nguy = null; for (const d of S.dich) if (d.y < L.y + d.kt + kt + 6 && d.y > L.y - 210 && (d.x - L.x) * (d.x - L.x) < (d.kt + kt + 14) * (d.kt + kt + 14) && (!nguy || d.y > nguy.y)) nguy = d;
     if (nguy && nguy.hp > suc) { const ben = L.x < nguy.x ? -1 : 1, kc = nguy.kt + kt + 34; tx = nguy.x + ben * kc; if (tx < zl + bien || tx > zr - bien) tx = nguy.x - ben * kc; }
-    tx = tx < zl + bien ? zl + bien : tx > zr - bien ? zr - bien : tx;
+    tx = muc && muc.cuDiem ? (tx < bien ? bien : tx > FW - bien ? FW - bien : tx) : tx < zl + bien ? zl + bien : tx > zr - bien ? zr - bien : tx;
+    tx = neDan1954(S, L, S.bom, tx, Math.max(0, zl), Math.min(FW, zr));   // đánh cứ điểm thì được rời vùng của mình
     const dx = tx - L.x; L.x += dx > 6 ? 6 : dx < -6 ? -6 : dx;
-    if (--L.tBan <= 0) { L.tBan = 13; for (let k = 0; k < cd.so; k++) { const lech = k - (cd.so - 1) / 2; L.dan.push({ x: L.x + lech * 9, y: L.y - kt, vx: lech * 0.45, dmg: cd.dmg, het: false, con: 36 }); } }
-    for (const b of L.dan) { b.y -= 8; b.x += b.vx; b.con--; }
+    if (--L.tBan <= 0) banPhao(S, L, cd, kt, muc);
+    chayDan(L);
     for (const b of L.dan) {
+      if (b.cau) { if (b.u >= CAU_T) cauRoi(S, L, b, S.dich, S); continue; }
       for (const d of S.dich) {
-        if (d.hp <= 0) continue;
+        if (d.hp <= 0 || (S.chuDe === "dbp1954" && d.cuDiem)) continue;
         const ex = b.x - d.x, ey = b.y - d.y, rr = d.kt + 2 + b.dmg;
         if (ex * ex + ey * ey < rr * rr) {
           const an = b.dmg < d.hp ? b.dmg : d.hp; d.hp -= b.dmg; b.het = true; L.diem += an * 10;   // điểm theo sát thương gây ra
+          if (d.cuDiem) { d.gop = d.gop || []; d.gop[L.p] = (d.gop[L.p] || 0) + an; if (d.hp <= 0 && !d.chiem) { let tot = 0; d.gop.forEach((v, q) => { if (v > (d.gop[tot] || 0)) tot = q; }); chiemCuDiem(S, S, S.lan[tot], d); } }   // ai gây sát thương nhiều nhất thì chiếm được
           if (d.hp <= 0) { L.ha++; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: d.hpMax * 10 }); }
           break;
         }
       }
     }
+    capNhatTenLua(S,L,S.dich,true);
+    trungBomBangDan(S,L,S.bom);
     L.dan = L.dan.filter((b) => !b.het && b.con > 0 && b.y > -20 && b.x > -10 && b.x < FW + 10);
   }
   for (const L of S.lan) {
@@ -2011,14 +2202,17 @@ function buocChung(S) {
       const ex = L.x - d.x, ey = L.y - d.y, rr = d.kt + kt * 0.7;
       if (ex * ex + ey * ey < rr * rr) { d.hp = 0; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: 0 }); if (L.batTu <= 0) { L.nl = Math.max(0, L.nl - 5); L.cap = Math.floor(L.nl / 10); L.batTu = 150; L.va++; L.hieu.push({ loai: "va", tick: S.tick }); } }
     }
-    L.hieu = L.hieu.filter((h) => S.tick - h.tick < 75);
+    L.hieu = L.hieu.filter((h) => S.tick - h.tick < (h.loai === "chiem" ? 220 : 75));
   }
-  S.dich = S.dich.filter((d) => d.hp > 0 && d.y < SIM_H + 40);
+  capNhatBom(S,S.bom,S.lan,FW);
+  S.dich = S.dich.filter((d) => d.hp > 0 && (d.b52Ngang ? d.x > -110 && d.x < FW+110 : d.y < SIM_H+40));
 }
 function buocMoPhong(S, suKien) {
   S.tick++;
   if (S.dau) { while (S.skXong < suKien.length && suKien[S.skXong].tick <= S.tick) apDau(S, suKien[S.skXong++]); for (const L of S.lan) L.hieu = L.hieu.filter((h) => S.tick - h.tick < 200); return; }
   apSuKien(S, suKien);
+  if (S.chuDe === "hn1972") sinhDotB52(S);
+  if (S.chuDe === "dbp1954") { if (S.chung) sinhCuDiem(S, S, S.dich, S.W / 2); else for (const L of S.lan) sinhCuDiem(S, L, L.dich, 400); }
   if (S.chung) { buocChung(S); return; }
   // sinh tinh thạch / quái vật – giống hệt nhau ở cả hai làn
   if (--S.tSinh <= 0) {
@@ -2039,21 +2233,32 @@ function buocMoPhong(S, suKien) {
     // tự lái: bám theo mục tiêu gần nhất phía trước
     const suc = cd.so * cd.dmg * 2;
     let muc = null; for (const d of L.dich) if (d.y < L.y - 20 && (d.hp <= suc || d.y < L.y - 260) && (!muc || d.y > muc.y)) muc = d;
-    let tx = muc ? muc.x : 400;
+    muc = S.chuDe === "dbp1954" ? (mucPhao1954(S, L, L.dich, L.bom, 20, SIM_W - 20) || L.dich.find(d => d.cuDiem && d.hp > 0)) : muc;
+    let tx = muc ? (muc.cuDiem ? 400 + tuanTra(S.tick, 260) : muc.x) : 400;
     // né vật cản quá cứng so với sức đạn hiện tại
     let nguy = null; for (const d of L.dich) if (d.y < L.y + d.kt + kt + 6 && d.y > L.y - 210 && (d.x - L.x) * (d.x - L.x) < (d.kt + kt + 14) * (d.kt + kt + 14) && (!nguy || d.y > nguy.y)) nguy = d;
     if (nguy && nguy.hp > suc) { const ben = L.x < nguy.x ? -1 : 1, kc = nguy.kt + kt + 34; tx = nguy.x + ben * kc; if (tx < 20 || tx > SIM_W - 20) tx = nguy.x - ben * kc; }
+    tx = neDan1954(S, L, L.bom, tx, 0, SIM_W);
     const dx = tx - L.x; L.x += dx > 6 ? 6 : dx < -6 ? -6 : dx; L.x = L.x < 30 ? 30 : L.x > SIM_W - 30 ? SIM_W - 30 : L.x;
-    if (--L.tBan <= 0) { L.tBan = 13; for (let k = 0; k < cd.so; k++) { const lech = k - (cd.so - 1) / 2; L.dan.push({ x: L.x + lech * 9, y: L.y - kt, vx: lech * 0.45, dmg: cd.dmg, het: false, con: 36 }); } }
-    for (const b of L.dan) { b.y -= 8; b.x += b.vx; b.con--; }
-    for (const d of L.dich) { d.y += d.vy; d.x += d.vx; if ((d.x < 20 && d.vx < 0) || (d.x > SIM_W - 20 && d.vx > 0)) d.vx = -d.vx; }
+    if (--L.tBan <= 0) banPhao(S, L, cd, kt, muc);
+    chayDan(L);
+    for (const d of L.dich) {
+      if (d.cuDiem) { banCuDiem(S, d, L.bom, [L], SIM_W); continue; }
+      if (d.b52Ngang) {
+        d.x+=d.vx;
+        if (--d.tBom<=0) { if(d.x>30 && d.x<SIM_W-30) L.bom.push({x:d.x,y:d.y+12,vy:1.7,dx:d.vx*.12,het:false}); d.tBom=92; }
+      } else { d.y+=d.vy; d.x+=d.vx; if ((d.x<20 && d.vx<0)||(d.x>SIM_W-20 && d.vx>0)) d.vx=-d.vx; }
+    }
     for (const b of L.dan) {
+      if (b.cau) { if (b.u >= CAU_T) cauRoi(S, L, b, L.dich, L); continue; }
       for (const d of L.dich) {
-        if (d.hp <= 0) continue;
+        if (d.hp <= 0 || (S.chuDe === "dbp1954" && d.cuDiem)) continue;
         const ex = b.x - d.x, ey = b.y - d.y, rr = d.kt + 2 + b.dmg;
-        if (ex * ex + ey * ey < rr * rr) { d.hp -= b.dmg; b.het = true; if (d.hp <= 0) { const dd = d.hpMax * 10; L.diem += dd; L.ha++; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: dd }); } break; }
+        if (ex * ex + ey * ey < rr * rr) { d.hp -= b.dmg; b.het = true; if (d.hp <= 0) { const dd = d.hpMax * 10; L.diem += dd; L.ha++; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: dd }); if (d.cuDiem && !d.chiem) chiemCuDiem(S, L, L, d); } break; }
       }
     }
+    capNhatTenLua(S,L,L.dich,false);
+    trungBomBangDan(S,L,L.bom);
     L.dan = L.dan.filter((b) => !b.het && b.con > 0 && b.y > -20 && b.x > -10 && b.x < SIM_W + 10);
     if (L.batTu > 0) L.batTu--;
     for (const d of L.dich) {
@@ -2061,8 +2266,9 @@ function buocMoPhong(S, suKien) {
       const ex = L.x - d.x, ey = L.y - d.y, rr = d.kt + kt * 0.7;
       if (ex * ex + ey * ey < rr * rr) { d.hp = 0; L.hieu.push({ loai: "no", x: d.x, y: d.y, kt: d.kt, tick: S.tick, diem: 0 }); if (L.batTu <= 0) { L.nl = Math.max(0, L.nl - 5); L.cap = Math.floor(L.nl / 10); L.batTu = 150; L.va++; L.hieu.push({ loai: "va", tick: S.tick }); } }
     }
-    L.dich = L.dich.filter((d) => d.hp > 0 && d.y < SIM_H + 40);
-    L.hieu = L.hieu.filter((h) => S.tick - h.tick < 75);
+    capNhatBom(S,L.bom,[L],SIM_W);
+    L.dich = L.dich.filter((d) => d.hp > 0 && (d.b52Ngang ? d.x > -110 && d.x < SIM_W+110 : d.y < SIM_H+40));
+    L.hieu = L.hieu.filter((h) => S.tick - h.tick < (h.loai === "chiem" ? 220 : 75));
   }
 }
 
@@ -2481,6 +2687,581 @@ function veTauDich(c, x, y, r, d, tick) {
   for (const side of [-1, 1]) { c.fillStyle = "#ffe9b1"; c.beginPath(); c.arc(side * 20, -6, 2, 0, 6.283); c.fill(); }
   c.restore();
 }
+/* Lớp minh họa 2D lấy cảm hứng từ Hà Nội, tháng 12 năm 1972.
+   Chỉ thay các hàm vẽ. Mô phỏng, va chạm, đồng bộ và bộ câu hỏi giữ nguyên. */
+function saoVang1972(c,x,y,r){
+  c.beginPath();for(let i=0;i<10;i++){
+    const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;
+    const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
+    i?c.lineTo(px,py):c.moveTo(px,py);
+  }c.closePath();c.fill();
+}
+function veBauTroi1972(c,x,y,w,h,t,M) {
+  c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip();
+  const now=performance.now()*.001, horizon=y+h*.83;
+  const sky=c.createLinearGradient(x,y,x,y+h);
+  sky.addColorStop(0,"#071329");sky.addColorStop(.45,"#1a2b46");
+  sky.addColorStop(.82,"#39445a");sky.addColorStop(1,"#51433f");
+  c.fillStyle=sky;c.fillRect(x,y,w,h);
+  // Lớp mây xa, chỉ là nền mềm sau máy bay.
+  for(let k=0;k<4;k++){
+    const cx=x+w*(.18+k*.25)+Math.sin(now*.08+k)*w*.045;
+    const cy=y+h*(.2+k*.14);const rr=w*(.32+k*.035);
+    const g=c.createRadialGradient(cx,cy,0,cx,cy,rr);
+    g.addColorStop(0,k%2?"rgba(96,119,151,.14)":"rgba(136,115,113,.10)");
+    g.addColorStop(1,"rgba(15,28,51,0)");c.fillStyle=g;c.fillRect(x,y,w,h);
+  }
+  const moonX=x+w*.81,moonY=y+h*.14,moonR=Math.min(w,h)*.044;
+  const halo=c.createRadialGradient(moonX,moonY,moonR*.15,moonX,moonY,moonR*5.2);
+  halo.addColorStop(0,"rgba(255,231,183,.20)");halo.addColorStop(1,"rgba(255,231,183,0)");
+  c.fillStyle=halo;c.fillRect(x,y,w,h);
+  c.fillStyle="#e9dfce";c.beginPath();c.arc(moonX,moonY,moonR,0,Math.PI*2);c.fill();
+  c.fillStyle="rgba(255,246,227,.24)";c.beginPath();c.arc(moonX-moonR*.25,moonY-moonR*.23,moonR*.22,0,6.283);c.fill();
+  for(let i=0;i<36;i++){
+    const sx=x+bamSo(i*79+9)*w,sy=y+bamSo(i*47+2)*h*.78;
+    const alpha=.14+.34*(.5+.5*Math.sin(now*(.7+i%4*.2)+i));
+    c.fillStyle=`rgba(222,234,240,${alpha.toFixed(3)})`;
+    c.fillRect(sx,sy,i%7?1:1.7,i%7?1:1.7);
+  }
+  // Tia đèn pha tìm mục tiêu; đỉnh tia thay đổi theo thời gian.
+  for(let j=0;j<3;j++){
+    const base=x+w*(.13+j*.35),top=base+Math.sin(now*(.43+j*.07)+j*2.2)*w*.19;
+    const beam=c.createLinearGradient(base,horizon,top,y+h*.08);
+    beam.addColorStop(0,"rgba(241,230,181,.21)");
+    beam.addColorStop(.7,"rgba(213,223,203,.035)");beam.addColorStop(1,"rgba(230,235,220,0)");
+    c.fillStyle=beam;c.beginPath();c.moveTo(base-3,horizon);
+    c.lineTo(top-w*.045,y+h*.08);c.lineTo(top+w*.045,y+h*.08);
+    c.lineTo(base+3,horizon);c.closePath();c.fill();
+  }
+  // Vệt cao xạ và khói xa tạo chuyển động mà không che mục tiêu.
+  for(let i=0;i<5;i++){
+    const px=x+bamSo(i*17+5)*w,py=y+h*(.22+bamSo(i*39)*.42);
+    const pulse=.5+.5*Math.sin(now*1.1+i*1.8);
+    c.strokeStyle=`rgba(255,207,133,${(.07+.11*pulse).toFixed(3)})`;
+    c.lineWidth=Math.max(1,w*.002);c.beginPath();c.moveTo(px,py);
+    c.lineTo(px+w*.025,py-h*.08);c.stroke();
+  }
+  // Hai lớp nhà Hà Nội về đêm.
+  for(let layer=0;layer<2;layer++){
+    const base=horizon+h*(layer? .085:.01),unit=Math.max(16,w*.045);
+    c.fillStyle=layer?"#121d29":"#253043";
+    for(let i=-1;i<Math.ceil(w/unit)+1;i++){
+      const bw=unit*(.58+bamSo(i*31+layer*41)*.7);
+      const bh=h*(layer?.065:.09)+bamSo(i*13+layer*71)*h*.07;
+      const bx=x+i*unit;c.fillRect(bx,base-bh,bw,h);
+      if(layer){c.fillStyle="rgba(255,211,139,.20)";
+        for(let k=0;k<3;k++) if(bamSo(i*29+k*47)>.52)
+          c.fillRect(bx+5+k*unit*.16,base-bh+7,2.2,2.6);
+        c.fillStyle="#121d29";}
+    }
+  }
+  // Cột cờ và sao vàng là một điểm nhấn nhỏ, không chiếm màn chơi.
+  const fx=x+w*.11,fy=horizon+h*.07;
+  c.strokeStyle="#b9b5a4";c.lineWidth=Math.max(1.3,w*.002);
+  c.beginPath();c.moveTo(fx,fy);c.lineTo(fx,fy-h*.18);c.stroke();
+  const wave=Math.sin(now*3)*w*.007;
+  c.fillStyle="#c72c32";c.beginPath();c.moveTo(fx,fy-h*.18);
+  c.quadraticCurveTo(fx+w*.045,fy-h*.19+wave,fx+w*.09,fy-h*.175);
+  c.lineTo(fx+w*.09,fy-h*.125);c.quadraticCurveTo(fx+w*.044,fy-h*.14+wave,fx,fy-h*.13);c.fill();
+  c.fillStyle="#f7d44d";saoVang1972(c,fx+w*.047,fy-h*.154,w*.0065);
+  c.font=`700 ${Math.max(9,Math.min(14,w*.023))}px Tahoma, sans-serif`;
+  c.textAlign="right";c.fillStyle="rgba(255,228,179,.46)";
+  c.fillText("HÀ NỘI • 12/1972",x+w*.97,y+h*.775);
+  c.restore();
+}
+function veTenLua1972(c,x,y,s,hang,M,nhay,tick){
+  const z=Math.max(.48,Math.min(2.45,s*[1.2,1.46,1.72][hang]));
+  const now=performance.now()*.001,rank=hang+1;
+  c.save();c.translate(x,y);c.scale(z,z);
+  const ground=c.createRadialGradient(0,19,2,0,19,43);
+  ground.addColorStop(0,"rgba(255,193,100,.22)");ground.addColorStop(1,"rgba(255,193,100,0)");
+  c.fillStyle=ground;c.beginPath();c.ellipse(0,19,43,22,0,0,6.283);c.fill();
+  // Bánh xe, thân xe và bệ phóng phòng không.
+  c.fillStyle="#151b21";c.beginPath();c.roundRect(-29,13,58,13,6);c.fill();
+  for(const side of [-1,1]) for(let i=0;i<3;i++){
+    const px=side*(7+i*8);c.fillStyle="#596f61";c.beginPath();c.arc(px,20,4.3,0,6.283);c.fill();
+    c.fillStyle="#1f2e2a";c.beginPath();c.arc(px,20,2,0,6.283);c.fill();
+  }
+  const hull=c.createLinearGradient(-28,0,28,13);
+  hull.addColorStop(0,"#263f37");hull.addColorStop(.5,"#6c8064");hull.addColorStop(1,"#263b35");
+  c.fillStyle=hull;c.strokeStyle="#a4a88c";c.lineWidth=1.1;
+  c.beginPath();c.moveTo(-27,12);c.lineTo(-19,2);c.lineTo(17,2);c.lineTo(29,12);c.closePath();c.fill();c.stroke();
+  c.fillStyle="#46594a";c.fillRect(-10,-4,20,7);
+  // Tên lửa nghiêng lên trời; cấp cao có hai hoặc ba ống phóng.
+  const slots=rank===1?[0]:rank===2?[-8,8]:[-13,0,13];
+  for(const dx of slots){
+    c.save();c.translate(dx,-4);c.rotate(-.13+Math.sin(now*1.7+dx)*.015);
+    c.fillStyle="#2b4138";c.fillRect(-3,-29,6,26);
+    const body=c.createLinearGradient(-4,0,4,0);
+    body.addColorStop(0,"#87927f");body.addColorStop(.4,"#e2dfbc");body.addColorStop(1,"#556c60");
+    c.fillStyle=body;c.beginPath();c.moveTo(-3,-25);c.lineTo(0,-37);
+    c.lineTo(3,-25);c.lineTo(3,-8);c.lineTo(-3,-8);c.closePath();c.fill();
+    c.fillStyle="#b64035";c.fillRect(-3,-19,6,2.6);
+    c.fillStyle="#657a67";c.beginPath();c.moveTo(-3,-10);c.lineTo(-8,-4);
+    c.lineTo(-3,-5);c.lineTo(3,-5);c.lineTo(8,-4);c.lineTo(3,-10);c.fill();
+    c.restore();
+  }
+  // Ăng-ten rađa xuất hiện cùng cấp nâng cấp.
+  if(hang>0){c.strokeStyle="#c9d7c1";c.lineWidth=1.5;c.beginPath();
+    c.moveTo(20,3);c.lineTo(20,-18);c.stroke();c.beginPath();
+    c.ellipse(20,-19,8,3.4,-.25,0,6.283);c.stroke();
+    c.strokeStyle="rgba(137,235,208,.34)";c.beginPath();
+    c.arc(20,-19,15+Math.sin(now*2)*2,-1.5,-.1);c.stroke();}
+  // Huy hiệu nhỏ trên thân xe.
+  c.fillStyle="#d43d36";c.beginPath();c.arc(-16,7,4,0,6.283);c.fill();
+  c.fillStyle="#f7d44d";saoVang1972(c,-16,7,2.2);
+  if(nhay){c.strokeStyle="rgba(243,234,158,.85)";c.shadowColor="#ffd16f";c.shadowBlur=12;
+    c.lineWidth=1.8;c.beginPath();c.ellipse(0,-5,38,43,0,0,6.283);c.stroke();}
+  c.restore();
+}
+function veMayBay1972(c,x,y,r,type,dx,tick){
+  const heavy=type===1, swept=type===2, z=r/(heavy?30:25);
+  c.save();c.translate(x,y);c.rotate((dx||0)*.075+Math.sin(tick*.045+x)*.035);c.scale(z,z);
+  if(heavy){
+    c.fillStyle="rgba(194,204,218,.12)";c.beginPath();c.ellipse(0,-5,41,15,0,0,6.283);c.fill();
+    c.fillStyle="#131c2b";c.beginPath();c.moveTo(0,34);c.lineTo(5,15);
+    c.lineTo(48,5);c.lineTo(47,-4);c.lineTo(5,-9);c.lineTo(3,-25);
+    c.lineTo(13,-31);c.lineTo(12,-35);c.lineTo(0,-31);c.lineTo(-12,-35);
+    c.lineTo(-13,-31);c.lineTo(-3,-25);c.lineTo(-5,-9);c.lineTo(-47,-4);
+    c.lineTo(-48,5);c.lineTo(-5,15);c.closePath();c.fill();
+    const wing=c.createLinearGradient(-42,-9,42,16);
+    wing.addColorStop(0,"#536071");wing.addColorStop(.45,"#9fa9a8");wing.addColorStop(1,"#3d495a");
+    c.fillStyle=wing;c.beginPath();c.moveTo(0,29);c.lineTo(5,11);
+    c.lineTo(44,2);c.lineTo(42,-3);c.lineTo(5,-5);c.lineTo(3,-24);
+    c.lineTo(-3,-24);c.lineTo(-5,-5);c.lineTo(-42,-3);c.lineTo(-44,2);
+    c.lineTo(-5,11);c.closePath();c.fill();
+    c.fillStyle="#283849";for(const side of [-1,1]) for(const e of [14,27]){
+      c.beginPath();c.ellipse(side*e,5,3.4,7,0,0,6.283);c.fill();}
+    c.fillStyle="#a9b8c3";c.beginPath();c.ellipse(0,5,3.7,24,0,0,6.283);c.fill();
+    c.fillStyle="#445566";c.fillRect(-5,-26,10,3);
+  }else{
+    const wing=swept?28:24;
+    c.fillStyle="#152131";c.beginPath();c.moveTo(0,30);
+    c.lineTo(7,5);c.lineTo(wing,0);c.lineTo(wing-4,-10);
+    c.lineTo(6,-7);c.lineTo(4,-25);c.lineTo(-4,-25);
+    c.lineTo(-6,-7);c.lineTo(-wing+4,-10);c.lineTo(-wing,0);
+    c.lineTo(-7,5);c.closePath();c.fill();
+    const metallic=c.createLinearGradient(-25,-5,25,12);
+    metallic.addColorStop(0,swept?"#54677a":"#66727e");
+    metallic.addColorStop(.5,"#b5bdb9");metallic.addColorStop(1,"#495667");
+    c.fillStyle=metallic;c.beginPath();c.moveTo(0,27);c.lineTo(6,3);
+    c.lineTo(wing-2,-1);c.lineTo(wing-5,-6);c.lineTo(5,-4);
+    c.lineTo(2,-21);c.lineTo(-2,-21);c.lineTo(-5,-4);
+    c.lineTo(-wing+5,-6);c.lineTo(-wing+2,-1);
+    c.lineTo(-6,3);c.closePath();c.fill();
+    c.fillStyle="#b7d8df";c.beginPath();c.ellipse(0,11,3,6,0,0,6.283);c.fill();
+    c.fillStyle="#e5a881";for(const side of [-1,1]){
+      c.beginPath();c.arc(side*(wing-7),-4,1.7,0,6.283);c.fill();}
+  }
+  c.restore();
+}
+function veMucTieu1972(c,x,y,r,d,tick){
+  const type=d.hinh%4;
+  if(type===0){
+    // Cụm nhiễu: mảng sáng có viền gợn, khác hẳn bóng máy bay.
+    c.save();c.translate(x,y);c.rotate(tick*.014*(d.hinh%2?1:-1));
+    const g=c.createRadialGradient(-r*.2,-r*.2,0,0,0,r);
+    g.addColorStop(0,"#fff9ce");g.addColorStop(.25,"#e2c3a2");
+    g.addColorStop(.65,"#78919b");g.addColorStop(1,"#364d60");
+    c.fillStyle=g;c.shadowColor="#d7dcbd";c.shadowBlur=r*.4;
+    c.beginPath();for(let i=0;i<9;i++){const a=i*6.283/9,rad=r*(.67+.22*bamSo(d.hinh+i*13));
+      i?c.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):c.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}
+    c.closePath();c.fill();c.restore();
+  }else veMayBay1972(c,x,y,r,type===2?2:0,d.vx,tick);
+}
+
+/* ================== CHỦ ĐỀ ĐIỆN BIÊN PHỦ 1954 – pháo binh đánh cứ điểm ==================
+   Lòng chảo Mường Thanh nhìn từ trận địa pháo trên đồi. Mục tiêu: máy bay Pháp, kiện hàng thả dù, các cứ điểm. */
+function saoVang1954(c, x, y, r) { saoVang1972(c, x, y, r); }
+function coQuyetThang(c, x, y, w, h, t) {   // lá cờ đỏ sao vàng bay phấp phới
+  const song = Math.sin(t * .12) * h * .12;
+  c.fillStyle = "#d1262c"; c.beginPath(); c.moveTo(x, y);
+  c.quadraticCurveTo(x + w * .5, y - song, x + w, y + song * .4); c.lineTo(x + w, y + h + song * .4);
+  c.quadraticCurveTo(x + w * .5, y + h - song, x, y + h); c.closePath(); c.fill();
+  c.fillStyle = "#ffd43b"; saoVang1972(c, x + w * .5, y + h * .5, h * .32);
+}
+function veNen1954(c, x, y, w, h, t, M) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  const now = performance.now() * .001;
+  // bầu trời Tây Bắc mùa xuân 1954: sương khói, nắng chiều
+  const sky = c.createLinearGradient(x, y, x, y + h);
+  sky.addColorStop(0, "#5b6f86"); sky.addColorStop(.35, "#9aa79f"); sky.addColorStop(.62, "#d8c79c"); sky.addColorStop(1, "#8b7b55");
+  c.fillStyle = sky; c.fillRect(x, y, w, h);
+  const sun = c.createRadialGradient(x + w * .78, y + h * .3, 0, x + w * .78, y + h * .3, w * .35);
+  sun.addColorStop(0, "rgba(255,226,160,.55)"); sun.addColorStop(1, "rgba(255,226,160,0)"); c.fillStyle = sun; c.fillRect(x, y, w, h);
+  // dãy núi bao quanh lòng chảo (3 lớp, xa → gần)
+  const nui = [["#6d7f8c", .30, .16], ["#4f6b58", .42, .2], ["#365444", .56, .22]];
+  nui.forEach(([mau, day, cao], l) => {
+    c.fillStyle = mau; c.beginPath(); c.moveTo(x, y + h);
+    for (let i = 0; i <= 24; i++) { const px = x + w * i / 24, py = y + h * day - h * cao * (.35 + .65 * bamSo(i * 13 + l * 97)) * (.6 + .4 * Math.sin(i * .9 + l)); c.lineTo(px, py); }
+    c.lineTo(x + w, y + h); c.closePath(); c.fill();
+  });
+  // lòng chảo Mường Thanh: ruộng, sông Nậm Rốm, sân bay
+  const day = y + h * .56;
+  const dong = c.createLinearGradient(x, day, x, y + h); dong.addColorStop(0, "#9a9a62"); dong.addColorStop(1, "#6f7a45");
+  c.fillStyle = dong; c.fillRect(x, day, w, h - (day - y));
+  c.strokeStyle = "rgba(120,170,190,.75)"; c.lineWidth = Math.max(2, w * .008); c.beginPath();
+  for (let i = 0; i <= 20; i++) { const py = day + (y + h - day) * i / 20, px = x + w * (.36 + .07 * Math.sin(i * .7)); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+  c.fillStyle = "rgba(90,84,70,.55)"; c.save(); c.translate(x + w * .58, day + (y + h - day) * .3); c.rotate(-.08); c.fillRect(-w * .16, -h * .012, w * .32, h * .024); c.restore();
+  // hố bom, khói lửa trên các cứ điểm xa
+  for (let i = 0; i < 7; i++) { const px = x + w * bamSo(i * 31 + 7), py = day + (y + h - day) * (.15 + .7 * bamSo(i * 17 + 3)); c.fillStyle = "rgba(60,50,35,.35)"; c.beginPath(); c.ellipse(px, py, w * .012, h * .006, 0, 0, 6.283); c.fill(); }
+  for (let i = 0; i < 4; i++) {
+    const px = x + w * (.15 + .23 * i + .05 * bamSo(i)), py = day + h * .02, pha = (now * .18 + i * .27) % 1;
+    for (let k = 0; k < 4; k++) { const q = (pha + k * .25) % 1, rr = w * (.012 + q * .05); c.fillStyle = `rgba(70,66,60,${(.18 * (1 - q)).toFixed(3)})`; c.beginPath(); c.arc(px + q * w * .03, py - q * h * .22, rr, 0, 6.283); c.fill(); }
+    if (bamSo(Math.floor(now * 2) * 7 + i) > .8) { c.fillStyle = "rgba(255,190,90,.8)"; c.beginPath(); c.arc(px, py, w * .008, 0, 6.283); c.fill(); }
+  }
+  // giao thông hào zíc zắc tiến vào lòng chảo
+  c.strokeStyle = "rgba(92,64,38,.75)"; c.lineWidth = Math.max(2, w * .006); c.beginPath();
+  for (let i = 0; i <= 10; i++) { const px = x + w * (.08 + i * .035) + (i % 2 ? w * .03 : 0), py = y + h - (y + h - day) * i / 10; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+  // ngọn cờ trên đồi bên trái
+  const fx = x + w * .07, fy = y + h * .36;
+  c.strokeStyle = "#5d4a2c"; c.lineWidth = Math.max(1.3, w * .003); c.beginPath(); c.moveTo(fx, fy + h * .14); c.lineTo(fx, fy); c.stroke();
+  coQuyetThang(c, fx, fy, w * .07, h * .05, now * 10);
+  c.font = `700 ${Math.max(9, Math.min(14, w * .023))}px Tahoma, sans-serif`; c.textAlign = "right"; c.fillStyle = "rgba(60,45,20,.55)";
+  c.fillText("ĐIỆN BIÊN PHỦ • 1954", x + w * .97, y + h * .96);
+  c.restore();
+}
+// trận địa pháo: ụ đất, bao cát, khẩu lựu pháo ngụy trang lá; cấp cao có 2–3 khẩu
+function vePhao1954(c, x, y, s, hang, M, nhay, tick) {
+  const z = Math.max(.48, Math.min(2.45, s * [1.2, 1.46, 1.72][hang]));
+  c.save(); c.translate(x, y); c.scale(z, z);
+  c.fillStyle = "rgba(60,45,25,.35)"; c.beginPath(); c.ellipse(0, 18, 44, 14, 0, 0, 6.283); c.fill();
+  // vòng bao cát
+  for (let i = -4; i <= 4; i++) { c.fillStyle = i % 2 ? "#b49a64" : "#a08654"; c.beginPath(); c.ellipse(i * 9, 17 + Math.abs(i) * -1.2, 6.5, 4.5, 0, 0, 6.283); c.fill(); }
+  const nong = hang === 0 ? [0] : hang === 1 ? [-11, 11] : [-17, 0, 17], ban = tick % 13 < 3;
+  for (const dx of nong) {
+    c.save(); c.translate(dx, 4);
+    c.fillStyle = "#3b2b1a"; for (const b of [-1, 1]) { c.beginPath(); c.arc(b * 8, 8, 5, 0, 6.283); c.fill(); c.fillStyle = "#6b5a3e"; c.beginPath(); c.arc(b * 8, 8, 2, 0, 6.283); c.fill(); c.fillStyle = "#3b2b1a"; }
+    c.fillStyle = "#4e5f3a"; c.beginPath(); c.moveTo(-10, 6); c.lineTo(-8, -4); c.lineTo(8, -4); c.lineTo(10, 6); c.closePath(); c.fill();   // tấm chắn
+    c.fillStyle = "#3f4a2d"; c.fillRect(-2.6, -30, 5.2, 28);   // nòng pháo hướng lên
+    c.fillStyle = "#2c3420"; c.fillRect(-3.4, -32, 6.8, 4);
+    c.fillStyle = "#5f8d3e"; for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(-8 + k * 4, -5 + (k % 2) * 2, 3.2, 2, k, 0, 6.283); c.fill(); }   // lá ngụy trang
+    if (ban) { const g = c.createRadialGradient(0, -34, 0, 0, -34, 10); g.addColorStop(0, "rgba(255,240,180,.95)"); g.addColorStop(1, "rgba(255,140,40,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, -34, 10, 0, 6.283); c.fill(); }
+    c.restore();
+  }
+  // dải màu của bạn chơi (để phân biệt trận địa)
+  c.fillStyle = M.chinh; c.beginPath(); c.roundRect ? c.roundRect(-14, 21, 28, 5, 2) : c.rect(-14, 21, 28, 5); c.fill();
+  if (nhay) { c.strokeStyle = "rgba(255,232,163,.85)"; c.shadowColor = "#ffd16f"; c.shadowBlur = 12; c.lineWidth = 1.8; c.beginPath(); c.ellipse(0, -2, 40, 38, 0, 0, 6.283); c.stroke(); }
+  c.restore();
+}
+// máy bay cánh quạt của Pháp: 0 tiêm kích Bearcat, 1 vận tải C-47 Dakota, 2 ném bom B-26
+function veMayBay1954(c, x, y, r, loai, dx, tick) {
+  const z = r / (loai === 1 ? 32 : 25);
+  c.save(); c.translate(x, y); c.rotate((dx || 0) * .07); c.scale(z, z);
+  const than = loai === 1 ? "#7d8471" : loai === 2 ? "#5c6470" : "#8a9099", toi = "#3c4148";
+  const sai = loai === 1 ? 46 : loai === 2 ? 34 : 26, dai = loai === 1 ? 30 : 26;
+  c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(6, 10, sai, 8, 0, 0, 6.283); c.fill();
+  c.fillStyle = than; c.beginPath(); c.moveTo(-sai, -2); c.lineTo(sai, -2); c.lineTo(sai - 4, 6); c.lineTo(-sai + 4, 6); c.closePath(); c.fill();   // cánh thẳng
+  c.fillStyle = toi; c.beginPath(); c.moveTo(-12, -dai + 4); c.lineTo(12, -dai + 4); c.lineTo(9, -dai + 10); c.lineTo(-9, -dai + 10); c.closePath(); c.fill();   // đuôi
+  c.fillStyle = than; c.beginPath(); c.ellipse(0, 0, loai === 1 ? 6 : 5, dai, 0, 0, 6.283); c.fill();   // thân
+  c.fillStyle = "#b9d6e0"; c.beginPath(); c.ellipse(0, dai * .42, 2.6, 4.5, 0, 0, 6.283); c.fill();   // buồng lái (mũi hướng xuống)
+  const quat = loai === 0 ? [0] : [-sai * .42, sai * .42];
+  for (const qx of quat) {
+    const qy = loai === 0 ? dai + 1 : 8;
+    if (loai !== 0) { c.fillStyle = toi; c.beginPath(); c.ellipse(qx, 4, 3.6, 7, 0, 0, 6.283); c.fill(); }
+    c.fillStyle = "rgba(220,220,220,.35)"; c.beginPath(); c.ellipse(qx, qy, 9, 2 + Math.abs(Math.sin(tick * .9)) * 1.5, 0, 0, 6.283); c.fill();
+  }
+  for (const b of [-1, 1]) {   // phù hiệu tròn xanh – trắng – đỏ trên cánh
+    const cx = b * sai * .7; c.fillStyle = "#1c3f94"; c.beginPath(); c.arc(cx, 2, 4.2, 0, 6.283); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(cx, 2, 2.8, 0, 6.283); c.fill(); c.fillStyle = "#d1262c"; c.beginPath(); c.arc(cx, 2, 1.4, 0, 6.283); c.fill();
+  }
+  c.restore();
+}
+function veDu1954(c, x, y, r, d, tick) {   // kiện hàng tiếp tế thả dù
+  const lac = Math.sin(tick * .05 + d.hinh) * .12;
+  c.save(); c.translate(x, y); c.rotate(lac);
+  const R = r * 1.05;
+  const g = c.createLinearGradient(0, -R * 1.2, 0, -R * .3); g.addColorStop(0, "#f1f3e6"); g.addColorStop(1, "#c9cdb7");
+  c.fillStyle = g; c.beginPath(); c.arc(0, -R * .45, R * .95, Math.PI, 0); c.quadraticCurveTo(R * .5, -R * .3, 0, -R * .45); c.quadraticCurveTo(-R * .5, -R * .3, -R * .95, -R * .45); c.fill();
+  c.strokeStyle = "rgba(90,90,80,.7)"; c.lineWidth = Math.max(1, r * .04);
+  for (const b of [-.9, -.3, .3, .9]) { c.beginPath(); c.moveTo(b * R, -R * .45); c.lineTo(0, R * .35); c.stroke(); }
+  c.fillStyle = "#7a5a33"; c.fillRect(-R * .32, R * .3, R * .64, R * .5); c.strokeStyle = "#4b361e"; c.strokeRect(-R * .32, R * .3, R * .64, R * .5);
+  c.restore();
+}
+function veMucTieu1954(c, x, y, r, d, tick) { if (d.hinh % 3 === 0) veDu1954(c, x, y, r, d, tick); else veMayBay1954(c, x, y, r, 0, d.vx, tick); }
+// cứ điểm của địch: đồi, lô cốt bê tông, bao cát, hàng rào dây thép gai
+function veCuDiem1954(c, x, y, r, d, tick) {
+  c.save(); c.translate(x, y);
+  const R = r * 1.25;
+  const g = c.createLinearGradient(0, -R, 0, R * .8); g.addColorStop(0, "#8b8a55"); g.addColorStop(1, "#5d5230");
+  c.fillStyle = g; c.beginPath(); c.ellipse(0, R * .25, R * 1.5, R * .78, 0, Math.PI, 0); c.lineTo(R * 1.5, R * .55); c.lineTo(-R * 1.5, R * .55); c.closePath(); c.fill();
+  for (let i = 0; i < 9; i++) { const a = Math.PI + i * Math.PI / 8; c.fillStyle = i % 2 ? "#b49a64" : "#9b8250"; c.beginPath(); c.ellipse(Math.cos(a) * R * .95, R * .2 + Math.sin(a) * R * .45, R * .14, R * .08, a, 0, 6.283); c.fill(); }
+  c.fillStyle = "#7d7d78"; c.fillRect(-R * .45, -R * .32, R * .9, R * .45); c.fillStyle = "#5a5a55"; c.fillRect(-R * .5, -R * .38, R * 1, R * .1);
+  c.fillStyle = "#1d1d1b"; c.fillRect(-R * .3, -R * .14, R * .6, R * .08);   // lỗ châu mai
+  c.strokeStyle = "rgba(40,35,30,.85)"; c.lineWidth = Math.max(1, r * .03); c.beginPath();
+  for (let i = 0; i <= 16; i++) { const px = -R * 1.4 + i * R * .175, py = R * .5 + (i % 2 ? -R * .07 : R * .02); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+  // cờ ba màu của quân Pháp trên lô cốt
+  c.strokeStyle = "#3a3a36"; c.lineWidth = Math.max(1, r * .035); c.beginPath(); c.moveTo(R * .3, -R * .38); c.lineTo(R * .3, -R * 1.05); c.stroke();
+  const fw = R * .42, fh = R * .27, fy = -R * 1.05; [["#1c3f94", 0], ["#f4f4f0", 1], ["#d1262c", 2]].forEach(([m, i]) => { c.fillStyle = m; c.fillRect(R * .3 + i * fw / 3, fy, fw / 3 + .5, fh); });
+  if ((tick + d.so * 17) % 100 < 8) { c.fillStyle = "rgba(255,210,120,.9)"; c.beginPath(); c.arc(0, -R * .1, R * .12, 0, 6.283); c.fill(); }
+  c.font = `800 ${Math.max(11, r * .5)}px 'Baloo 2', Tahoma, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+  chuVien(c, d.ten, 0, R * .82, "#fff3bf", "rgba(0,0,0,.75)", 3);
+  c.restore();
+}
+function veDan1954(c, x, y, r, b, tick) {   // đạn pháo của địch bắn lên trận địa
+  c.save(); c.translate(x, y);
+  const g = c.createLinearGradient(0, -r * 2.6, 0, 0); g.addColorStop(0, "rgba(255,170,80,0)"); g.addColorStop(1, "rgba(255,170,80,.6)");
+  c.fillStyle = g; c.fillRect(-r * .25, -r * 2.6, r * .5, r * 2.6);
+  c.fillStyle = "#2f2f2c"; c.beginPath(); c.ellipse(0, 0, r * .38, r * .62, 0, 0, 6.283); c.fill();
+  c.fillStyle = "#c9a227"; c.fillRect(-r * .38, -r * .1, r * .76, r * .16);
+  c.restore();
+}
+
+/* Bệ pháo 1954 vẽ lại bằng vector Canvas 2D; chỉ đổi hình, không đổi hitbox. */
+vePhao1954=function(c,x,y,s,hang,M,nhay,tick){
+  const z=Math.max(.48,Math.min(2.45,s*[1.2,1.46,1.72][hang]));
+  c.save();c.translate(x,y);c.scale(z,z);
+  const earth=c.createRadialGradient(0,13,2,0,13,58);
+  earth.addColorStop(0,"rgba(45,38,24,.65)");earth.addColorStop(.65,"rgba(58,49,29,.26)");
+  earth.addColorStop(1,"rgba(58,49,29,0)");
+  c.fillStyle=earth;c.beginPath();c.ellipse(0,13,58,29,0,0,6.283);c.fill();
+  // Công sự lõm xuống đất và vòng bao cát phía sau pháo.
+  c.fillStyle="#554b30";c.beginPath();c.ellipse(0,17,43,13,0,0,6.283);c.fill();
+  c.strokeStyle="#aa915a";c.lineWidth=2.2;c.beginPath();
+  c.ellipse(0,16,41,12,0,Math.PI*.12,Math.PI*.88);c.stroke();
+  for(let i=-5;i<=5;i++){
+    const px=i*8.4,py=7+Math.abs(i)*.8;
+    const bg=c.createLinearGradient(px,py-5,px,py+5);
+    bg.addColorStop(0,i%2?"#d0b988":"#c1a975");
+    bg.addColorStop(1,i%2?"#89754c":"#806c45");
+    c.fillStyle=bg;c.strokeStyle="rgba(62,49,31,.45)";c.lineWidth=.7;
+    c.beginPath();c.ellipse(px,py,5.2,3.6,i*.04,0,6.283);c.fill();c.stroke();
+    c.strokeStyle="rgba(246,222,171,.35)";c.lineWidth=.7;
+    c.beginPath();c.moveTo(px-2.5,py-.7);c.lineTo(px+2.6,py-1);c.stroke();
+  }
+  const stations=hang===0?[0]:hang===1?[-15,15]:[-22,0,22];
+  for(const dx of stations){
+    c.save();c.translate(dx,0);const f=stations.length>1?.83:1;c.scale(f,f);
+    // Càng pháo, trục nâng và hai bánh có vành thép, nan hoa.
+    c.strokeStyle="#2e3428";c.lineWidth=5;c.lineCap="round";
+    c.beginPath();c.moveTo(0,3);c.lineTo(-13,22);c.moveTo(0,3);c.lineTo(13,22);c.stroke();
+    for(const side of [-1,1]){
+      const wx=side*11.3,wy=9;
+      c.fillStyle="#242a25";c.beginPath();c.arc(wx,wy,7.8,0,6.283);c.fill();
+      c.strokeStyle="#8c9a86";c.lineWidth=1.5;c.beginPath();c.arc(wx,wy,5.3,0,6.283);c.stroke();
+      c.strokeStyle="#bac2aa";c.lineWidth=.8;
+      for(let k=0;k<6;k++){const a=k*Math.PI/3;c.beginPath();c.moveTo(wx,wy);
+        c.lineTo(wx+Math.cos(a)*4.6,wy+Math.sin(a)*4.6);c.stroke();}
+      c.fillStyle="#52654e";c.beginPath();c.arc(wx,wy,2.2,0,6.283);c.fill();
+    }
+    // Bệ xoay và lá chắn vát cạnh; mảng sáng giúp nhìn rõ ở kích thước nhỏ.
+    c.fillStyle="#2d3c32";c.beginPath();c.ellipse(0,5,8.6,4.8,0,0,6.283);c.fill();
+    const shield=c.createLinearGradient(-12,-12,12,10);
+    shield.addColorStop(0,"#8c9c6a");shield.addColorStop(.45,"#536b4d");
+    shield.addColorStop(1,"#273c35");c.fillStyle=shield;
+    c.strokeStyle="#aab391";c.lineWidth=1.1;
+    c.beginPath();c.moveTo(-12,6);c.lineTo(-11,-9);c.lineTo(-5,-13);
+    c.lineTo(5,-13);c.lineTo(11,-9);c.lineTo(12,6);
+    c.lineTo(4,9);c.lineTo(-4,9);c.closePath();c.fill();c.stroke();
+    c.fillStyle="rgba(201,215,168,.35)";c.beginPath();c.moveTo(-10,-8);
+    c.lineTo(-5,-11);c.lineTo(4,-11);c.lineTo(-4,-3);c.closePath();c.fill();
+    c.fillStyle="#202d28";c.fillRect(-3,-5,6,8);
+    // Nòng pháo có chiều dày, đầu hãm lùi và miệng nòng.
+    c.fillStyle="#23332f";c.beginPath();c.moveTo(-4,-7);c.lineTo(-3.2,-36);
+    c.lineTo(3.2,-36);c.lineTo(4,-7);c.closePath();c.fill();
+    const barrel=c.createLinearGradient(-3.2,0,3.2,0);
+    barrel.addColorStop(0,"#506758");barrel.addColorStop(.35,"#b5bd98");
+    barrel.addColorStop(1,"#344b40");c.fillStyle=barrel;
+    c.beginPath();c.moveTo(-2.7,-8);c.lineTo(-2.8,-39);
+    c.lineTo(2.8,-39);c.lineTo(2.7,-8);c.closePath();c.fill();
+    c.fillStyle="#2e3d34";c.fillRect(-4,-41,8,3.4);
+    c.fillStyle="#101a19";c.fillRect(-2,-41,4,1.4);
+    c.fillStyle="#c5cfb1";c.fillRect(-2.6,-33,1.1,12);
+    c.fillStyle=M.chinh;c.fillRect(-9,1,18,2.5);
+    c.fillStyle="#f6d36c";saoVang1972(c,0,1,1.7);
+    // Tán lá ngụy trang quấn quanh tấm chắn, không che khẩu pháo.
+    for(const k of [-1,1]){
+      c.fillStyle=k<0?"#3c653d":"#78914e";
+      c.beginPath();c.ellipse(k*9,-11,5,2.1,k*.52,0,6.283);c.fill();
+      c.beginPath();c.ellipse(k*12,-7,3.3,1.7,k*.35,0,6.283);c.fill();
+    }
+    if(tick%13<2){
+      const flash=c.createRadialGradient(0,-43,0,0,-43,15);
+      flash.addColorStop(0,"rgba(255,255,234,.96)");
+      flash.addColorStop(.36,"rgba(255,208,105,.69)");
+      flash.addColorStop(1,"rgba(255,123,41,0)");
+      c.fillStyle=flash;c.beginPath();c.arc(0,-43,15,0,6.283);c.fill();
+    }
+    c.restore();
+  }
+  // Thùng đạn và khói đầu nòng: chi tiết nhỏ nhưng thấy rõ khi phóng lớn.
+  c.fillStyle="#5c5638";c.fillRect(-35,14,14,7);
+  c.strokeStyle="#bda66f";c.lineWidth=1;c.strokeRect(-35,14,14,7);
+  c.fillStyle="#bba96e";c.fillRect(-32,14,2,7);
+  if(nhay){c.strokeStyle="rgba(255,236,166,.83)";c.shadowColor="#f5cf6e";
+    c.shadowBlur=12;c.lineWidth=2;c.beginPath();c.ellipse(0,-6,44,43,0,0,6.283);c.stroke();}
+  c.restore();
+};
+
+const VE_VUTRU = { nen: veNenVuTru, tau: veTau, tt: veTinhThach, quai: veQuaiMoi, tauDich: veTauDich };
+veNenVuTru = (c, x, y, w, h, t, M) => (CHU_DE === "hn1972" ? veBauTroi1972 : CHU_DE === "dbp1954" ? veNen1954 : VE_VUTRU.nen)(c, x, y, w, h, t, M);
+veTau = (c, x, y, s, hang, M, nhay, tick) => (CHU_DE === "hn1972" ? veTenLua1972 : CHU_DE === "dbp1954" ? vePhao1954 : VE_VUTRU.tau)(c, x, y, s, hang, M, nhay, tick);
+veTinhThach = (c, x, y, r, d, tick) => (CHU_DE === "hn1972" ? veMucTieu1972 : CHU_DE === "dbp1954" ? veMucTieu1954 : VE_VUTRU.tt)(c, x, y, r, d, tick);
+veQuaiMoi = (c, x, y, r, d, tick) => CHU_DE === "hn1972" ? veMayBay1972(c, x, y, r, 1, d.vx, tick) : CHU_DE === "dbp1954" ? veMayBay1954(c, x, y, r, 1, d.vx, tick) : VE_VUTRU.quai(c, x, y, r, d, tick);
+veTauDich = (c, x, y, r, d, tick) => CHU_DE === "hn1972" ? veMayBay1972(c, x, y, r, 2, d.vx, tick) : CHU_DE === "dbp1954" ? veMayBay1954(c, x, y, r, 2, d.vx, tick) : VE_VUTRU.tauDich(c, x, y, r, d, tick);
+
+/* Minh họa vector cho riêng chế độ bắn máy bay. */
+const veMayBay1972Goc = veMayBay1972;
+veMayBay1972 = function(c,x,y,r,type,dx,tick){
+  c.save();
+  const g=c.createLinearGradient(x-dx*15,y-24,x,y+12);
+  g.addColorStop(0,"rgba(205,222,222,0)");
+  g.addColorStop(1,"rgba(205,222,222,.13)");
+  c.strokeStyle=g;c.lineWidth=Math.max(1,r*.055);c.lineCap="round";
+  c.beginPath();c.moveTo(x-dx*21,y-23);c.lineTo(x-dx*6,y-9);c.stroke();
+  c.restore();
+  veMayBay1972Goc(c,x,y,r,type,dx,tick);
+};
+
+function veB52BayNgang(c,x,y,r,d,tick){
+  const z=Math.max(.43,r/43),dir=d.vx>=0?1:-1,now=performance.now()*.001;
+  c.save();c.translate(x,y);c.scale(dir*z,z);
+  // Hai luồng khói mảnh kéo theo cánh, tạo cảm giác chuyển động ngang.
+  for(const h of [-8,8]){
+    const trail=c.createLinearGradient(-128,0,-34,0);
+    trail.addColorStop(0,"rgba(229,235,229,0)");
+    trail.addColorStop(.65,"rgba(229,235,229,.16)");
+    trail.addColorStop(1,"rgba(229,235,229,.43)");
+    c.strokeStyle=trail;c.lineWidth=1.8;c.beginPath();
+    c.moveTo(-130,h+Math.sin(now*2+h)*2);c.quadraticCurveTo(-75,h,-34,h);c.stroke();
+  }
+  c.shadowColor="rgba(9,17,27,.6)";c.shadowBlur=8;
+  // Cánh xa và đuôi nằm sau thân, mỗi mặt dùng sắc độ riêng.
+  c.fillStyle="#263544";c.beginPath();c.moveTo(-21,-4);c.lineTo(-47,-35);
+  c.lineTo(-27,-36);c.lineTo(13,-7);c.closePath();c.fill();
+  c.fillStyle="#3a4a57";c.beginPath();c.moveTo(-53,-4);c.lineTo(-69,-27);
+  c.lineTo(-56,-27);c.lineTo(-38,-5);c.closePath();c.fill();
+  for(const px of [-13,5,24,38]){
+    const eg=c.createLinearGradient(px,-4,px,13);
+    eg.addColorStop(0,"#1b2834");eg.addColorStop(.38,"#71858b");eg.addColorStop(1,"#1d2c38");
+    c.fillStyle=eg;c.beginPath();c.ellipse(px,7,5.8,8.2,-.3,0,6.283);c.fill();
+    c.fillStyle="#101c29";c.beginPath();c.ellipse(px+1,11,3.4,2.4,0,0,6.283);c.fill();
+  }
+  c.shadowBlur=0;
+  // Cánh gần: mặt trên phản chiếu ánh trăng và đèn pha.
+  const wing=c.createLinearGradient(0,5,0,36);
+  wing.addColorStop(0,"#b7c2bd");wing.addColorStop(.42,"#667a7e");
+  wing.addColorStop(1,"#314856");
+  c.fillStyle=wing;c.strokeStyle="rgba(224,230,215,.45)";c.lineWidth=1.2;
+  c.beginPath();c.moveTo(-11,3);c.lineTo(-32,38);c.lineTo(-12,37);
+  c.lineTo(37,7);c.closePath();c.fill();c.stroke();
+  // Đầu và thân được làm thành một khối dài, vát mũi.
+  const hull=c.createLinearGradient(0,-12,0,12);
+  hull.addColorStop(0,"#d8ddd2");hull.addColorStop(.38,"#899c9a");
+  hull.addColorStop(.68,"#566d78");hull.addColorStop(1,"#253846");
+  c.fillStyle=hull;c.strokeStyle="#233541";c.lineWidth=1;
+  c.beginPath();c.moveTo(-62,-7);c.lineTo(42,-9);
+  c.quadraticCurveTo(62,-7,69,-1);c.quadraticCurveTo(67,6,45,9);
+  c.lineTo(-61,7);c.closePath();c.fill();c.stroke();
+  c.fillStyle="rgba(234,237,222,.63)";c.fillRect(-43,-5,89,1.6);
+  c.fillStyle="#172d3a";
+  for(const px of [53,59,64]){c.beginPath();c.ellipse(px,-3,2.3,1.5,0,0,6.283);c.fill();}
+  c.fillStyle="#263947";c.beginPath();c.moveTo(-58,-2);c.lineTo(-70,-23);
+  c.lineTo(-60,-25);c.lineTo(-40,-2);c.closePath();c.fill();
+  c.fillStyle="rgba(237,199,133,.55)";c.fillRect(-44,5,31,1.5);
+  c.font="bold 9px Tahoma, sans-serif";c.textAlign="center";
+  c.fillStyle="#e8e5d5";c.fillText("B-52",1,2);
+  if(d.hp<d.hpMax){
+    const flicker=.6+.4*Math.sin(now*15+d.id);
+    c.fillStyle=`rgba(255,176,77,${(.23*flicker).toFixed(3)})`;
+    c.beginPath();c.arc(-30,1,7,0,6.283);c.fill();
+  }
+  c.restore();
+}
+function veBom1972(c,x,y,r,b,tick){
+  if (CHU_DE === "dbp1954") return veDan1954(c, x, y, r, b, tick);
+  c.save();c.translate(x,y);c.rotate(Math.sin(tick*.08+b.x*.1)*.1);
+  const z=Math.max(.55,r/10);c.scale(z,z);
+  const smoke=c.createLinearGradient(0,-30,0,-4);
+  smoke.addColorStop(0,"rgba(200,207,202,0)");
+  smoke.addColorStop(1,"rgba(210,216,201,.24)");
+  c.strokeStyle=smoke;c.lineWidth=3;c.beginPath();c.moveTo(0,-30);
+  c.quadraticCurveTo(3,-20,0,-8);c.stroke();
+  c.shadowColor="#ffb769";c.shadowBlur=8;
+  const g=c.createLinearGradient(-6,0,6,0);
+  g.addColorStop(0,"#182a31");g.addColorStop(.4,"#8c9a88");
+  g.addColorStop(1,"#152633");c.fillStyle=g;
+  c.beginPath();c.moveTo(-4,-9);c.lineTo(4,-9);c.lineTo(5,6);
+  c.quadraticCurveTo(4,12,0,14);c.quadraticCurveTo(-4,12,-5,6);c.closePath();c.fill();
+  c.fillStyle="#e3c079";c.fillRect(-4,4,8,2);
+  c.fillStyle="#334a52";c.beginPath();c.moveTo(-4,-7);c.lineTo(-9,-12);
+  c.lineTo(-5,-4);c.lineTo(5,-4);c.lineTo(9,-12);c.lineTo(4,-7);c.fill();
+  c.restore();
+}
+
+/* Tên lửa phòng không vẽ bằng Canvas 2D, không cần tệp ảnh ngoài. */
+function veTenLuaLon(c,x0,y0,s,m,M,tick) {
+  const trail=m.duoi||[];
+  c.save();c.lineCap="round";c.lineJoin="round";
+  if(m.age<24){
+    const px=x0+m.startX*s,py=y0+m.startY*s,fade=1-m.age/24;
+    const flare=c.createRadialGradient(px,py,0,px,py,45*s);
+    flare.addColorStop(0,`rgba(255,252,213,${(.75*fade).toFixed(3)})`);
+    flare.addColorStop(.3,`rgba(255,165,65,${(.28*fade).toFixed(3)})`);
+    flare.addColorStop(1,"rgba(255,100,50,0)");
+    c.fillStyle=flare;c.beginPath();c.arc(px,py,45*s,0,6.283);c.fill();
+    c.strokeStyle=`rgba(255,228,171,${(.5*fade).toFixed(3)})`;
+    c.lineWidth=2*s;c.beginPath();c.arc(px,py,(12+m.age*1.5)*s,0,6.283);c.stroke();
+  }
+  // Khói dày ở gần bệ, mảnh dần ở đầu tên lửa.
+  for(let i=0;i<trail.length-1;i++){
+    const a=trail[i],b=trail[i+1],alpha=.06+.35*i/trail.length;
+    c.strokeStyle=`rgba(220,225,205,${alpha.toFixed(3)})`;
+    c.lineWidth=Math.max(1,7*s*(1-i/trail.length)+2*s);
+    c.beginPath();c.moveTo(x0+a.x*s,y0+a.y*s);
+    c.lineTo(x0+b.x*s,y0+b.y*s);c.stroke();
+  }
+  for(let i=0;i<trail.length;i+=3){
+    const p=trail[i],fade=1-i/trail.length;
+    c.fillStyle=`rgba(225,230,214,${(.12+.16*fade).toFixed(3)})`;
+    c.beginPath();c.arc(x0+p.x*s,y0+p.y*s,(3+3*fade)*s,0,6.283);c.fill();
+  }
+  const x=x0+m.x*s,y=y0+m.y*s;
+  const angle=Math.atan2(m.vy,m.vx)+Math.PI/2;
+  const z=Math.max(.48,s*1.05);
+  c.translate(x,y);c.rotate(angle);c.scale(z,z);
+  const flame=c.createLinearGradient(0,7,0,32);
+  flame.addColorStop(0,"#ffffff");flame.addColorStop(.25,"#fff3b1");
+  flame.addColorStop(.65,"#ff9c3d");flame.addColorStop(1,"rgba(255,80,30,0)");
+  c.fillStyle=flame;c.shadowColor="#ffb36a";c.shadowBlur=18;
+  c.beginPath();c.moveTo(-4,7);c.quadraticCurveTo(0,33+Math.sin(tick*.7)*4,4,7);c.fill();
+  c.shadowBlur=0;
+  c.fillStyle="#435b58";c.beginPath();c.moveTo(-4,4);
+  c.lineTo(-10,13);c.lineTo(-4,10);c.lineTo(4,10);
+  c.lineTo(10,13);c.lineTo(4,4);c.closePath();c.fill();
+  const metal=c.createLinearGradient(-5,0,5,0);
+  metal.addColorStop(0,"#72867a");metal.addColorStop(.4,"#fff5ce");
+  metal.addColorStop(.7,"#d5dfce");metal.addColorStop(1,"#4b635e");
+  c.fillStyle=metal;c.strokeStyle="rgba(32,54,55,.7)";c.lineWidth=1;
+  c.beginPath();c.moveTo(0,-19);c.lineTo(4,-9);c.lineTo(4,9);
+  c.lineTo(-4,9);c.lineTo(-4,-9);c.closePath();c.fill();c.stroke();
+  c.fillStyle="#be3b32";c.fillRect(-4,-5,8,3);
+  c.fillStyle="#fff5d0";c.beginPath();c.moveTo(0,-19);
+  c.lineTo(1.8,-13);c.lineTo(-1.8,-13);c.fill();
+  c.restore();
+}
+
+
+function veDanCau1954(c, b, ox, oy, s) {
+  c.save(); c.shadowBlur = 0; c.lineCap = "round";
+  let u = Math.max(0, b.u - 14), [x, y] = viTriCau(b, u);
+  for (; u < b.u; u += 2) {
+    const [nx, ny] = viTriCau(b, Math.min(b.u, u + 2));
+    const fade = 1 - (b.u - u) / 15;
+    c.strokeStyle = `rgba(255,220,150,${(.7 * fade).toFixed(2)})`;
+    c.lineWidth = Math.max(1.2, 3.2 * s * fade);
+    c.beginPath(); c.moveTo(ox + x * s, oy + y * s);
+    c.lineTo(ox + nx * s, oy + ny * s); c.stroke();
+    x = nx; y = ny;
+  }
+  const bx = ox + b.x * s, by = oy + b.y * s;
+  c.fillStyle = "#3a3226"; c.beginPath();
+  c.arc(bx, by, Math.max(3, (4 + b.dmg * .3) * s), 0, 6.283); c.fill();
+  c.fillStyle = "#ffd43b"; c.beginPath();
+  c.arc(bx - 1, by - 1, Math.max(1, 1.2 * s), 0, 6.283); c.fill();
+  c.restore();
+}
+
 const VFX_DAU = { cv: null, hitTick: -1 };
 function veDua(S, opt) {
   opt = opt || {}; const cv = opt.cv || $("cv-dua"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -2529,21 +3310,25 @@ function veDua(S, opt) {
     const gl = c.createLinearGradient(0, y0, 0, y0 + lh); gl.addColorStop(0, M.nen1); gl.addColorStop(1, M.nen2); c.fillStyle = gl; c.fillRect(X, y0, lw, lh);
     veNenVuTru(c, X, y0, lw, lh, t, M);
     // tinh vân trôi chậm
-    for (let k = 0; k < 2; k++) { const nx = X + lw * (.25 + .5 * bamSo(k + 3)), ny = y0 + ((t * .15 + k * 300) % (lh + 400)) - 200, rr = lw * .55; const gt = c.createRadialGradient(nx, ny, 0, nx, ny, rr); gt.addColorStop(0, M.tinhVan); gt.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gt; c.fillRect(X, y0, lw, lh); }
+    if (CHU_DE === "vutru") for (let k = 0; k < 2; k++) { const nx = X + lw * (.25 + .5 * bamSo(k + 3)), ny = y0 + ((t * .15 + k * 300) % (lh + 400)) - 200, rr = lw * .55; const gt = c.createRadialGradient(nx, ny, 0, nx, ny, rr); gt.addColorStop(0, M.tinhVan); gt.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gt; c.fillRect(X, y0, lw, lh); }
     // sao 3 lớp
-    for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], n = [40, 25, 12][lop]; c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
+    if (CHU_DE !== "dbp1954") for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], n = [40, 25, 12][lop]; c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
       for (let k = 0; k < n; k++) { const sx = X + bamSo(k * 7 + lop * 101) * lw, sy = y0 + ((bamSo(k * 13 + lop * 57) * lh + t * v * s * 2) % lh); const kt = lop === 2 ? 2 : 1; c.fillRect(sx, sy, kt, lop === 2 ? kt * 3 : kt); } }
     // vật cản
     for (const d of L.dich) {
       const dx = X + d.x * s, dy = y0 + d.y * s, r = d.kt * s;
-      if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
+      if (d.cuDiem) veCuDiem1954(c, dx, dy, r, d, t);
+      else if (d.b52Ngang) veB52BayNgang(c,dx,dy,r*1.18,d,t);
+      else if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
       else if (d.quai) veQuaiMoi(c, dx, dy, r * 1.05, d, t);
       else veTinhThach(c, dx, dy, r, d, t);
       if (d.hp < d.hpMax) { const w = Math.max(16, r * 1.8); c.fillStyle = "rgba(0,0,0,.65)"; hcnBo(c, dx - w / 2, dy - r - 9, w, 5, 2); c.fill(); c.fillStyle = d.hp / d.hpMax > .5 ? "#69db7c" : "#ffa94d"; hcnBo(c, dx - w / 2, dy - r - 9, w * d.hp / d.hpMax, 5, 2); c.fill(); }
     }
+    for (const b of L.bom) veBom1972(c,X+b.x*s,y0+b.y*s,9*s,b,t);
+    for(const m of L.tenLua) veTenLuaLon(c,X,y0,s,m,M,t);
     // đạn laser
     c.lineCap = "round"; c.shadowColor = M.dan; c.shadowBlur = 10;
-    for (const b of L.dan) { const bx = X + b.x * s, by = y0 + b.y * s, dai = (10 + b.dmg * 2) * s, rong = Math.max(1.6, (1.2 + b.dmg * .7) * s * 1.4); c.strokeStyle = M.dan; c.lineWidth = rong; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - b.vx * 2 * s, by + dai); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = rong * .4; c.stroke(); }
+    for (const b of L.dan) { if (b.cau) { veDanCau1954(c, b, X, y0, s); continue; } const bx = X + b.x * s, by = y0 + b.y * s, dai = (10 + b.dmg * 2) * s, rong = Math.max(1.6, (1.2 + b.dmg * .7) * s * 1.4); c.strokeStyle = M.dan; c.lineWidth = rong; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - b.vx * 2 * s, by + dai); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = rong * .4; c.stroke(); }
     c.shadowBlur = 0;
     // nổ
     for (const h of L.hieu) {
@@ -2562,7 +3347,8 @@ function veDua(S, opt) {
     c.textAlign = "center"; c.textBaseline = "middle";
     for (const h of L.hieu) {
       const tuoi = (t - h.tick) / 75; c.globalAlpha = Math.max(0, 1 - tuoi * .9);
-      if (h.loai === "len") { c.font = `800 ${Math.max(14, 26 * so)}px ${FONT}`; chuVien(c, `⬆ ĐẠN CẤP ${h.cap}${h.so > 1 ? " ⚡" : ""}`, X + lw / 2, y0 + lh * .62 - tuoi * 40 * s, "#8ff0b8"); if (h.hangMoi) chuVien(c, "🚀 NÂNG CẤP PHI THUYỀN!", X + lw / 2, y0 + lh * .5 - tuoi * 40 * s, "#ffd43b"); }
+      if (h.loai === "len") { c.font = `800 ${Math.max(14, 26 * so)}px ${FONT}`; chuVien(c, `⬆ ${CDT("ĐẠN", "HỎA LỰC", "PHÁO")} CẤP ${h.cap}${h.so > 1 ? " ⚡" : ""}`, X + lw / 2, y0 + lh * .62 - tuoi * 40 * s, "#8ff0b8"); if (h.hangMoi) chuVien(c, CDT("🚀 NÂNG CẤP PHI THUYỀN!", "🛡️ NÂNG CẤP TRẬN ĐỊA!", "💪 KÉO THÊM PHÁO VÀO TRẬN ĐỊA!"), X + lw / 2, y0 + lh * .5 - tuoi * 40 * s, "#ffd43b"); }
+      if (h.loai === "chiem") { const tc = (t - h.tick) / 220; c.globalAlpha = Math.max(0, 1 - tc * tc); c.font = `900 ${Math.max(15, 30 * so)}px ${FONT}`; chuVien(c, h.cuoi ? "🚩 CHIẾN THẮNG ĐIỆN BIÊN PHỦ!" : `🚩 ĐÃ CHIẾM ${h.ten.toUpperCase()}!`, X + lw / 2, y0 + lh * .34, "#ffd43b"); c.font = `800 ${Math.max(12, 18 * so)}px ${FONT}`; chuVien(c, h.cuoi ? "Lá cờ “Quyết chiến Quyết thắng” tung bay trên nóc hầm Đờ Cát (7/5/1954)" : `Đợt tấn công ${h.dot} · +300 điểm`, X + lw / 2, y0 + lh * .34 + 34 * so, "#fff3bf"); }
       if (h.loai === "va") { c.font = `800 ${Math.max(13, 22 * so)}px ${FONT}`; chuVien(c, "💥 −½ cấp", X + lw / 2, y0 + lh * .72 - tuoi * 30 * s, "#ffa8a8"); }
       c.globalAlpha = 1;
     }
@@ -2577,7 +3363,7 @@ function veDua(S, opt) {
     const pw = Math.min(14, (lw * .5) / CAP_TOI_DA - 2), ph = Math.max(4, hb * .22), py = y0 + hb + 2;
     for (let k = 0; k < CAP_TOI_DA; k++) { c.fillStyle = k < L.cap ? (k >= 8 ? "#ffd43b" : k >= 4 ? M.sang : M.chinh) : "rgba(255,255,255,.14)"; hcnBo(c, X + 12 + k * (pw + 2), py, pw, ph, 2); c.fill(); }
     c.textAlign = "right"; c.font = `700 ${fs * .8}px ${FONT}`; c.fillStyle = "rgba(255,255,255,.75)";
-    const cd = capDan(L.cap); c.fillText(`${cd.so} tia · sức ${cd.dmg} · ${["thuyền nhỏ", "thuyền vừa", "thuyền lớn"][hangTau(L.cap)]}`, X + lw - 10, py + ph / 2);
+    const cd = capDan(L.cap); c.fillText(`${cd.so} tia · sức ${cd.dmg} · ${(CHU_DE === "vutru" ? ["thuyền nhỏ", "thuyền vừa", "thuyền lớn"] : CHU_DE === "dbp1954" ? ["1 khẩu pháo", "2 khẩu pháo", "3 khẩu pháo"] : ["trận địa nhỏ", "trận địa vừa", "trận địa mạnh"])[hangTau(L.cap)]}${CHU_DE === "dbp1954" ? ` · 🚩 ${L.cdXong}/${CU_DIEM.length} cứ điểm` : ""}`, X + lw - 10, py + ph / 2);
     // trạng thái lượt chém
     if (n > 1 && !opt.ten && PHONG && PHONG.trangThai === "choi" && PHONG.cau) {
       const tt = PHONG.cau.tt || {}, khoa = tt.khoa && tt.khoa["p" + p], soSai = ((tt.sai && tt.sai["p" + p]) || []).filter((k) => k >= 0).length;
@@ -2688,8 +3474,8 @@ function veDuaChung(S, c, W, H, FONT) {
   const gl = c.createLinearGradient(0, fy, 0, fy + fh); gl.addColorStop(0, "#111845"); gl.addColorStop(1, "#05071a"); c.fillStyle = gl; c.fillRect(fx, fy, fw, fh);
   veNenVuTru(c, fx, fy, fw, fh, t, MAU_DOI[1]);
   // tinh vân nhiều màu (mỗi vùng một màu của đội)
-  S.lan.forEach((_, p) => { const nx = fx + (p + .5) * vung * s, ny = fy + ((t * .12 + p * 230) % (fh + 400)) - 200, rr = Math.max(vung * s * .9, fh * .5); const g = c.createRadialGradient(nx, ny, 0, nx, ny, rr); g.addColorStop(0, MAU_DOI[p].tinhVan); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(fx, fy, fw, fh); });
-  for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], sl = Math.round([40, 25, 12][lop] * FW / 800); c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
+  if (CHU_DE === "vutru") S.lan.forEach((_, p) => { const nx = fx + (p + .5) * vung * s, ny = fy + ((t * .12 + p * 230) % (fh + 400)) - 200, rr = Math.max(vung * s * .9, fh * .5); const g = c.createRadialGradient(nx, ny, 0, nx, ny, rr); g.addColorStop(0, MAU_DOI[p].tinhVan); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(fx, fy, fw, fh); });
+  if (CHU_DE !== "dbp1954") for (let lop = 0; lop < 3; lop++) { const v = [.25, .6, 1.3][lop], sl = Math.round([40, 25, 12][lop] * FW / 800); c.fillStyle = ["rgba(255,255,255,.35)", "rgba(255,255,255,.6)", "rgba(255,255,255,.95)"][lop];
     for (let k = 0; k < sl; k++) { const sx = fx + bamSo(k * 7 + lop * 101) * fw, sy = fy + ((bamSo(k * 13 + lop * 57) * fh + t * v * s * 2) % fh); const kt = lop === 2 ? 2 : 1; c.fillRect(sx, sy, kt, lop === 2 ? kt * 3 : kt); } }
   // vạch chia vùng trời + dải màu dưới chân mỗi phi thuyền
   S.lan.forEach((_, p) => {
@@ -2698,14 +3484,18 @@ function veDuaChung(S, c, W, H, FONT) {
   });
   for (const d of S.dich) {
     const dx = fx + d.x * s, dy = fy + d.y * s, r = d.kt * s;
-    if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
+    if (d.cuDiem) veCuDiem1954(c, dx, dy, r, d, t);
+    else if (d.b52Ngang) veB52BayNgang(c,dx,dy,r*1.18,d,t);
+    else if (d.tauDich) veTauDich(c, dx, dy, r, d, t);
     else if (d.quai) veQuaiMoi(c, dx, dy, r * 1.05, d, t);
     else veTinhThach(c, dx, dy, r, d, t);
     if (d.hp < d.hpMax) { const w = Math.max(16, r * 1.8); c.fillStyle = "rgba(0,0,0,.65)"; hcnBo(c, dx - w / 2, dy - r - 9, w, 5, 2); c.fill(); c.fillStyle = d.hp / d.hpMax > .5 ? "#69db7c" : "#ffa94d"; hcnBo(c, dx - w / 2, dy - r - 9, w * d.hp / d.hpMax, 5, 2); c.fill(); }
   }
+  for(const b of S.bom) veBom1972(c,fx+b.x*s,fy+b.y*s,9*s,b,t);
+  S.lan.forEach((L,p)=>{for(const m of L.tenLua) veTenLuaLon(c,fx,fy,s,m,MAU_DOI[p],t);});
   c.lineCap = "round";
   S.lan.forEach((L, p) => { const M = MAU_DOI[p]; c.shadowColor = M.dan; c.shadowBlur = 10;
-    for (const b of L.dan) { const bx = fx + b.x * s, by = fy + b.y * s, dai = (10 + b.dmg * 2) * s, rong = Math.max(1.6, (1.2 + b.dmg * .7) * s * 1.4); c.strokeStyle = M.chinh; c.lineWidth = rong; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - b.vx * 2 * s, by + dai); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = rong * .4; c.stroke(); } });
+    for (const b of L.dan) { if (b.cau) { veDanCau1954(c, b, fx, fy, s); continue; } const bx = fx + b.x * s, by = fy + b.y * s, dai = (10 + b.dmg * 2) * s, rong = Math.max(1.6, (1.2 + b.dmg * .7) * s * 1.4); c.strokeStyle = M.chinh; c.lineWidth = rong; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - b.vx * 2 * s, by + dai); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = rong * .4; c.stroke(); } });
   c.shadowBlur = 0;
   S.lan.forEach((L, p) => {
     for (const h of L.hieu) {
@@ -2729,7 +3519,8 @@ function veDuaChung(S, c, W, H, FONT) {
     c.fillStyle = "rgba(0,0,0,.6)"; hcnBo(c, tx - tw / 2, ny - fn * .7, tw, fn * 1.4, fn * .7); c.fill(); c.fillStyle = M.sang; c.fillText(ten, tx, ny, tw - 8);
     for (const h of L.hieu) {
       const tuoi = (t - h.tick) / 75; c.globalAlpha = Math.max(0, 1 - tuoi * .9);
-      if (h.loai === "len") { c.font = `800 ${Math.max(13, 20 * so)}px ${FONT}`; chuVien(c, `⬆ Cấp ${h.cap}${h.so > 1 ? " ⚡" : ""}`, tx, ty - (60 + tuoi * 50) * so, "#8ff0b8"); if (h.hangMoi) chuVien(c, "🚀 Phi thuyền lớn hơn!", tx, ty - (88 + tuoi * 50) * so, "#ffd43b"); }
+      if (h.loai === "len") { c.font = `800 ${Math.max(13, 20 * so)}px ${FONT}`; chuVien(c, `⬆ Cấp ${h.cap}${h.so > 1 ? " ⚡" : ""}`, tx, ty - (60 + tuoi * 50) * so, "#8ff0b8"); if (h.hangMoi) chuVien(c, CDT("🚀 Phi thuyền lớn hơn!", "🛡️ Trận địa mạnh hơn!", "💪 Kéo thêm pháo!"), tx, ty - (88 + tuoi * 50) * so, "#ffd43b"); }
+      if (h.loai === "chiem") { c.font = `900 ${Math.max(14, 24 * so)}px ${FONT}`; chuVien(c, h.cuoi ? "🚩 CHIẾN THẮNG ĐIỆN BIÊN PHỦ!" : `🚩 Chiếm ${h.ten}!`, fx + fw / 2, fy + fh * .3, "#ffd43b"); }
       if (h.loai === "va") { c.font = `800 ${Math.max(12, 18 * so)}px ${FONT}`; chuVien(c, "💥 −½ cấp", tx, ty - (50 + tuoi * 30) * so, "#ffa8a8"); }
       c.globalAlpha = 1;
     }
@@ -3189,22 +3980,45 @@ async function taoPhong(n) {
 $("nut-mot").onclick = () => taoPhong(1);
 $("nut-tao").onclick = () => taoPhong(2);
 $("nut-tao4").onclick = () => taoPhong(4);
-function datKieuMot(mot) {   // phòng 1 người: chỉ có "Luyện tập phi thuyền" hoặc "Đấu với quái vật Bot"
+let CHU_DE = "hn1972";
+const CDT = (vutru, hn, dbp, quai) => CHU_DE === "hn1972" ? hn : CHU_DE === "dbp1954" ? dbp : CHU_DE === "quai" ? (quai ?? vutru) : vutru;
+function apDungChuDe(k, luu) {
+  if (!["vutru", "hn1972", "dbp1954", "quai"].includes(k)) k="hn1972";
+  const doi=k!==CHU_DE;CHU_DE=k;
+  for(const id of ["chu-de","lop-chu-de"]){
+    const el=$(id);if(el && [...el.options].some(o=>o.value===k) && el.value!==k) el.value=k;
+  }
+  $("logo-chu").textContent=CDT("🚀 Cuộc đua vũ trụ","🇻🇳 Hà Nội – Điện Biên Phủ trên không","⭐ Điện Biên Phủ 1954","👾 Quái vật đại chiến");
+  $("h1-chu").textContent=CDT("Cuộc đua vũ trụ","Hà Nội – Điện Biên Phủ trên không","Điện Biên Phủ 1954","Quái vật đại chiến");
+  document.title=CDT("Cuộc đua vũ trụ – CLB AI THCS","Hà Nội – Điện Biên Phủ trên không","Điện Biên Phủ 1954","Quái vật đại chiến");
+  const kd=$("kieu-dua");
+  kd.querySelector('option[value="chung"]').textContent=CDT("🌌 Bầu trời chung – cùng bắn một đàn thiên thạch","🌌 Bầu trời chung – phối hợp bảo vệ Hà Nội","🎯 Chiến trường chung – cùng vây lấn Mường Thanh");
+  if(luu)try{localStorage.setItem("dk-chu-de",k);}catch(e){}
+  if(doi && typeof datKieuMot==="function")datKieuMot(CHE_DO_MOT);
+}
+function datKieuMot(mot) {   // phòng 1 người: chỉ có "Bảo vệ bầu trời Hà Nội" hoặc "Đấu với quái vật Bot"
   const s = $("kieu-dua"), oc = s.querySelector('option[value="chung"]'), orr = s.querySelector('option[value="rieng"]');
-  oc.hidden = oc.disabled = mot; orr.textContent = mot ? "🚀 Luyện tập bắn phi thuyền" : "🛤️ Đường bay riêng – mỗi bạn một khung";
+  oc.hidden = oc.disabled = mot; orr.textContent = mot ? CDT("🚀 Luyện tập bắn phi thuyền", "🛡️ Bảo vệ bầu trời Hà Nội", "⭐ Pháo binh đánh cứ điểm") : CDT("🛤️ Đường bay riêng – mỗi bạn một khung", "🛤️ Trận địa riêng – mỗi bạn một khung", "🛤️ Trận địa pháo riêng – mỗi bạn một khung");
   $("kieu-dau").textContent = mot ? "⚔️ Đấu với quái vật Bot" : "⚔️ Quái vật đấu nhau – mỗi bạn một quái vật";
   if (mot && s.value === "chung") s.value = "rieng"; capNhatGoiKieu();
 }
 function capNhatGoiKieu() {
-  const k = $("kieu-dua").value, g = $("goi-kieu"), N = +$("so-cau").value, mau = mauTheoSoCau(N, CHE_DO_MOT && k === "dau" ? 2 : SO_NGUOI);
+  const s=$("kieu-dua"),monster=CHU_DE==="quai";
+  if(monster)s.value="dau";
+  else if(s.value==="dau")s.value="rieng";
+  for(const v of ["rieng","chung"]){const o=s.querySelector(`option[value="${v}"]`);
+    o.hidden=o.disabled=monster||(v==="chung"&&CHE_DO_MOT);}
+  const duel=$("kieu-dau");duel.hidden=duel.disabled=!monster;
+  const k=s.value, g = $("goi-kieu"), N = +$("so-cau").value, mau = mauTheoSoCau(N, CHE_DO_MOT && k === "dau" ? 2 : SO_NGUOI);
   $("o-bot").classList.toggle("an", !(CHE_DO_MOT && k === "dau"));
-  if (KENH && MA && VAI === 0 && !LOP.laChu && (!PHONG || PHONG.kieuDua !== k)) KENH.capNhat(goc(), { kieuDua: k });   // báo cho cả phòng biết kiểu đua
-  g.classList.toggle("an", k === "rieng");
-  if (k === "chung") g.innerHTML = "🌌 <b>Bầu trời chung:</b> mọi phi thuyền bay trong một khung lớn, mỗi bạn giữ một vùng trời. Bắn trúng thiên thạch nào là được điểm theo sát thương gây ra – đạn càng mạnh càng giành được nhiều.";
+  if (KENH && MA && VAI === 0 && !LOP.laChu && (!PHONG || PHONG.trangThai === "cho") && (!PHONG || PHONG.kieuDua !== k || PHONG.chuDeGame !== CHU_DE)) KENH.capNhat(goc(), { kieuDua: k, chuDeGame: CHU_DE });   // báo cho cả phòng biết kiểu đua
+  g.classList.toggle("an", k === "rieng" && CHU_DE !== "dbp1954");
+  if (k === "chung") g.innerHTML = CDT("🌌 <b>Bầu trời chung:</b> mọi phi thuyền bay trong một khung lớn, mỗi bạn giữ một vùng trời. Bắn trúng thiên thạch nào là được điểm theo sát thương gây ra – đạn càng mạnh càng giành được nhiều.", "🛡️ <b>Bầu trời Hà Nội:</b> các trận địa cùng bảo vệ một vùng trời. Bắn trúng mục tiêu sẽ được điểm theo sát thương gây ra; hỏa lực càng mạnh càng giành được nhiều.", "🎯 <b>Chiến trường chung:</b> các trận địa pháo cùng vây lấn lòng chảo Mường Thanh. Bạn nào bắn sập cứ điểm được +300 điểm.");
+  if (CHU_DE === "dbp1954" && k !== "dau") g.innerHTML += " ⭐ <b>Điện Biên Phủ 1954:</b> trả lời đúng để kéo thêm pháo, bắn máy bay và kiện hàng thả dù, lần lượt đánh 8 cứ điểm qua 3 đợt tấn công – Him Lam, Độc Lập, Bản Kéo, E1, D1, C1, A1 và hầm Đờ Cát.";
   if (k === "dau") g.innerHTML = `⚔️ <b>Quái vật đấu nhau:</b> mỗi quái vật có <b>${mau} máu</b> (tính theo ${N} câu). Trả lời đúng là tung chiêu: 👊 đấm, 🦶 đá, ⚔️ chém; đúng thật nhanh thì 🚀 phi người; đúng liên tiếp thành 🔥 combo; đủ 3 câu đúng thì 🌟 tuyệt chiêu gấp đôi. Hết máu là K.O.; hết câu thì ai còn nhiều máu hơn thắng.${SO_NGUOI > 2 ? " <b>4 con đánh loạn:</b> mỗi đòn trúng ngẫu nhiên một con còn trụ; con bị K.O. thì ra sân, chỉ còn một con là thắng ngay." : ""}`;
   if (k === "dau" && CHE_DO_MOT) g.innerHTML += " 🤖 <b>Bot cũng giải từng câu</b> – bạn chém đúng trước thì bạn ra đòn, Bot đúng trước thì Bot đánh bạn!";
 }
-$("kieu-dua").onchange = capNhatGoiKieu; $("so-cau").addEventListener("change", capNhatGoiKieu);
+$("kieu-dua").onchange = capNhatGoiKieu; $("chu-de").onchange = () => { apDungChuDe($("chu-de").value, true); capNhatGoiKieu(); }; $("lop-chu-de").onchange = () => apDungChuDe($("lop-chu-de").value, true); $("so-cau").addEventListener("change", capNhatGoiKieu);
 $("bo-cau").onchange = () => $("o-tu-nhap").classList.toggle("an", $("bo-cau").value !== "tu");
 $("nut-bat-dau").onclick = async () => {
   if (CHE_DO_MOT) {
@@ -3221,7 +4035,7 @@ $("nut-bat-dau").onclick = async () => {
   let ds = tron(kho); while (ds.length < soCau) ds = ds.concat(tron(kho));
   CP = { ds: ds.slice(0, soCau).map((q) => { const t = tron([0, 1, 2, 3]); return { de: q[0], lc: t.map((i) => q[i + 1]), dung: t.indexOf(0), nguon: q[5] || "" }; }), i: -1, giay, bo, daGiai: true, daKetThuc: false, hen: null, nSk: 0, nguoi: Array.from({ length: SO_NGUOI }, (_, k) => "p" + k), boCuoc: {}, dau, mau, skDs: [], loai: {}, botMuc: $("bot-muc").value };
   const batDau = gioChung() + (SO_NGUOI === 1 ? 3000 : 4000), seed = Math.floor(Math.random() * 2 ** 31);
-  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo, chung, dau }, dua: { seed, batDau, chung, dau, mau }, sk: null, cau: null, thu: null, giai: null, ketThuc: null, dung: null, boCuoc: null, loai: null });
+  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo, chung, dau }, dua: { seed, batDau, chung, dau, mau, chuDe: $("chu-de").value }, sk: null, cau: null, thu: null, giai: null, ketThuc: null, dung: null, boCuoc: null, loai: null });
   setTimeout(() => { if (!CP.daKetThuc) cpGuiCau(); }, SO_NGUOI === 1 ? 3300 : 4500);
 };
 function cpTrangThaiLuot() {
@@ -3379,6 +4193,12 @@ function veChonQuai(ph) {   // ô chọn quái vật trong phòng chờ (2 hoặ
     b.onclick = () => { KENH.capNhat(goc() + "/qv", { ["p" + VAI]: k }); keu("chem"); }; });
 }
 function xuLy(p) {
+  if (p && p.dua && p.dua.chuDe && p.trangThai !== "cho") apDungChuDe(p.dua.chuDe);
+  if(p && p.trangThai==="cho" && VAI!==0 && p.chuDeGame){
+    apDungChuDe(p.chuDeGame);
+    if(p.kieuDua)$("kieu-dua").value=p.kieuDua;
+    capNhatGoiKieu();
+  }
   veChonQuai(p);
   if (!p) return;
   SO_NGUOI = p.soNguoi || SO_NGUOI;
@@ -3572,7 +4392,7 @@ $("lop-bat-dau").onclick = async () => {
     i: -1, giay, daGiai: true, sapGiai: false, daKetThuc: false, hen: null, chuoi: {}, tong: {}, dg: {} };
   $("lop-bat-dau").disabled = true;
   const batDau = gioChung() + 4000, seed = Math.floor(Math.random() * 2 ** 31);
-  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo }, dua: { seed, batDau }, cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null });
+  await KENH.capNhat(goc(), { trangThai: "dem", cauHinh: { soCau, giay, bo }, dua: { seed, batDau, chuDe: $("lop-chu-de").value }, cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null });
   setTimeout(() => { if (!LP.daKetThuc) lpGuiCau(); }, 4500);
 };
 async function lpGuiCau() {
@@ -3646,6 +4466,7 @@ function moManLop() {
   if (!LOP.raf) LOP.raf = requestAnimationFrame(vongLop);
 }
 function veManLop(p) {
+  if (p && p.dua && p.dua.chuDe && p.trangThai !== "cho") apDungChuDe(p.dua.chuDe);
   const tt = p.trangThai, hs = dsHocSinh(p);
   if (tt === "cho") {
     LOP.seed = null; LOP.ketChieu = false; LOP.cauChieu = -1; LOP.giaiChieu = -1;
@@ -3756,6 +4577,7 @@ async function vaoLop(ma, p) {
   KENH.nghe(goc(), (ph) => {
     PHONG = ph; LOP.p = ph;
     if (!ph) { if (!LOP.ketDaHien) { hien("man-ket"); $("man-ket").innerHTML = `<h1>Phòng đã đóng</h1><p>Thầy cô đã đóng phòng.</p><div class="hang-nut"><button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`; } return; }
+    if (ph.dua && ph.dua.chuDe && ph.trangThai !== "cho") apDungChuDe(ph.dua.chuDe);
     xuLyHocSinh(ph);
   });
 }
@@ -4175,7 +4997,7 @@ async function taiExcel(ten, ds) {
     const X = await napXlsx(), wb = X.utils.book_new();
     const ws = X.utils.aoa_to_sheet([tieuDe, ...ds.map((q) => [q[0], q[1], q[2], q[3], q[4], q[5] || ""])]); ws["!cols"] = [{ wch: 60 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 40 }];
     X.utils.book_append_sheet(wb, ws, "Cau hoi");
-    const hd = X.utils.aoa_to_sheet([["HƯỚNG DẪN NHẬP BỘ ĐỀ – Cuộc đua vũ trụ"], [""], ["1. Mỗi dòng ở trang “Cau hoi” là một câu hỏi. Giữ nguyên dòng tiêu đề."], ["2. Cột B luôn là đáp án ĐÚNG; cột C, D, E là 3 đáp án sai. Trò chơi tự trộn thứ tự khi chơi."], ["3. 4 đáp án phải khác nhau. Cột Nguồn (bài/chương SGK) có thể để trống."], ["4. Vào trò chơi → 📚 Quản lý bộ đề → chọn tệp này → nhập tên bộ đề → nhập mật khẩu → Lưu lên mạng."], ["5. Trùng tên bộ cũ: câu trùng nội dung được sửa, câu mới được thêm. Tên mới: tạo bộ mới."]]);
+    const hd = X.utils.aoa_to_sheet([["HƯỚNG DẪN NHẬP BỘ ĐỀ – Cuộc đua tri thức"], [""], ["1. Mỗi dòng ở trang “Cau hoi” là một câu hỏi. Giữ nguyên dòng tiêu đề."], ["2. Cột B luôn là đáp án ĐÚNG; cột C, D, E là 3 đáp án sai. Trò chơi tự trộn thứ tự khi chơi."], ["3. 4 đáp án phải khác nhau. Cột Nguồn (bài/chương SGK) có thể để trống."], ["4. Vào trò chơi → 📚 Quản lý bộ đề → chọn tệp này → nhập tên bộ đề → nhập mật khẩu → Lưu lên mạng."], ["5. Trùng tên bộ cũ: câu trùng nội dung được sửa, câu mới được thêm. Tên mới: tạo bộ mới."]]);
     hd["!cols"] = [{ wch: 100 }]; X.utils.book_append_sheet(wb, hd, "Huong dan");
     X.writeFile(wb, tenTep + ".xlsx");
   } catch (e) {   // không có Internet để tải thư viện Excel → tải CSV
@@ -4262,6 +5084,7 @@ $("nut-nh").onclick = () => moNH("man-dau", null);
 document.querySelectorAll(".nh-mo").forEach((b) => (b.onclick = () => moNH(b.dataset.ve, b.dataset.s)));
 
 /* ================== KHỞI ĐỘNG ================== */
+apDungChuDe(CHU_DE);
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
 if (thamSo.has("nhung")) document.body.classList.add("nhung");
 if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
