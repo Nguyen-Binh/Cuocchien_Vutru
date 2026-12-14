@@ -89,6 +89,39 @@ const FIREBASE_CONFIG = {
   .lop-ten span { background: #fffdf6; border: 2px solid #b98a4a; border-radius: 20px; padding: 2px 12px; font-weight: 800; font-size: 18px; animation: hienRa .4s; }
   .lop-ten span.vang { opacity: .4; }
   @keyframes hienRa { from { transform: scale(.4); opacity: 0; } }
+  #man-bode h3 { margin: 14px 0 6px; color: #1864ab; }
+  #man-bode input, #man-bode textarea { font: inherit; font-size: 16px; color: var(--muc); background: #fffdf6; border: 2px solid #b98a4a; border-radius: 10px; padding: 5px 10px; }
+  #man-bode textarea { width: 100%; min-height: 120px; box-sizing: border-box; }
+  .bd-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .bd-the { background: #fffdf6; border: 2px solid #e8d3a8; border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; }
+  .bd-the span { font-size: 14px; color: var(--muc2); } .bd-the .nut { justify-self: start; }
+  .bd-buoc p { margin: 8px 0; } .bd-che-do { font-size: 18px; }
+  .bd-bang { border-collapse: collapse; width: 100%; font-size: 14px; background: #fffdf6; }
+  .bd-bang th, .bd-bang td { border: 1px solid #e8d3a8; padding: 3px 6px; text-align: left; vertical-align: top; } .bd-bang td.dung { color: #2b8a3e; font-weight: 800; }
+  .bd-rules { background: #1b1b2f; color: #c3fae8; padding: 10px; border-radius: 10px; font-size: 13px; overflow: auto; white-space: pre; }
+  .the-hai-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  #man-the h3 { margin: 10px 0 6px; color: #1864ab; }
+  .the-hang { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 6px 0; }
+  .the-hang label { font-weight: 700; } #man-the select, #man-the input, #man-the textarea { font: inherit; font-size: 16px; color: var(--muc); background: #fffdf6; border: 2px solid #b98a4a; border-radius: 10px; padding: 5px 10px; }
+  #man-the textarea { width: 100%; min-height: 110px; box-sizing: border-box; }
+  .the-cam { position: relative; background: #111; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+  .the-cam canvas { width: 100%; height: 100%; display: block; }
+  .the-cam-trong { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #ffe8a3; padding: 16px; font-weight: 700; }
+  .the-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 8px; max-height: 300px; overflow: auto; padding: 4px; border: 2px solid #e8d3a8; border-radius: 10px; background: #fffdf6; }
+  .the-ds label { display: flex; align-items: center; gap: 4px; border-radius: 8px; padding: 1px 3px; }
+  .the-ds label b { min-width: 26px; text-align: center; color: #fff; background: #868e96; border-radius: 6px; font-size: 14px; }
+  .the-ds label.thay b { background: #2b8a3e; }
+  .the-ds input { flex: 1; min-width: 0; font-size: 14px !important; padding: 3px 6px !important; border-width: 1px !important; }
+  .the-tran-dau { color: var(--vang2); font-weight: 800; margin: 10px 2px 4px; }
+  .the-luoi { display: flex; flex-wrap: wrap; gap: 5px; }
+  .the-luoi span { background: rgba(255,255,255,.12); color: #dee2e6; border-radius: 8px; padding: 2px 8px; font-size: 14px; font-weight: 700; border: 2px solid transparent; transition: .3s; }
+  .the-luoi span b { color: #a5d8ff; margin-right: 2px; }
+  .the-luoi span.da { background: #1864ab; color: #fff; border-color: #74c0fc; }
+  .the-luoi span.dung { background: #2b8a3e; color: #fff; } .the-luoi span.sai { background: #c92a2a; color: #fff; }
+  .the-cam-nho { position: fixed; right: 12px; bottom: 12px; width: 240px; z-index: 8; background: #000; border: 2px solid #74c0fc; border-radius: 10px; overflow: hidden; }
+  .the-cam-nho canvas { width: 100%; aspect-ratio: 16 / 9; display: block; }
+  .the-cam-nho span { position: absolute; left: 6px; top: 4px; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
+  @media (max-width: 900px) { .the-hai-cot { grid-template-columns: 1fr; } }
   .lop-hang { display: inline-block; margin: 0 0 6px; background: rgba(10,14,40,.85); border: 2px solid var(--vang); color: var(--vang2); border-radius: 30px; padding: 3px 16px; font-weight: 700; font-size: 17px; }
   .buc-lop { display: flex; align-items: flex-end; justify-content: center; gap: 12px; margin: 14px auto 4px; max-width: 560px; }
   .bac-lop { flex: 1; max-width: 180px; display: grid; justify-items: center; gap: 2px; }
@@ -146,7 +179,7 @@ const FIREBASE_CONFIG = {
   <div id="man-dau" class="giay giua an">
     <h1>Cuộc đua vũ trụ</h1>
     <ul class="luat">
-      <li><b>Các chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>, ai <b>chém đúng trước</b> thì thắng câu đó · 🏫 <b>Cả lớp</b> – thầy cô mở phòng, bao nhiêu bạn cũng vào được, mỗi câu chém một lần, đúng càng nhanh càng nhiều điểm.</li>
+      <li><b>Các chế độ:</b> 🎯 <b>1 người</b> (luyện tập, không cần mạng) · ⚔️ <b>2 người</b> · 👥 <b>4 người</b> – mỗi bạn một máy, <b>cùng một câu hỏi</b>, ai <b>chém đúng trước</b> thì thắng câu đó · 🏫 <b>Cả lớp</b> – thầy cô mở phòng, bao nhiêu bạn cũng vào được, mỗi câu chém một lần, đúng càng nhanh càng nhiều điểm · 📷 <b>Cả lớp bằng thẻ</b> – chỉ cần một máy có camera, mỗi bạn giơ một thẻ mã in sẵn.</li>
       <li>Lúc đầu mọi người cùng được chém. Chém <b>sai</b> thì quả không vỡ, và bạn phải <b>chờ tất cả các bạn còn lại mỗi người chém một lượt</b> rồi mới được chém tiếp (chơi 1 người thì thử lại ngay).</li>
       <li>Thắng câu: <b>đạn phi thuyền được nâng cấp</b> (nhiều tia hơn, to hơn). Đúng nhanh: nâng 2 cấp ⚡. Lên cấp 4 và cấp 8: <b>phi thuyền to hơn</b>.</li>
       <li>Phi thuyền tự bay, tự bắn tinh thạch 💎 và quái vật vũ trụ 👾 để ghi điểm. Đạn càng mạnh, bắn hạ càng nhanh.</li>
@@ -159,6 +192,8 @@ const FIREBASE_CONFIG = {
       <button class="nut" id="nut-tao">⚔️ Tạo trận 2 người</button>
       <button class="nut" id="nut-tao4">👥 Tạo trận 4 người</button>
       <button class="nut" id="nut-lop">🏫 Cả lớp (không giới hạn)</button>
+      <button class="nut" id="nut-the">📷 Cả lớp bằng thẻ (1 máy)</button>
+      <button class="nut lam" id="nut-bode">📚 Quản lý bộ đề</button>
       <button class="nut lam" id="nut-vao-hien">🔑 Vào trận bằng mã</button>
     </div>
     <div id="o-vao" class="an" style="margin-top:14px">
@@ -210,6 +245,83 @@ const FIREBASE_CONFIG = {
     </div>
   </div>
 
+  <div id="man-bode" class="giay an">
+    <h1>📚 Quản lý bộ đề</h1>
+    <p id="bd-ket-noi" style="margin:0 0 4px;font-weight:700"></p><p class="loi" id="bd-loi-doc" style="min-height:0"></p>
+    <h3>Các bộ đề hiện có</h3>
+    <div id="bd-ds" class="bd-ds"></div>
+    <h3>⬆️ Tải bộ đề lên (tạo mới hoặc làm giàu bộ cũ)</h3>
+    <div class="bd-buoc">
+      <p><b>① Chuẩn bị câu hỏi</b> theo mẫu: mỗi dòng 1 câu – <i>Câu hỏi · Đáp án ĐÚNG · Sai 1 · Sai 2 · Sai 3 · Nguồn (không bắt buộc)</i>. <button class="nut nho lam" id="bd-mau">⬇️ Tải file mẫu Excel</button></p>
+      <p><b>② Chọn file</b> Excel (.xlsx) hoặc CSV: <input type="file" id="bd-file" accept=".xlsx,.xls,.ods,.csv,.txt"></p>
+      <details><summary>…hoặc dán trực tiếp (copy các cột từ Excel, hoặc mỗi dòng: câu hỏi | đúng | sai | sai | sai | nguồn)</summary><textarea id="bd-dan" placeholder="7 × 8 = ? | 56 | 54 | 64 | 48 | Toán 6 – Chương I"></textarea></details>
+      <p><b>③ Tên bộ đề:</b> <input id="bd-ten" list="bd-goi-y" placeholder="Ví dụ: Toán 6 – Chương 3, hoặc chọn bộ có sẵn" style="width:min(420px,100%)"><datalist id="bd-goi-y"></datalist>
+        &nbsp; Nguồn mặc định: <input id="bd-nguon" placeholder="(điền cho các câu chưa có nguồn)" style="width:240px"></p>
+      <p id="bd-che-do" class="bd-che-do"></p>
+      <p id="bd-tom-tat"></p>
+      <div id="bd-bang"></div>
+      <p><b>④ Mật khẩu:</b> <input type="password" id="bd-mk" autocomplete="off" style="width:220px"> <button class="nut xanh" id="bd-luu" disabled>☁️ Lưu lên mạng</button></p>
+      <p id="bd-kq" style="font-weight:700"></p>
+    </div>
+    <details class="goi"><summary>🔧 Cài đặt một lần trên Firebase (Rules) để lưu được bộ đề</summary>
+      <p>Firebase Console → Realtime Database → <b>Rules</b>, dán nội dung sau rồi bấm <b>Publish</b> (thay MẬT_KHẨU bằng mật khẩu của thầy cô – mật khẩu chỉ nằm trong Rules, không nằm trong trang web):</p>
+      <pre class="bd-rules">{
+  "rules": {
+    ".read": false, ".write": false,
+    "phong": { "$ma": { ".read": true, ".write": true, ".validate": "$ma.length === 4" } },
+    "bode": { ".read": true, "$khoa": { ".write": "newData.child('capNhat').val() === now &amp;&amp; newData.parent().parent().child('khoaGhi/t').val() === now &amp;&amp; newData.parent().parent().child('khoaGhi/mk').val() === 'MẬT_KHẨU'" } },
+    "khoaGhi": { ".read": false, ".write": "newData.child('mk').val() === 'MẬT_KHẨU' &amp;&amp; newData.child('t').val() === now" }
+  }
+}</pre></details>
+    <div class="hang-nut"><button class="nut" onclick="location.reload()">↩ Về màn đầu</button></div>
+  </div>
+
+  <div id="man-the" class="giay an">
+    <h1>📷 Cả lớp bằng thẻ mã</h1>
+    <p style="margin:0 0 6px">Chỉ cần <b>một máy tính có camera</b> (nối máy chiếu). Mỗi học sinh giơ một <b>thẻ mã</b> in sẵn, xoay chữ đáp án lên <b>trên cùng</b> – máy quay đọc cả lớp cùng lúc. Không cần Internet, không cần điện thoại.</p>
+    <div class="the-hai-cot">
+      <div>
+        <h3>① Máy quay &amp; điểm danh</h3>
+        <div class="the-cam"><canvas id="the-cv-cai"></canvas><div id="the-cam-trong" class="the-cam-trong">Đang mở máy quay…</div></div>
+        <div class="the-hang">
+          <button class="nut nho lam" id="the-nut-cam">🎥 Bật máy quay</button>
+          <select id="the-chon-cam" class="an"></select>
+          <select id="the-res"><option value="1280">Quét xa (1280 px)</option><option value="1920">Quét rất xa (1920 px – máy mạnh)</option><option value="960">Quét nhanh (960 px)</option></select>
+          <label><input type="checkbox" id="the-guong"> Camera bị lật gương</label>
+        </div>
+        <p id="the-dang-thay" class="goi" style="min-height:2.6em"></p>
+        <p class="goi" style="margin:0">🙋 <b>Điểm danh:</b> cho cả lớp giơ thẻ lên – ô số thẻ nào máy đã thấy sẽ sáng xanh (<b id="the-so-dd">0</b> thẻ). Bạn nào chưa điểm danh, vào trận giơ thẻ là máy tự thêm.</p>
+      </div>
+      <div>
+        <h3>② Tên học sinh theo số thẻ</h3>
+        <div class="the-hang">
+          <label>Lớp: <select id="the-lop"></select></label>
+          <input id="the-lop-moi" placeholder="Tên lớp mới, ví dụ 6A1" style="width:180px">
+          <button class="nut nho" id="the-nut-lop-moi">＋ Thêm lớp</button>
+          <button class="nut nho" id="the-nut-xoa-lop">🗑</button>
+          <label>Số thẻ: <input type="number" id="the-so" min="1" max="60" value="40" style="width:70px"></label>
+        </div>
+        <div id="the-ds" class="the-ds"></div>
+        <details><summary>📋 Dán cả danh sách (mỗi dòng một bạn)</summary>
+          <textarea id="the-dan" placeholder="1. Nguyễn Minh Anh&#10;2. Trần Bảo Ngọc&#10;…&#10;(hoặc chỉ gõ tên, mỗi dòng một bạn theo thứ tự thẻ 1, 2, 3…)"></textarea>
+          <button class="nut nho lam" id="the-nut-dan">Điền vào bảng</button>
+        </details>
+        <p class="goi" style="margin:6px 0 0">Tên được lưu trên máy này theo từng lớp. Khi phi thuyền của bạn nào vào top 5, màn chung hiện đúng tên bạn ấy.</p>
+        <div class="the-hang"><span>🖨️ In thẻ (chỉ có số, in một lần dùng mãi) từ số</span><input type="number" id="the-in-tu" min="1" max="60" value="1" style="width:64px"><span>đến</span><input type="number" id="the-in-den" min="1" max="60" value="60" style="width:64px"><button class="nut nho" id="the-nut-in">In thẻ</button></div>
+      </div>
+    </div>
+    <h3>③ Thiết lập trận</h3>
+    <div class="the-hang">
+      <label>Bộ câu hỏi:<br><select id="the-bo"></select></label>
+      <label>Số câu:<br><select id="the-so-cau"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
+      <label>Thời gian mỗi câu:<br><select id="the-giay"><option value="30">30 giây</option><option value="20">20 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label>
+    </div>
+    <p class="goi">Mỗi câu có <b>3 giây đọc đề</b>, sau đó máy chốt đáp án <b>lần đầu đọc rõ</b> của mỗi thẻ – xoay đúng chữ rồi mới giơ lên, giơ xong thì hạ thẻ xuống. Đúng: 500–1000 điểm tùy độ nhanh, đúng liên tiếp được thưởng chuỗi 🔥. Các bạn đã điểm danh giơ thẻ hết thì công bố luôn.</p>
+    <p class="loi" id="the-loi"></p>
+    <div class="hang-nut"><button class="nut xanh" id="the-bat-dau">🚀 Bắt đầu</button><button class="nut" onclick="location.reload()">↩ Về màn đầu</button></div>
+    <video id="the-video" playsinline muted style="display:none"></video>
+  </div>
+
   <div id="man-lop" class="an">
     <div id="lop-cho" class="giay giua">
       <h1>🏫 Cả lớp cùng đua</h1>
@@ -221,7 +333,7 @@ const FIREBASE_CONFIG = {
         <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left">
           <label>Bộ câu hỏi:<br><select id="lop-bo"></select></label>
           <label>Số câu:<br><select id="lop-so"><option value="10">10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="40">40 câu</option><option value="50">50 câu</option></select></label>
-          <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option></select></label>
+          <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label>
         </div>
         <p class="goi">Mỗi câu mỗi bạn chém <b>một lần</b>. Đúng: 500–1000 điểm tuỳ độ nhanh · đúng liên tiếp thưởng thêm +100 mỗi câu (tối đa +500). Màn chung hiện phi thuyền của 5 bạn dẫn đầu và bảng xếp hạng trực tiếp.</p>
         <div class="hang-nut"><button class="nut xanh" id="lop-bat-dau" disabled>🚀 Bắt đầu</button></div>
@@ -235,7 +347,8 @@ const FIREBASE_CONFIG = {
           <div class="xem-cau"><span><span id="lop-de">Chuẩn bị…</span><small class="nguon" id="lop-nguon"></small></span><span class="gio" id="lop-gio"></span></div>
           <div class="lop-dem" id="lop-dem"></div>
           <div class="xem-lc lop-lc" id="lop-lc"></div>
-          <div class="hang-nut an" id="lop-dk" style="justify-content:flex-start"><button class="nut nho" id="lop-ket-som">⏹ Kết thúc sớm</button></div>
+          <div class="hang-nut an" id="lop-dk" style="justify-content:flex-start"><button class="nut nho lam" id="lop-cong-bo">⏩ Công bố ngay</button><button class="nut nho" id="lop-ket-som">⏹ Kết thúc sớm</button></div>
+          <div id="the-tran" class="an"><div class="the-tran-dau">🃏 Thẻ đã giơ: <span id="the-dem"></span></div><div id="the-luoi" class="the-luoi"></div></div>
         </div>
         <div class="lop-bxh-hop"><h3>🏆 Bảng xếp hạng <small id="lop-tong"></small></h3><div class="lop-bxh" id="lop-bxh"></div></div>
       </div>
@@ -254,8 +367,1260 @@ const FIREBASE_CONFIG = {
   <div id="man-ket" class="giay giua an"></div>
 </div>
 <button class="nut nho lam nut-toan an" id="nut-toan">⛶ Toàn màn hình</button>
+<div id="the-cam-hop" class="the-cam-nho an"><canvas id="the-cv-nho"></canvas><span id="the-nho-chu"></span></div>
 <div id="hop" class="hop an"><div class="hop-noi"><p id="hop-chu"></p><div class="hang-nut" id="hop-nut"></div></div></div>
 
+<script>
+/* js-aruco2 v2.0.0 (MIT) – https://github.com/damianofalcioni/js-aruco2 – gồm cv.js, aruco.js, dictionaries/aruco_4x4_1000.js */
+/*
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "OpenCV: Open Computer Vision Library"
+  http://sourceforge.net/projects/opencvlibrary/
+- "Stack Blur: Fast But Goodlooking"
+  http://incubator.quasimondo.com/processing/fast_blur_deluxe.php
+*/
+
+var CV = CV || {};
+this.CV = CV;
+
+CV.Image = function(width, height, data){
+  this.width = width || 0;
+  this.height = height || 0;
+  this.data = data || [];
+};
+
+CV.grayscale = function(imageSrc, imageDst){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length,
+      i = 0, j = 0;
+
+  for (; i < len; i += 4){
+    dst[j ++] =
+      (src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114 + 0.5) & 0xff;
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.threshold = function(imageSrc, imageDst, threshold){
+  var src = imageSrc.data, dst = imageDst.data,
+      len = src.length, tab = [], i;
+
+  for (i = 0; i < 256; ++ i){
+    tab[i] = i <= threshold? 0: 255;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.adaptiveThreshold = function(imageSrc, imageDst, kernelSize, threshold){
+  var src = imageSrc.data, dst = imageDst.data, len = src.length, tab = [], i;
+
+  CV.stackBoxBlur(imageSrc, imageDst, kernelSize);
+
+  for (i = 0; i < 768; ++ i){
+    tab[i] = (i - 255 <= -threshold)? 255: 0;
+  }
+
+  for (i = 0; i < len; ++ i){
+    dst[i] = tab[ src[i] - dst[i] + 255 ];
+  }
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  return imageDst;
+};
+
+CV.otsu = function(imageSrc){
+  var src = imageSrc.data, len = src.length, hist = [],
+      threshold = 0, sum = 0, sumB = 0, wB = 0, wF = 0, max = 0,
+      mu, between, i;
+
+  for (i = 0; i < 256; ++ i){
+    hist[i] = 0;
+  }
+
+  for (i = 0; i < len; ++ i){
+    hist[ src[i] ] ++;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    sum += hist[i] * i;
+  }
+
+  for (i = 0; i < 256; ++ i){
+    wB += hist[i];
+    if (0 !== wB){
+
+      wF = len - wB;
+      if (0 === wF){
+        break;
+      }
+
+      sumB += hist[i] * i;
+
+      mu = (sumB / wB) - ( (sum - sumB) / wF );
+
+      between = wB * wF * mu * mu;
+
+      if (between > max){
+        max = between;
+        threshold = i;
+      }
+    }
+  }
+
+  return threshold;
+};
+
+CV.stackBoxBlurMult =
+  [1, 171, 205, 293, 57, 373, 79, 137, 241, 27, 391, 357, 41, 19, 283, 265];
+
+CV.stackBoxBlurShift =
+  [0, 9, 10, 11, 9, 12, 10, 11, 12, 9, 13, 13, 10, 9, 13, 13];
+
+CV.BlurStack = function(){
+  this.color = 0;
+  this.next = null;
+};
+
+CV.stackBoxBlur = function(imageSrc, imageDst, kernelSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      heightMinus1 = height - 1, widthMinus1 = width - 1,
+      size = kernelSize + kernelSize + 1, radius = kernelSize + 1,
+      mult = CV.stackBoxBlurMult[kernelSize],
+      shift = CV.stackBoxBlurShift[kernelSize],
+      stack, stackStart, color, sum, pos, start, p, x, y, i;
+
+  stack = stackStart = new CV.BlurStack();
+  for (i = 1; i < size; ++ i){
+    stack = stack.next = new CV.BlurStack();
+  }
+  stack.next = stackStart;
+
+  pos = 0;
+
+  for (y = 0; y < height; ++ y){
+    start = pos;
+
+    color = src[pos];
+    sum = radius * color;
+
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = src[pos + i];
+      sum += stack.color;
+      stack = stack.next;
+    }
+
+    stack = stackStart;
+    for (x = 0; x < width; ++ x){
+      dst[pos ++] = (sum * mult) >>> shift;
+
+      p = x + radius;
+      p = start + (p < widthMinus1? p: widthMinus1);
+      sum -= stack.color - src[p];
+
+      stack.color = src[p];
+      stack = stack.next;
+    }
+  }
+
+  for (x = 0; x < width; ++ x){
+    pos = x;
+    start = pos + width;
+
+    color = dst[pos];
+    sum = radius * color;
+
+    stack = stackStart;
+    for (i = 0; i < radius; ++ i){
+      stack.color = color;
+      stack = stack.next;
+    }
+    for (i = 1; i < radius; ++ i){
+      stack.color = dst[start];
+      sum += stack.color;
+      stack = stack.next;
+
+      start += width;
+    }
+
+    stack = stackStart;
+    for (y = 0; y < height; ++ y){
+      dst[pos] = (sum * mult) >>> shift;
+
+      p = y + radius;
+      p = x + ( (p < heightMinus1? p: heightMinus1) * width );
+      sum -= stack.color - dst[p];
+
+      stack.color = dst[p];
+      stack = stack.next;
+
+      pos += width;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianBlur = function(imageSrc, imageDst, imageMean, kernelSize){
+  var kernel = CV.gaussianKernel(kernelSize);
+
+  imageDst.width = imageSrc.width;
+  imageDst.height = imageSrc.height;
+
+  imageMean.width = imageSrc.width;
+  imageMean.height = imageSrc.height;
+
+  CV.gaussianBlurFilter(imageSrc, imageMean, kernel, true);
+  CV.gaussianBlurFilter(imageMean, imageDst, kernel, false);
+
+  return imageDst;
+};
+
+CV.gaussianBlurFilter = function(imageSrc, imageDst, kernel, horizontal){
+  var src = imageSrc.data, dst = imageDst.data,
+      height = imageSrc.height, width = imageSrc.width,
+      pos = 0, limit = kernel.length >> 1,
+      cur, value, i, j, k;
+
+  for (i = 0; i < height; ++ i){
+
+    for (j = 0; j < width; ++ j){
+      value = 0.0;
+
+      for (k = -limit; k <= limit; ++ k){
+
+        if (horizontal){
+          cur = pos + k;
+          if (j + k < 0){
+            cur = pos;
+          }
+          else if (j + k >= width){
+            cur = pos;
+          }
+        }else{
+          cur = pos + (k * width);
+          if (i + k < 0){
+            cur = pos;
+          }
+          else if (i + k >= height){
+            cur = pos;
+          }
+        }
+
+        value += kernel[limit + k] * src[cur];
+      }
+
+      dst[pos ++] = horizontal? value: (value + 0.5) & 0xff;
+    }
+  }
+
+  return imageDst;
+};
+
+CV.gaussianKernel = function(kernelSize){
+  var tab =
+    [ [1],
+      [0.25, 0.5, 0.25],
+      [0.0625, 0.25, 0.375, 0.25, 0.0625],
+      [0.03125, 0.109375, 0.21875, 0.28125, 0.21875, 0.109375, 0.03125] ],
+    kernel = [], center, sigma, scale2X, sum, x, i;
+
+  if ( (kernelSize <= 7) && (kernelSize % 2 === 1) ){
+    kernel = tab[kernelSize >> 1];
+  }else{
+    center = (kernelSize - 1.0) * 0.5;
+    sigma = 0.8 + (0.3 * (center - 1.0) );
+    scale2X = -0.5 / (sigma * sigma);
+    sum = 0.0;
+    for (i = 0; i < kernelSize; ++ i){
+      x = i - center;
+      sum += kernel[i] = Math.exp(scale2X * x * x);
+    }
+    sum = 1 / sum;
+    for (i = 0; i < kernelSize; ++ i){
+      kernel[i] *= sum;
+    }
+  }
+
+  return kernel;
+};
+
+CV.findContours = function(imageSrc, binary){
+  var width = imageSrc.width, height = imageSrc.height, contours = [],
+      src, deltas, pos, pix, nbd, outer, hole, i, j;
+
+  src = CV.binaryBorder(imageSrc, binary);
+
+  deltas = CV.neighborhoodDeltas(width + 2);
+
+  pos = width + 3;
+  nbd = 1;
+
+  for (i = 0; i < height; ++ i, pos += 2){
+
+    for (j = 0; j < width; ++ j, ++ pos){
+      pix = src[pos];
+
+      if (0 !== pix){
+        outer = hole = false;
+
+        if (1 === pix && 0 === src[pos - 1]){
+          outer = true;
+        }
+        else if (pix >= 1 && 0 === src[pos + 1]){
+          hole = true;
+        }
+
+        if (outer || hole){
+          ++ nbd;
+
+          contours.push( CV.borderFollowing(src, pos, nbd, {x: j, y: i}, hole, deltas) );
+        }
+      }
+    }
+  }
+
+  return contours;
+};
+
+CV.borderFollowing = function(src, pos, nbd, point, hole, deltas){
+  var contour = [], pos1, pos3, pos4, s, s_end, s_prev;
+
+  contour.hole = hole;
+
+  s = s_end = hole? 0: 4;
+  do{
+    s = (s - 1) & 7;
+    pos1 = pos + deltas[s];
+    if (src[pos1] !== 0){
+      break;
+    }
+  }while(s !== s_end);
+
+  if (s === s_end){
+    src[pos] = -nbd;
+    contour.push( {x: point.x, y: point.y} );
+
+  }else{
+    pos3 = pos;
+    s_prev = s ^ 4;
+
+    while(true){
+      s_end = s;
+
+      do{
+        pos4 = pos3 + deltas[++ s];
+      }while(src[pos4] === 0);
+
+      s &= 7;
+
+      if ( ( (s - 1) >>> 0) < (s_end >>> 0) ){
+        src[pos3] = -nbd;
+      }
+      else if (src[pos3] === 1){
+        src[pos3] = nbd;
+      }
+
+      contour.push( {x: point.x, y: point.y} );
+
+      s_prev = s;
+
+      point.x += CV.neighborhood[s][0];
+      point.y += CV.neighborhood[s][1];
+
+      if ( (pos4 === pos) && (pos3 === pos1) ){
+        break;
+      }
+
+      pos3 = pos4;
+      s = (s + 4) & 7;
+    }
+  }
+
+  return contour;
+};
+
+CV.neighborhood =
+  [ [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1] ];
+
+CV.neighborhoodDeltas = function(width){
+  var deltas = [], len = CV.neighborhood.length, i = 0;
+
+  for (; i < len; ++ i){
+    deltas[i] = CV.neighborhood[i][0] + (CV.neighborhood[i][1] * width);
+  }
+
+  return deltas.concat(deltas);
+};
+
+CV.approxPolyDP = function(contour, epsilon){
+  var slice = {start_index: 0, end_index: 0},
+      right_slice = {start_index: 0, end_index: 0},
+      poly = [], stack = [], len = contour.length,
+      pt, start_pt, end_pt, dist, max_dist, le_eps,
+      dx, dy, i, j, k;
+
+  epsilon *= epsilon;
+
+  k = 0;
+
+  for (i = 0; i < 3; ++ i){
+    max_dist = 0;
+
+    k = (k + right_slice.start_index) % len;
+    start_pt = contour[k];
+    if (++ k === len) {k = 0;}
+
+    for (j = 1; j < len; ++ j){
+      pt = contour[k];
+      if (++ k === len) {k = 0;}
+
+      dx = pt.x - start_pt.x;
+      dy = pt.y - start_pt.y;
+      dist = dx * dx + dy * dy;
+
+      if (dist > max_dist){
+        max_dist = dist;
+        right_slice.start_index = j;
+      }
+    }
+  }
+
+  if (max_dist <= epsilon){
+    poly.push( {x: start_pt.x, y: start_pt.y} );
+
+  }else{
+    slice.start_index = k;
+    slice.end_index = (right_slice.start_index += slice.start_index);
+
+    right_slice.start_index -= right_slice.start_index >= len? len: 0;
+    right_slice.end_index = slice.start_index;
+    if (right_slice.end_index < right_slice.start_index){
+      right_slice.end_index += len;
+    }
+
+    stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+    stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+  }
+
+  while(stack.length !== 0){
+    slice = stack.pop();
+
+    end_pt = contour[slice.end_index % len];
+    start_pt = contour[k = slice.start_index % len];
+    if (++ k === len) {k = 0;}
+
+    if (slice.end_index <= slice.start_index + 1){
+      le_eps = true;
+
+    }else{
+      max_dist = 0;
+
+      dx = end_pt.x - start_pt.x;
+      dy = end_pt.y - start_pt.y;
+
+      for (i = slice.start_index + 1; i < slice.end_index; ++ i){
+        pt = contour[k];
+        if (++ k === len) {k = 0;}
+
+        dist = Math.abs( (pt.y - start_pt.y) * dx - (pt.x - start_pt.x) * dy);
+
+        if (dist > max_dist){
+          max_dist = dist;
+          right_slice.start_index = i;
+        }
+      }
+
+      le_eps = max_dist * max_dist <= epsilon * (dx * dx + dy * dy);
+    }
+
+    if (le_eps){
+      poly.push( {x: start_pt.x, y: start_pt.y} );
+
+    }else{
+      right_slice.end_index = slice.end_index;
+      slice.end_index = right_slice.start_index;
+
+      stack.push( {start_index: right_slice.start_index, end_index: right_slice.end_index} );
+      stack.push( {start_index: slice.start_index, end_index: slice.end_index} );
+    }
+  }
+
+  return poly;
+};
+
+CV.warp = function(imageSrc, imageDst, contour, warpSize){
+  var src = imageSrc.data, dst = imageDst.data,
+      width = imageSrc.width, height = imageSrc.height,
+      pos = 0,
+      sx1, sx2, dx1, dx2, sy1, sy2, dy1, dy2, p1, p2, p3, p4,
+      m, r, s, t, u, v, w, x, y, i, j;
+
+  m = CV.getPerspectiveTransform(contour, warpSize - 1);
+
+  r = m[8];
+  s = m[2];
+  t = m[5];
+
+  for (i = 0; i < warpSize; ++ i){
+    r += m[7];
+    s += m[1];
+    t += m[4];
+
+    u = r;
+    v = s;
+    w = t;
+
+    for (j = 0; j < warpSize; ++ j){
+      u += m[6];
+      v += m[0];
+      w += m[3];
+
+      x = v / u;
+      y = w / u;
+
+      sx1 = x >>> 0;
+      sx2 = (sx1 === width - 1)? sx1: sx1 + 1;
+      dx1 = x - sx1;
+      dx2 = 1.0 - dx1;
+
+      sy1 = y >>> 0;
+      sy2 = (sy1 === height - 1)? sy1: sy1 + 1;
+      dy1 = y - sy1;
+      dy2 = 1.0 - dy1;
+
+      p1 = p2 = sy1 * width;
+      p3 = p4 = sy2 * width;
+
+      dst[pos ++] =
+        (dy2 * (dx2 * src[p1 + sx1] + dx1 * src[p2 + sx2]) +
+         dy1 * (dx2 * src[p3 + sx1] + dx1 * src[p4 + sx2]) ) & 0xff;
+
+    }
+  }
+
+  imageDst.width = warpSize;
+  imageDst.height = warpSize;
+
+  return imageDst;
+};
+
+CV.getPerspectiveTransform = function(src, size){
+  var rq = CV.square2quad(src);
+
+  rq[0] /= size;
+  rq[1] /= size;
+  rq[3] /= size;
+  rq[4] /= size;
+  rq[6] /= size;
+  rq[7] /= size;
+
+  return rq;
+};
+
+CV.square2quad = function(src){
+  var sq = [], px, py, dx1, dx2, dy1, dy2, den;
+
+  px = src[0].x - src[1].x + src[2].x - src[3].x;
+  py = src[0].y - src[1].y + src[2].y - src[3].y;
+
+  if (0 === px && 0 === py){
+    sq[0] = src[1].x - src[0].x;
+    sq[1] = src[2].x - src[1].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y;
+    sq[4] = src[2].y - src[1].y;
+    sq[5] = src[0].y;
+    sq[6] = 0;
+    sq[7] = 0;
+    sq[8] = 1;
+
+  }else{
+    dx1 = src[1].x - src[2].x;
+    dx2 = src[3].x - src[2].x;
+    dy1 = src[1].y - src[2].y;
+    dy2 = src[3].y - src[2].y;
+    den = dx1 * dy2 - dx2 * dy1;
+
+    sq[6] = (px * dy2 - dx2 * py) / den;
+    sq[7] = (dx1 * py - px * dy1) / den;
+    sq[8] = 1;
+    sq[0] = src[1].x - src[0].x + sq[6] * src[1].x;
+    sq[1] = src[3].x - src[0].x + sq[7] * src[3].x;
+    sq[2] = src[0].x;
+    sq[3] = src[1].y - src[0].y + sq[6] * src[1].y;
+    sq[4] = src[3].y - src[0].y + sq[7] * src[3].y;
+    sq[5] = src[0].y;
+  }
+
+  return sq;
+};
+
+CV.isContourConvex = function(contour){
+  var orientation = 0, convex = true,
+      len = contour.length, i = 0, j = 0,
+      cur_pt, prev_pt, dxdy0, dydx0, dx0, dy0, dx, dy;
+
+  prev_pt = contour[len - 1];
+  cur_pt = contour[0];
+
+  dx0 = cur_pt.x - prev_pt.x;
+  dy0 = cur_pt.y - prev_pt.y;
+
+  for (; i < len; ++ i){
+    if (++ j === len) {j = 0;}
+
+    prev_pt = cur_pt;
+    cur_pt = contour[j];
+
+    dx = cur_pt.x - prev_pt.x;
+    dy = cur_pt.y - prev_pt.y;
+    dxdy0 = dx * dy0;
+    dydx0 = dy * dx0;
+
+    orientation |= dydx0 > dxdy0? 1: (dydx0 < dxdy0? 2: 3);
+
+    if (3 === orientation){
+        convex = false;
+        break;
+    }
+
+    dx0 = dx;
+    dy0 = dy;
+  }
+
+  return convex;
+};
+
+CV.perimeter = function(poly){
+  var len = poly.length, i = 0, j = len - 1,
+      p = 0.0, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+
+    p += Math.sqrt(dx * dx + dy * dy) ;
+  }
+
+  return p;
+};
+
+CV.minEdgeLength = function(poly){
+  var len = poly.length, i = 0, j = len - 1,
+      min = Infinity, d, dx, dy;
+
+  for (; i < len; j = i ++){
+    dx = poly[i].x - poly[j].x;
+    dy = poly[i].y - poly[j].y;
+
+    d = dx * dx + dy * dy;
+
+    if (d < min){
+      min = d;
+    }
+  }
+
+  return Math.sqrt(min);
+};
+
+CV.countNonZero = function(imageSrc, square){
+  var src = imageSrc.data, height = square.height, width = square.width,
+      pos = square.x + (square.y * imageSrc.width),
+      span = imageSrc.width - width,
+      nz = 0, i, j;
+
+  for (i = 0; i < height; ++ i){
+
+    for (j = 0; j < width; ++ j){
+
+      if ( 0 !== src[pos ++] ){
+        ++ nz;
+      }
+    }
+
+    pos += span;
+  }
+
+  return nz;
+};
+
+CV.binaryBorder = function(imageSrc, dst){
+  var src = imageSrc.data, height = imageSrc.height, width = imageSrc.width,
+      posSrc = 0, posDst = 0, i, j;
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+
+  for (i = 0; i < height; ++ i){
+    dst[posDst ++] = 0;
+
+    for (j = 0; j < width; ++ j){
+      dst[posDst ++] = (0 === src[posSrc ++]? 0: 1);
+    }
+
+    dst[posDst ++] = 0;
+  }
+
+  for (j = -2; j < width; ++ j){
+    dst[posDst ++] = 0;
+  }
+
+  return dst;
+};
+
+/*
+Copyright (c) 2020 Damiano Falcioni
+Copyright (c) 2011 Juan Mellado
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+/*
+References:
+- "ArUco: a minimal library for Augmented Reality applications based on OpenCv"
+  http://www.uco.es/investiga/grupos/ava/node/26
+- "js-aruco: a port to JavaScript of the ArUco library"
+  https://github.com/jcmellado/js-aruco
+*/
+
+var AR = {};
+var CV = this.CV || require('./cv').CV;
+this.AR = AR;
+
+AR.DICTIONARIES = {
+  ARUCO: {
+    nBits: 25,
+    tau: 3,
+    codeList: [0x1084210,0x1084217,0x1084209,0x108420e,0x10842f0,0x10842f7,0x10842e9,0x10842ee,0x1084130,0x1084137,0x1084129,0x108412e,0x10841d0,0x10841d7,0x10841c9,0x10841ce,0x1085e10,0x1085e17,0x1085e09,0x1085e0e,0x1085ef0,0x1085ef7,0x1085ee9,0x1085eee,0x1085d30,0x1085d37,0x1085d29,0x1085d2e,0x1085dd0,0x1085dd7,0x1085dc9,0x1085dce,0x1082610,0x1082617,0x1082609,0x108260e,0x10826f0,0x10826f7,0x10826e9,0x10826ee,0x1082530,0x1082537,0x1082529,0x108252e,0x10825d0,0x10825d7,0x10825c9,0x10825ce,0x1083a10,0x1083a17,0x1083a09,0x1083a0e,0x1083af0,0x1083af7,0x1083ae9,0x1083aee,0x1083930,0x1083937,0x1083929,0x108392e,0x10839d0,0x10839d7,0x10839c9,0x10839ce,0x10bc210,0x10bc217,0x10bc209,0x10bc20e,0x10bc2f0,0x10bc2f7,0x10bc2e9,0x10bc2ee,0x10bc130,0x10bc137,0x10bc129,0x10bc12e,0x10bc1d0,0x10bc1d7,0x10bc1c9,0x10bc1ce,0x10bde10,0x10bde17,0x10bde09,0x10bde0e,0x10bdef0,0x10bdef7,0x10bdee9,0x10bdeee,0x10bdd30,0x10bdd37,0x10bdd29,0x10bdd2e,0x10bddd0,0x10bddd7,0x10bddc9,0x10bddce,0x10ba610,0x10ba617,0x10ba609,0x10ba60e,0x10ba6f0,0x10ba6f7,0x10ba6e9,0x10ba6ee,0x10ba530,0x10ba537,0x10ba529,0x10ba52e,0x10ba5d0,0x10ba5d7,0x10ba5c9,0x10ba5ce,0x10bba10,0x10bba17,0x10bba09,0x10bba0e,0x10bbaf0,0x10bbaf7,0x10bbae9,0x10bbaee,0x10bb930,0x10bb937,0x10bb929,0x10bb92e,0x10bb9d0,0x10bb9d7,0x10bb9c9,0x10bb9ce,0x104c210,0x104c217,0x104c209,0x104c20e,0x104c2f0,0x104c2f7,0x104c2e9,0x104c2ee,0x104c130,0x104c137,0x104c129,0x104c12e,0x104c1d0,0x104c1d7,0x104c1c9,0x104c1ce,0x104de10,0x104de17,0x104de09,0x104de0e,0x104def0,0x104def7,0x104dee9,0x104deee,0x104dd30,0x104dd37,0x104dd29,0x104dd2e,0x104ddd0,0x104ddd7,0x104ddc9,0x104ddce,0x104a610,0x104a617,0x104a609,0x104a60e,0x104a6f0,0x104a6f7,0x104a6e9,0x104a6ee,0x104a530,0x104a537,0x104a529,0x104a52e,0x104a5d0,0x104a5d7,0x104a5c9,0x104a5ce,0x104ba10,0x104ba17,0x104ba09,0x104ba0e,0x104baf0,0x104baf7,0x104bae9,0x104baee,0x104b930,0x104b937,0x104b929,0x104b92e,0x104b9d0,0x104b9d7,0x104b9c9,0x104b9ce,0x1074210,0x1074217,0x1074209,0x107420e,0x10742f0,0x10742f7,0x10742e9,0x10742ee,0x1074130,0x1074137,0x1074129,0x107412e,0x10741d0,0x10741d7,0x10741c9,0x10741ce,0x1075e10,0x1075e17,0x1075e09,0x1075e0e,0x1075ef0,0x1075ef7,0x1075ee9,0x1075eee,0x1075d30,0x1075d37,0x1075d29,0x1075d2e,0x1075dd0,0x1075dd7,0x1075dc9,0x1075dce,0x1072610,0x1072617,0x1072609,0x107260e,0x10726f0,0x10726f7,0x10726e9,0x10726ee,0x1072530,0x1072537,0x1072529,0x107252e,0x10725d0,0x10725d7,0x10725c9,0x10725ce,0x1073a10,0x1073a17,0x1073a09,0x1073a0e,0x1073af0,0x1073af7,0x1073ae9,0x1073aee,0x1073930,0x1073937,0x1073929,0x107392e,0x10739d0,0x10739d7,0x10739c9,0x10739ce,0x1784210,0x1784217,0x1784209,0x178420e,0x17842f0,0x17842f7,0x17842e9,0x17842ee,0x1784130,0x1784137,0x1784129,0x178412e,0x17841d0,0x17841d7,0x17841c9,0x17841ce,0x1785e10,0x1785e17,0x1785e09,0x1785e0e,0x1785ef0,0x1785ef7,0x1785ee9,0x1785eee,0x1785d30,0x1785d37,0x1785d29,0x1785d2e,0x1785dd0,0x1785dd7,0x1785dc9,0x1785dce,0x1782610,0x1782617,0x1782609,0x178260e,0x17826f0,0x17826f7,0x17826e9,0x17826ee,0x1782530,0x1782537,0x1782529,0x178252e,0x17825d0,0x17825d7,0x17825c9,0x17825ce,0x1783a10,0x1783a17,0x1783a09,0x1783a0e,0x1783af0,0x1783af7,0x1783ae9,0x1783aee,0x1783930,0x1783937,0x1783929,0x178392e,0x17839d0,0x17839d7,0x17839c9,0x17839ce,0x17bc210,0x17bc217,0x17bc209,0x17bc20e,0x17bc2f0,0x17bc2f7,0x17bc2e9,0x17bc2ee,0x17bc130,0x17bc137,0x17bc129,0x17bc12e,0x17bc1d0,0x17bc1d7,0x17bc1c9,0x17bc1ce,0x17bde10,0x17bde17,0x17bde09,0x17bde0e,0x17bdef0,0x17bdef7,0x17bdee9,0x17bdeee,0x17bdd30,0x17bdd37,0x17bdd29,0x17bdd2e,0x17bddd0,0x17bddd7,0x17bddc9,0x17bddce,0x17ba610,0x17ba617,0x17ba609,0x17ba60e,0x17ba6f0,0x17ba6f7,0x17ba6e9,0x17ba6ee,0x17ba530,0x17ba537,0x17ba529,0x17ba52e,0x17ba5d0,0x17ba5d7,0x17ba5c9,0x17ba5ce,0x17bba10,0x17bba17,0x17bba09,0x17bba0e,0x17bbaf0,0x17bbaf7,0x17bbae9,0x17bbaee,0x17bb930,0x17bb937,0x17bb929,0x17bb92e,0x17bb9d0,0x17bb9d7,0x17bb9c9,0x17bb9ce,0x174c210,0x174c217,0x174c209,0x174c20e,0x174c2f0,0x174c2f7,0x174c2e9,0x174c2ee,0x174c130,0x174c137,0x174c129,0x174c12e,0x174c1d0,0x174c1d7,0x174c1c9,0x174c1ce,0x174de10,0x174de17,0x174de09,0x174de0e,0x174def0,0x174def7,0x174dee9,0x174deee,0x174dd30,0x174dd37,0x174dd29,0x174dd2e,0x174ddd0,0x174ddd7,0x174ddc9,0x174ddce,0x174a610,0x174a617,0x174a609,0x174a60e,0x174a6f0,0x174a6f7,0x174a6e9,0x174a6ee,0x174a530,0x174a537,0x174a529,0x174a52e,0x174a5d0,0x174a5d7,0x174a5c9,0x174a5ce,0x174ba10,0x174ba17,0x174ba09,0x174ba0e,0x174baf0,0x174baf7,0x174bae9,0x174baee,0x174b930,0x174b937,0x174b929,0x174b92e,0x174b9d0,0x174b9d7,0x174b9c9,0x174b9ce,0x1774210,0x1774217,0x1774209,0x177420e,0x17742f0,0x17742f7,0x17742e9,0x17742ee,0x1774130,0x1774137,0x1774129,0x177412e,0x17741d0,0x17741d7,0x17741c9,0x17741ce,0x1775e10,0x1775e17,0x1775e09,0x1775e0e,0x1775ef0,0x1775ef7,0x1775ee9,0x1775eee,0x1775d30,0x1775d37,0x1775d29,0x1775d2e,0x1775dd0,0x1775dd7,0x1775dc9,0x1775dce,0x1772610,0x1772617,0x1772609,0x177260e,0x17726f0,0x17726f7,0x17726e9,0x17726ee,0x1772530,0x1772537,0x1772529,0x177252e,0x17725d0,0x17725d7,0x17725c9,0x17725ce,0x1773a10,0x1773a17,0x1773a09,0x1773a0e,0x1773af0,0x1773af7,0x1773ae9,0x1773aee,0x1773930,0x1773937,0x1773929,0x177392e,0x17739d0,0x17739d7,0x17739c9,0x17739ce,0x984210,0x984217,0x984209,0x98420e,0x9842f0,0x9842f7,0x9842e9,0x9842ee,0x984130,0x984137,0x984129,0x98412e,0x9841d0,0x9841d7,0x9841c9,0x9841ce,0x985e10,0x985e17,0x985e09,0x985e0e,0x985ef0,0x985ef7,0x985ee9,0x985eee,0x985d30,0x985d37,0x985d29,0x985d2e,0x985dd0,0x985dd7,0x985dc9,0x985dce,0x982610,0x982617,0x982609,0x98260e,0x9826f0,0x9826f7,0x9826e9,0x9826ee,0x982530,0x982537,0x982529,0x98252e,0x9825d0,0x9825d7,0x9825c9,0x9825ce,0x983a10,0x983a17,0x983a09,0x983a0e,0x983af0,0x983af7,0x983ae9,0x983aee,0x983930,0x983937,0x983929,0x98392e,0x9839d0,0x9839d7,0x9839c9,0x9839ce,0x9bc210,0x9bc217,0x9bc209,0x9bc20e,0x9bc2f0,0x9bc2f7,0x9bc2e9,0x9bc2ee,0x9bc130,0x9bc137,0x9bc129,0x9bc12e,0x9bc1d0,0x9bc1d7,0x9bc1c9,0x9bc1ce,0x9bde10,0x9bde17,0x9bde09,0x9bde0e,0x9bdef0,0x9bdef7,0x9bdee9,0x9bdeee,0x9bdd30,0x9bdd37,0x9bdd29,0x9bdd2e,0x9bddd0,0x9bddd7,0x9bddc9,0x9bddce,0x9ba610,0x9ba617,0x9ba609,0x9ba60e,0x9ba6f0,0x9ba6f7,0x9ba6e9,0x9ba6ee,0x9ba530,0x9ba537,0x9ba529,0x9ba52e,0x9ba5d0,0x9ba5d7,0x9ba5c9,0x9ba5ce,0x9bba10,0x9bba17,0x9bba09,0x9bba0e,0x9bbaf0,0x9bbaf7,0x9bbae9,0x9bbaee,0x9bb930,0x9bb937,0x9bb929,0x9bb92e,0x9bb9d0,0x9bb9d7,0x9bb9c9,0x9bb9ce,0x94c210,0x94c217,0x94c209,0x94c20e,0x94c2f0,0x94c2f7,0x94c2e9,0x94c2ee,0x94c130,0x94c137,0x94c129,0x94c12e,0x94c1d0,0x94c1d7,0x94c1c9,0x94c1ce,0x94de10,0x94de17,0x94de09,0x94de0e,0x94def0,0x94def7,0x94dee9,0x94deee,0x94dd30,0x94dd37,0x94dd29,0x94dd2e,0x94ddd0,0x94ddd7,0x94ddc9,0x94ddce,0x94a610,0x94a617,0x94a609,0x94a60e,0x94a6f0,0x94a6f7,0x94a6e9,0x94a6ee,0x94a530,0x94a537,0x94a529,0x94a52e,0x94a5d0,0x94a5d7,0x94a5c9,0x94a5ce,0x94ba10,0x94ba17,0x94ba09,0x94ba0e,0x94baf0,0x94baf7,0x94bae9,0x94baee,0x94b930,0x94b937,0x94b929,0x94b92e,0x94b9d0,0x94b9d7,0x94b9c9,0x94b9ce,0x974210,0x974217,0x974209,0x97420e,0x9742f0,0x9742f7,0x9742e9,0x9742ee,0x974130,0x974137,0x974129,0x97412e,0x9741d0,0x9741d7,0x9741c9,0x9741ce,0x975e10,0x975e17,0x975e09,0x975e0e,0x975ef0,0x975ef7,0x975ee9,0x975eee,0x975d30,0x975d37,0x975d29,0x975d2e,0x975dd0,0x975dd7,0x975dc9,0x975dce,0x972610,0x972617,0x972609,0x97260e,0x9726f0,0x9726f7,0x9726e9,0x9726ee,0x972530,0x972537,0x972529,0x97252e,0x9725d0,0x9725d7,0x9725c9,0x9725ce,0x973a10,0x973a17,0x973a09,0x973a0e,0x973af0,0x973af7,0x973ae9,0x973aee,0x973930,0x973937,0x973929,0x97392e,0x9739d0,0x9739d7,0x9739c9,0x9739ce,0xe84210,0xe84217,0xe84209,0xe8420e,0xe842f0,0xe842f7,0xe842e9,0xe842ee,0xe84130,0xe84137,0xe84129,0xe8412e,0xe841d0,0xe841d7,0xe841c9,0xe841ce,0xe85e10,0xe85e17,0xe85e09,0xe85e0e,0xe85ef0,0xe85ef7,0xe85ee9,0xe85eee,0xe85d30,0xe85d37,0xe85d29,0xe85d2e,0xe85dd0,0xe85dd7,0xe85dc9,0xe85dce,0xe82610,0xe82617,0xe82609,0xe8260e,0xe826f0,0xe826f7,0xe826e9,0xe826ee,0xe82530,0xe82537,0xe82529,0xe8252e,0xe825d0,0xe825d7,0xe825c9,0xe825ce,0xe83a10,0xe83a17,0xe83a09,0xe83a0e,0xe83af0,0xe83af7,0xe83ae9,0xe83aee,0xe83930,0xe83937,0xe83929,0xe8392e,0xe839d0,0xe839d7,0xe839c9,0xe839ce,0xebc210,0xebc217,0xebc209,0xebc20e,0xebc2f0,0xebc2f7,0xebc2e9,0xebc2ee,0xebc130,0xebc137,0xebc129,0xebc12e,0xebc1d0,0xebc1d7,0xebc1c9,0xebc1ce,0xebde10,0xebde17,0xebde09,0xebde0e,0xebdef0,0xebdef7,0xebdee9,0xebdeee,0xebdd30,0xebdd37,0xebdd29,0xebdd2e,0xebddd0,0xebddd7,0xebddc9,0xebddce,0xeba610,0xeba617,0xeba609,0xeba60e,0xeba6f0,0xeba6f7,0xeba6e9,0xeba6ee,0xeba530,0xeba537,0xeba529,0xeba52e,0xeba5d0,0xeba5d7,0xeba5c9,0xeba5ce,0xebba10,0xebba17,0xebba09,0xebba0e,0xebbaf0,0xebbaf7,0xebbae9,0xebbaee,0xebb930,0xebb937,0xebb929,0xebb92e,0xebb9d0,0xebb9d7,0xebb9c9,0xebb9ce,0xe4c210,0xe4c217,0xe4c209,0xe4c20e,0xe4c2f0,0xe4c2f7,0xe4c2e9,0xe4c2ee,0xe4c130,0xe4c137,0xe4c129,0xe4c12e,0xe4c1d0,0xe4c1d7,0xe4c1c9,0xe4c1ce,0xe4de10,0xe4de17,0xe4de09,0xe4de0e,0xe4def0,0xe4def7,0xe4dee9,0xe4deee,0xe4dd30,0xe4dd37,0xe4dd29,0xe4dd2e,0xe4ddd0,0xe4ddd7,0xe4ddc9,0xe4ddce,0xe4a610,0xe4a617,0xe4a609,0xe4a60e,0xe4a6f0,0xe4a6f7,0xe4a6e9,0xe4a6ee,0xe4a530,0xe4a537,0xe4a529,0xe4a52e,0xe4a5d0,0xe4a5d7,0xe4a5c9,0xe4a5ce,0xe4ba10,0xe4ba17,0xe4ba09,0xe4ba0e,0xe4baf0,0xe4baf7,0xe4bae9,0xe4baee,0xe4b930,0xe4b937,0xe4b929,0xe4b92e,0xe4b9d0,0xe4b9d7,0xe4b9c9,0xe4b9ce,0xe74210,0xe74217,0xe74209,0xe7420e,0xe742f0,0xe742f7,0xe742e9,0xe742ee,0xe74130,0xe74137,0xe74129,0xe7412e,0xe741d0,0xe741d7,0xe741c9,0xe741ce,0xe75e10,0xe75e17,0xe75e09,0xe75e0e,0xe75ef0,0xe75ef7,0xe75ee9,0xe75eee,0xe75d30,0xe75d37,0xe75d29,0xe75d2e,0xe75dd0,0xe75dd7,0xe75dc9,0xe75dce,0xe72610,0xe72617,0xe72609,0xe7260e,0xe726f0,0xe726f7,0xe726e9,0xe726ee,0xe72530,0xe72537,0xe72529,0xe7252e,0xe725d0,0xe725d7,0xe725c9,0xe725ce,0xe73a10,0xe73a17,0xe73a09,0xe73a0e,0xe73af0,0xe73af7,0xe73ae9,0xe73aee,0xe73930,0xe73937,0xe73929,0xe7392e,0xe739d0,0xe739d7,0xe739c9]
+  },
+  ARUCO_MIP_36h12: {
+    nBits: 36,
+    tau: 12,
+    codeList: [0xd2b63a09d,0x6001134e5,0x1206fbe72,0xff8ad6cb4,0x85da9bc49,0xb461afe9c,0x6db51fe13,0x5248c541f,0x8f34503,0x8ea462ece,0xeac2be76d,0x1af615c44,0xb48a49f27,0x2e4e1283b,0x78b1f2fa8,0x27d34f57e,0x89222fff1,0x4c1669406,0xbf49b3511,0xdc191cd5d,0x11d7c3f85,0x16a130e35,0xe29f27eff,0x428d8ae0c,0x90d548477,0x2319cbc93,0xc3b0c3dfc,0x424bccc9,0x2a081d630,0x762743d96,0xd0645bf19,0xf38d7fd60,0xc6cbf9a10,0x3c1be7c65,0x276f75e63,0x4490a3f63,0xda60acd52,0x3cc68df59,0xab46f9dae,0x88d533d78,0xb6d62ec21,0xb3c02b646,0x22e56d408,0xac5f5770a,0xaaa993f66,0x4caa07c8d,0x5c9b4f7b0,0xaa9ef0e05,0x705c5750,0xac81f545e,0x735b91e74,0x8cc35cee4,0xe44694d04,0xb5e121de0,0x261017d0f,0xf1d439eb5,0xa1a33ac96,0x174c62c02,0x1ee27f716,0x8b1c5ece9,0x6a05b0c6a,0xd0568dfc,0x192d25e5f,0x1adbeccc8,0xcfec87f00,0xd0b9dde7a,0x88dcef81e,0x445681cb9,0xdbb2ffc83,0xa48d96df1,0xb72cc2e7d,0xc295b53f,0xf49832704,0x9968edc29,0x9e4e1af85,0x8683e2d1b,0x810b45c04,0x6ac44bfe2,0x645346615,0x3990bd598,0x1c9ed0f6a,0xc26729d65,0x83993f795,0x3ac05ac5d,0x357adff3b,0xd5c05565,0x2f547ef44,0x86c115041,0x640fd9e5f,0xce08bbcf7,0x109bb343e,0xc21435c92,0x35b4dfce4,0x459752cf2,0xec915b82c,0x51881eed0,0x2dda7dc97,0x2e0142144,0x42e890f99,0x9a8856527,0x8e80d9d80,0x891cbcf34,0x25dd82410,0x239551d34,0x8fe8f0c70,0x94106a970,0x82609b40c,0xfc9caf36,0x688181d11,0x718613c08,0xf1ab7629,0xa357bfc18,0x4c03b7a46,0x204dedce6,0xad6300d37,0x84cc4cd09,0x42160e5c4,0x87d2adfa8,0x7850e7749,0x4e750fc7c,0xbf2e5dfda,0xd88324da5,0x234b52f80,0x378204514,0xabdf2ad53,0x365e78ef9,0x49caa6ca2,0x3c39ddf3,0xc68c5385d,0x5bfcbbf67,0x623241e21,0xabc90d5cc,0x388c6fe85,0xda0e2d62d,0x10855dfe9,0x4d46efd6b,0x76ea12d61,0x9db377d3d,0xeed0efa71,0xe6ec3ae2f,0x441faee83,0xba19c8ff5,0x313035eab,0x6ce8f7625,0x880dab58d,0x8d3409e0d,0x2be92ee21,0xd60302c6c,0x469ffc724,0x87eebeed3,0x42587ef7a,0x7a8cc4e52,0x76a437650,0x999e41ef4,0x7d0969e42,0xc02baf46b,0x9259f3e47,0x2116a1dc0,0x9f2de4d84,0xeffac29,0x7b371ff8c,0x668339da9,0xd010aee3f,0x1cd00b4c0,0x95070fc3b,0xf84c9a770,0x38f863d76,0x3646ff045,0xce1b96412,0x7a5d45da8,0x14e00ef6c,0x5e95abfd8,0xb2e9cb729,0x36c47dd7,0xb8ee97c6b,0xe9e8f657,0xd4ad2ef1a,0x8811c7f32,0x47bde7c31,0x3adadfb64,0x6e5b28574,0x33e67cd91,0x2ab9fdd2d,0x8afa67f2b,0xe6a28fc5e,0x72049cdbd,0xae65dac12,0x1251a4526,0x1089ab841,0xe2f096ee0,0xb0caee573,0xfd6677e86,0x444b3f518,0xbe8b3a56a,0x680a75cfc,0xac02baea8,0x97d815e1c,0x1d4386e08,0x1a14f5b0e,0xe658a8d81,0xa3868efa7,0x3668a9673,0xe8fc53d85,0x2e2b7edd5,0x8b2470f13,0xf69795f32,0x4589ffc8e,0x2e2080c9c,0x64265f7d,0x3d714dd10,0x1692c6ef1,0x3e67f2f49,0x5041dad63,0x1a1503415,0x64c18c742,0xa72eec35,0x1f0f9dc60,0xa9559bc67,0xf32911d0d,0x21c0d4ffc,0xe01cef5b0,0x4e23a3520,0xaa4f04e49,0xe1c4fcc43,0x208e8f6e8,0x8486774a5,0x9e98c7558,0x2c59fb7dc,0x9446a4613,0x8292dcc2e,0x4d61631,0xd05527809,0xa0163852d,0x8f657f639,0xcca6c3e37,0xcb136bc7a,0xfc5a83e53,0x9aa44fc30,0xbdec1bd3c,0xe020b9f7c,0x4b8f35fb0,0xb8165f637,0x33dc88d69,0x10a2f7e4d,0xc8cb5ff53,0xde259ff6b,0x46d070dd4,0x32d3b9741,0x7075f1c04,0x4d58dbea0]
+  }
+};
+
+AR.Dictionary = function (dicName) {
+  this.codes = {};
+  this.codeList = [];
+  this.tau = 0;
+  this._initialize(dicName);
+};
+
+AR.Dictionary.prototype._initialize = function (dicName) {
+  this.codes = {};
+  this.codeList = [];
+  this.tau = 0;
+  this.nBits = 0;
+  this.markSize = 0;
+  this.dicName = dicName;
+  var dictionary = AR.DICTIONARIES[dicName];
+  if (!dictionary)
+    throw 'The dictionary "' + dicName + '" is not recognized.';
+  
+  this.nBits = dictionary.nBits;
+  this.markSize = Math.sqrt(dictionary.nBits) + 2;
+  for (var i = 0; i < dictionary.codeList.length; i++) {
+    var code = null;
+    if (typeof dictionary.codeList[i] === 'number')
+      code = this._hex2bin(dictionary.codeList[i], dictionary.nBits);
+    if (typeof dictionary.codeList[i] === 'string')
+      code = this._hex2bin(parseInt(dictionary.codeList[i], 16), dictionary.nBits);
+    if (Array.isArray(dictionary.codeList[i])) 
+      code = this._bytes2bin(dictionary.codeList[i], dictionary.nBits);
+    if (code === null) 
+      throw 'Invalid code ' + i + ' in dictionary ' + dicName + ': ' + JSON.stringify(dictionary.codeList[i]);
+    if (code.length != dictionary.nBits)
+      throw 'The code ' + i + ' in dictionary ' + dicName + ' is not ' +  dictionary.nBits + ' bits long but ' + code.length + ': ' + code;
+    this.codeList.push(code);
+    this.codes[code] = {
+      id: i
+    };
+  }
+  this.tau = dictionary.tau || this._calculateTau();
+};
+
+AR.Dictionary.prototype.find = function (bits) {
+  var val = '',
+    i, j;
+  for (i = 0; i < bits.length; i++) {
+    var bitRow = bits[i];
+    for (j = 0; j < bitRow.length; j++) {
+      val += bitRow[j];
+    }
+  }
+  var minFound = this.codes[val];
+  if (minFound)
+    return {
+      id: minFound.id,
+      distance: 0
+    };
+
+  for (i = 0; i < this.codeList.length; i++) {
+    var code = this.codeList[i];
+    var distance = this._hammingDistance(val, code);
+    if (this._hammingDistance(val, code) < this.tau) {
+      if (!minFound || minFound.distance > distance) {
+        minFound = {
+          id: this.codes[code].id,
+          distance: distance
+        };
+      }
+    }
+  }
+  return minFound;
+};
+
+AR.Dictionary.prototype._hex2bin = function (hex, nBits) {
+  return hex.toString(2).padStart(nBits, '0');
+};
+
+AR.Dictionary.prototype._bytes2bin = function (byteList, nBits) {
+  var bits = '', byte;
+  for (byte of byteList) {
+    bits += byte.toString(2).padStart(bits.length + 8 > nBits?nBits - bits.length:8, '0');
+  }
+  return bits;
+};
+
+AR.Dictionary.prototype._hammingDistance = function (str1, str2) {
+  if (str1.length != str2.length)
+    throw 'Hamming distance calculation require inputs of the same length';
+  var distance = 0,
+    i;
+  for (i = 0; i < str1.length; i++)
+    if (str1[i] !== str2[i])
+      distance += 1;
+  return distance;
+};
+
+AR.Dictionary.prototype._calculateTau = function () {
+  var tau = Number.MAX_VALUE;
+  for(var i=0;i<this.codeList.length;i++)
+    for(var j=i+1;j<this.codeList.length;j++) {
+      var distance = this._hammingDistance(this.codeList[i], this.codeList[j]);
+      tau = distance < tau ? distance : tau;
+    }
+  return tau;
+};
+
+AR.Dictionary.prototype.generateSVG = function (id) {
+  var code = this.codeList[id];
+  if (code == null)
+    throw 'The id "' + id + '" is not valid for the dictionary "' + this.dicName + '". ID must be between 0 and ' + (this.codeList.length-1) + ' included.';
+  var size = this.markSize - 2;
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+ (size+4) + ' ' + (size+4) + '">';
+  svg += '<rect x="0" y="0" width="' + (size+4) + '" height="' + (size+4) + '" fill="white"/>';
+  svg += '<rect x="1" y="1" width="' + (size+2) + '" height="' + (size+2) + '" fill="black"/>';
+  for(var y=0;y<size;y++) {
+    for(var x=0;x<size;x++) {
+      if (code[y*size+x]=='1') 
+        svg += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="1" height="1" fill="white"/>';
+    }
+  }
+  svg += '</svg>';
+  return svg;
+};
+
+AR.Marker = function (id, corners, hammingDistance) {
+  this.id = id;
+  this.corners = corners;
+  this.hammingDistance = hammingDistance;
+};
+
+AR.Detector = function (config) {
+  config = config || {};
+  this.grey = new CV.Image();
+  this.thres = new CV.Image();
+  this.homography = new CV.Image();
+  this.binary = [];
+  this.contours = [];
+  this.polys = [];
+  this.candidates = [];
+  config.dictionaryName = config.dictionaryName || 'ARUCO_MIP_36h12';
+  this.dictionary = new AR.Dictionary(config.dictionaryName);
+  this.dictionary.tau = config.maxHammingDistance != null ? config.maxHammingDistance : this.dictionary.tau;
+};
+
+AR.Detector.prototype.detectImage = function (width, height, data) {
+  return this.detect({
+    width: width,
+    height: height,
+    data: data
+  });
+};
+
+AR.Detector.prototype.detectStreamInit = function (width, height, callback) {
+  this.streamConfig = {};
+  this.streamConfig.width = width;
+  this.streamConfig.height = height;
+  this.streamConfig.imageSize = width * height * 4; //provided image must be a sequence of rgba bytes (4 bytes represent a pixel)
+  this.streamConfig.index = 0;
+  this.streamConfig.imageData = new Uint8ClampedArray(this.streamConfig.imageSize);
+  this.streamConfig.callback = callback || function (image, markerList) {};
+};
+
+//accept data chunks of different sizes
+AR.Detector.prototype.detectStream = function (data) {
+  for (var i = 0; i < data.length; i++) {
+    this.streamConfig.imageData[this.streamConfig.index] = data[i];
+    this.streamConfig.index = (this.streamConfig.index + 1) % this.streamConfig.imageSize;
+    if (this.streamConfig.index == 0) {
+      var image = {
+        width: this.streamConfig.width,
+        height: this.streamConfig.height,
+        data: this.streamConfig.imageData
+      };
+      var markerList = this.detect(image);
+      this.streamConfig.callback(image, markerList);
+    }
+  }
+};
+
+AR.Detector.prototype.detectMJPEGStreamInit = function (width, height, callback, decoderFn) {
+  this.mjpeg = {
+    decoderFn: decoderFn,
+    chunks: [],
+    SOI: [0xff, 0xd8],
+    EOI: [0xff, 0xd9]
+  };
+  this.detectStreamInit(width, height, callback);
+};
+
+AR.Detector.prototype.detectMJPEGStream = function (chunk) {
+  var eoiPos = chunk.findIndex(function (element, index, array) {
+    return this.mjpeg.EOI[0] == element && array.length > index + 1 && this.mjpeg.EOI[1] == array[index + 1];
+  });
+  var soiPos = chunk.findIndex(function (element, index, array) {
+    return this.mjpeg.SOI[0] == element && array.length > index + 1 && this.mjpeg.SOI[1] == array[index + 1];
+  });
+
+  if (eoiPos === -1) {
+    this.mjpeg.chunks.push(chunk);
+  } else {
+    var part1 = chunk.slice(0, eoiPos + 2);
+    if (part1.length) {
+      this.mjpeg.chunks.push(part1);
+    }
+    if (this.mjpeg.chunks.length) {
+      var jpegImage = this.mjpeg.chunks.flat();
+      var rgba = this.mjpeg.decoderFn(jpegImage);
+      this.detectStream(rgba);
+    }
+    this.mjpeg.chunks = [];
+  }
+  if (soiPos > -1) {
+    this.mjpeg.chunks = [];
+    this.mjpeg.chunks.push(chunk.slice(soiPos));
+  }
+};
+
+AR.Detector.prototype.detect = function (image) {
+  CV.grayscale(image, this.grey);
+  CV.adaptiveThreshold(this.grey, this.thres, 2, 7);
+
+  this.contours = CV.findContours(this.thres, this.binary);
+  //Scale Fix: https://stackoverflow.com/questions/35936397/marker-detection-on-paper-sheet-using-javascript
+  //this.candidates = this.findCandidates(this.contours, image.width * 0.20, 0.05, 10);
+  this.candidates = this.findCandidates(this.contours, image.width * 0.01, 0.05, 10);
+  this.candidates = this.clockwiseCorners(this.candidates);
+  this.candidates = this.notTooNear(this.candidates, 10);
+
+  return this.findMarkers(this.grey, this.candidates, 49);
+};
+
+AR.Detector.prototype.findCandidates = function (contours, minSize, epsilon, minLength) {
+  var candidates = [],
+    len = contours.length,
+    contour, poly, i;
+
+  this.polys = [];
+
+  for (i = 0; i < len; ++i) {
+    contour = contours[i];
+
+    if (contour.length >= minSize) {
+      poly = CV.approxPolyDP(contour, contour.length * epsilon);
+
+      this.polys.push(poly);
+
+      if ((4 === poly.length) && (CV.isContourConvex(poly))) {
+
+        if (CV.minEdgeLength(poly) >= minLength) {
+          candidates.push(poly);
+        }
+      }
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.clockwiseCorners = function (candidates) {
+  var len = candidates.length,
+    dx1, dx2, dy1, dy2, swap, i;
+
+  for (i = 0; i < len; ++i) {
+    dx1 = candidates[i][1].x - candidates[i][0].x;
+    dy1 = candidates[i][1].y - candidates[i][0].y;
+    dx2 = candidates[i][2].x - candidates[i][0].x;
+    dy2 = candidates[i][2].y - candidates[i][0].y;
+
+    if ((dx1 * dy2 - dy1 * dx2) < 0) {
+      swap = candidates[i][1];
+      candidates[i][1] = candidates[i][3];
+      candidates[i][3] = swap;
+    }
+  }
+
+  return candidates;
+};
+
+AR.Detector.prototype.notTooNear = function (candidates, minDist) {
+  var notTooNear = [],
+    len = candidates.length,
+    dist, dx, dy, i, j, k;
+
+  for (i = 0; i < len; ++i) {
+
+    for (j = i + 1; j < len; ++j) {
+      dist = 0;
+
+      for (k = 0; k < 4; ++k) {
+        dx = candidates[i][k].x - candidates[j][k].x;
+        dy = candidates[i][k].y - candidates[j][k].y;
+
+        dist += dx * dx + dy * dy;
+      }
+
+      if ((dist / 4) < (minDist * minDist)) {
+
+        if (CV.perimeter(candidates[i]) < CV.perimeter(candidates[j])) {
+          candidates[i].tooNear = true;
+        } else {
+          candidates[j].tooNear = true;
+        }
+      }
+    }
+  }
+
+  for (i = 0; i < len; ++i) {
+    if (!candidates[i].tooNear) {
+      notTooNear.push(candidates[i]);
+    }
+  }
+
+  return notTooNear;
+};
+
+AR.Detector.prototype.findMarkers = function (imageSrc, candidates, warpSize) {
+  var markers = [],
+    len = candidates.length,
+    candidate, marker, i;
+
+  for (i = 0; i < len; ++i) {
+    candidate = candidates[i];
+
+    CV.warp(imageSrc, this.homography, candidate, warpSize);
+
+    CV.threshold(this.homography, this.homography, CV.otsu(this.homography));
+
+    marker = this.getMarker(this.homography, candidate);
+    if (marker) {
+      markers.push(marker);
+    }
+  }
+
+  return markers;
+};
+
+AR.Detector.prototype.getMarker = function (imageSrc, candidate) {
+  var markSize = this.dictionary.markSize;
+  var width = (imageSrc.width / markSize) >>> 0,
+    minZero = (width * width) >> 1,
+    bits = [],
+    rotations = [],
+    square, inc, i, j;
+
+  for (i = 0; i < markSize; ++i) {
+    inc = (0 === i || (markSize - 1) === i) ? 1 : (markSize - 1);
+
+    for (j = 0; j < markSize; j += inc) {
+      square = {
+        x: j * width,
+        y: i * width,
+        width: width,
+        height: width
+      };
+      if (CV.countNonZero(imageSrc, square) > minZero) {
+        return null;
+      }
+    }
+  }
+
+  for (i = 0; i < markSize - 2; ++i) {
+    bits[i] = [];
+
+    for (j = 0; j < markSize - 2; ++j) {
+      square = {
+        x: (j + 1) * width,
+        y: (i + 1) * width,
+        width: width,
+        height: width
+      };
+
+      bits[i][j] = CV.countNonZero(imageSrc, square) > minZero ? 1 : 0;
+    }
+  }
+
+  rotations[0] = bits;
+
+  var foundMin = null;
+  var rot = 0;
+  for (i = 0; i < 4; i++) {
+    var found = this.dictionary.find(rotations[i]);
+    if (found && (foundMin === null || found.distance < foundMin.distance)) {
+      foundMin = found;
+      rot = i;
+      if (foundMin.distance === 0)
+        break;
+    }
+    rotations[i + 1] = this.rotate(rotations[i]);
+  }
+
+  if (foundMin)
+    return new AR.Marker(foundMin.id, this.rotate2(candidate, 4 - rot), foundMin.distance);
+
+  return null;
+};
+
+AR.Detector.prototype.rotate = function (src) {
+  var dst = [],
+    len = src.length,
+    i, j;
+
+  for (i = 0; i < len; ++i) {
+    dst[i] = [];
+    for (j = 0; j < src[i].length; ++j) {
+      dst[i][j] = src[src[i].length - j - 1][i];
+    }
+  }
+
+  return dst;
+};
+
+AR.Detector.prototype.rotate2 = function (src, rotation) {
+  var dst = [],
+    len = src.length,
+    i;
+
+  for (i = 0; i < len; ++i) {
+    dst[i] = src[(rotation + i) % len];
+  }
+
+  return dst;
+};
+
+/*
+By downloading, copying, installing or using the software you agree to this
+license. If you do not agree to this license, do not download, install,
+copy or use the software.
+                          License Agreement
+               For Open Source Computer Vision Library
+                       (3-clause BSD License)
+Copyright (C) 2013, OpenCV Foundation, all rights reserved.
+Third party copyrights are property of their respective owners.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+  * Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the names of the copyright holders nor the names of the contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+This software is provided by the copyright holders and contributors "as is" and
+any express or implied warranties, including, but not limited to, the implied
+warranties of merchantability and fitness for a particular purpose are
+disclaimed. In no event shall copyright holders or contributors be liable for
+any direct, indirect, incidental, special, exemplary, or consequential damages
+(including, but not limited to, procurement of substitute goods or services;
+loss of use, data, or profits; or business interruption) however caused
+and on any theory of liability, whether in contract, strict liability,
+or tort (including negligence or otherwise) arising in any way out of
+the use of this software, even if advised of the possibility of such damage.
+*/
+
+//Dictionary extracted from https://github.com/opencv/opencv_contrib/blob/4.x/modules/aruco/src/predefined_dictionaries.hpp
+
+var AR = this.AR || require('../aruco').AR;
+AR.DICTIONARIES['ARUCO_4X4_1000'] = {
+  nBits: 16,
+  tau: null,
+  codeList: [[181,50],[15,154],[51,45],[153,70],[84,158],[121,205],[158,46],[196,242],[254,218],[207,86],[249,145],[17,167],[14,183],[42,15],[36,177],[38,62],[70,101],[102,0],[108,94],[118,175],[134,139],[176,43],[204,213],[221,130],[254,71],[148,113],[172,228],[165,84],[33,35],[52,111],[68,21],[87,178],[158,207],[240,203],[8,174],[9,41],[24,117],[4,255],[13,246],[28,90],[23,24],[42,40],[50,140],[56,178],[36,232],[46,235],[45,63],[75,100],[80,46],[80,19],[81,148],[85,104],[93,65],[95,151],[104,1],[104,103],[97,36],[97,233],[107,18],[111,229],[103,223],[126,27],[128,160],[131,68],[139,162],[147,122],[132,108],[133,42],[133,156],[156,137],[159,161],[187,124],[188,4],[182,91],[191,200],[183,171],[202,31],[201,98],[217,88],[211,213],[204,152],[199,160],[197,55],[233,93],[249,37],[251,187],[238,42],[247,77],[53,117],[138,173],[118,23],[10,207],[6,75],[45,193],[73,216],[67,244],[79,54],[79,211],[105,228],[112,199],[122,110],[180,234],[237,79],[252,231],[254,166],[0,37],[0,67],[10,136],[10,134],[2,111],[0,28],[0,151],[8,55],[10,49],[9,198],[11,1],[9,251],[11,88],[16,130],[24,45],[16,120],[16,115],[18,116],[18,177],[26,249],[19,6],[12,14],[12,241],[4,51],[12,159],[14,242],[14,253],[7,76],[15,164],[7,47],[5,181],[15,145],[7,219],[30,228],[20,57],[29,128],[21,200],[31,139],[21,186],[29,177],[32,128],[40,233],[34,162],[40,83],[42,240],[34,247],[41,64],[33,70],[41,185],[43,156],[43,178],[56,202],[56,46],[48,7],[56,231],[58,73],[58,101],[50,93],[59,136],[57,29],[59,211],[38,71],[39,128],[47,170],[45,20],[37,222],[37,83],[47,119],[52,72],[60,168],[60,65],[52,13],[52,251],[54,154],[61,224],[53,106],[61,9],[61,237],[63,196],[63,108],[55,206],[61,92],[61,118],[55,176],[63,23],[63,255],[72,229],[66,104],[74,45],[65,96],[73,81],[65,221],[75,223],[88,79],[90,72],[88,22],[80,93],[90,250],[90,181],[81,35],[91,138],[89,25],[81,53],[76,105],[70,193],[78,11],[68,95],[78,89],[77,131],[77,125],[71,216],[71,115],[92,133],[94,68],[86,43],[92,187],[85,195],[95,110],[95,235],[93,18],[85,94],[98,112],[98,21],[97,194],[107,32],[99,69],[107,92],[107,91],[120,12],[122,207],[120,127],[121,128],[113,229],[113,116],[121,182],[113,211],[123,51],[100,106],[102,168],[110,167],[110,145],[101,34],[109,203],[103,141],[109,49],[126,128],[126,226],[126,141],[116,210],[124,50],[126,53],[117,171],[119,5],[127,43],[125,218],[127,146],[128,117],[128,243],[129,166],[137,237],[129,252],[152,166],[154,32],[145,67],[153,249],[145,147],[155,212],[132,9],[132,107],[134,196],[142,100],[134,26],[133,78],[141,203],[133,103],[133,175],[133,215],[135,179],[156,225],[156,242],[148,23],[149,0],[149,162],[157,35],[159,98],[157,82],[149,218],[160,197],[170,205],[162,216],[162,87],[169,61],[169,87],[171,82],[163,54],[163,89],[176,244],[184,18],[176,191],[178,157],[187,237],[185,114],[185,150],[164,195],[172,210],[174,177],[165,130],[175,101],[165,123],[175,250],[180,100],[188,98],[180,129],[182,160],[190,238],[190,13],[188,217],[190,248],[181,40],[183,9],[183,210],[192,234],[192,25],[192,253],[200,211],[202,90],[193,77],[201,180],[193,87],[195,152],[195,29],[216,128],[216,239],[218,43],[208,30],[209,5],[211,173],[219,167],[196,201],[204,120],[205,69],[197,11],[207,207],[220,172],[212,2],[220,99],[212,39],[212,245],[214,120],[222,184],[221,230],[213,93],[221,189],[223,29],[226,202],[234,107],[224,180],[226,56],[226,212],[227,34],[225,216],[240,3],[242,204],[248,246],[241,73],[243,234],[241,156],[249,245],[241,59],[236,141],[238,201],[230,15],[228,247],[231,96],[239,232],[237,178],[229,21],[239,209],[244,134],[252,1],[246,195],[244,124],[252,147],[245,66],[253,152],[245,61],[2,189],[0,225],[2,226],[2,174],[8,120],[0,116],[8,158],[8,209],[8,125],[10,50],[10,222],[2,81],[1,162],[3,128],[11,131],[11,75],[11,39],[11,239],[9,182],[9,89],[9,147],[11,248],[3,217],[3,241],[16,196],[24,171],[26,160],[26,4],[26,108],[26,174],[18,137],[16,23],[26,243],[25,64],[17,2],[17,43],[17,207],[27,34],[19,46],[17,21],[19,187],[12,32],[12,201],[12,220],[12,54],[6,20],[6,114],[13,97],[5,13],[13,143],[15,224],[15,73],[7,133],[5,144],[13,51],[15,150],[15,118],[20,96],[28,141],[20,218],[28,115],[30,148],[30,186],[22,217],[30,61],[22,251],[29,233],[29,254],[31,159],[40,139],[32,175],[34,14],[34,169],[42,141],[42,163],[42,239],[40,144],[40,59],[42,88],[34,51],[33,160],[33,2],[33,165],[33,199],[43,3],[35,103],[41,48],[41,210],[43,25],[43,155],[43,151],[56,40],[56,165],[58,134],[50,1],[56,159],[50,210],[58,153],[58,213],[57,232],[59,193],[51,67],[59,231],[49,154],[51,144],[59,158],[36,196],[44,74],[44,173],[44,207],[44,103],[38,234],[46,229],[44,112],[46,18],[46,209],[46,57],[37,100],[37,231],[47,204],[45,188],[45,113],[37,213],[37,155],[39,16],[47,124],[39,242],[39,58],[47,182],[39,211],[47,179],[39,31],[60,75],[54,192],[54,238],[62,233],[52,184],[60,20],[60,82],[52,114],[52,126],[52,191],[62,113],[62,83],[61,140],[53,162],[53,46],[53,45],[55,172],[53,112],[55,250],[63,241],[63,219],[72,196],[72,233],[74,194],[74,65],[66,235],[72,19],[74,216],[66,253],[74,23],[73,99],[67,110],[65,58],[73,177],[65,61],[75,146],[75,155],[67,63],[88,34],[80,170],[88,39],[82,200],[82,132],[82,10],[90,15],[88,152],[88,92],[80,219],[80,247],[90,244],[81,236],[81,66],[81,13],[91,3],[83,235],[81,118],[89,113],[81,147],[83,249],[91,179],[83,151],[76,76],[68,75],[76,35],[70,140],[78,39],[70,144],[78,212],[69,206],[69,229],[69,39],[79,193],[71,5],[69,52],[69,114],[92,200],[92,14],[84,235],[86,137],[86,67],[94,231],[92,112],[84,178],[94,121],[86,243],[93,163],[93,242],[85,29],[93,157],[87,252],[87,210],[95,115],[104,45],[104,195],[104,135],[106,74],[98,105],[96,185],[104,255],[106,220],[106,218],[106,62],[106,81],[106,49],[98,215],[97,204],[107,130],[107,227],[105,58],[97,158],[97,149],[97,117],[105,95],[105,55],[99,218],[112,2],[120,99],[112,79],[114,202],[122,173],[112,123],[122,20],[122,249],[122,211],[122,187],[121,226],[113,41],[123,103],[113,208],[121,57],[115,48],[115,185],[115,83],[115,255],[108,136],[100,9],[108,67],[102,6],[102,131],[100,176],[100,218],[110,159],[103,200],[111,238],[109,59],[111,210],[116,128],[124,171],[126,104],[126,2],[124,156],[116,54],[124,17],[126,222],[126,182],[118,219],[125,196],[125,138],[117,109],[119,136],[119,32],[119,65],[117,56],[117,190],[125,155],[119,87],[136,40],[128,172],[136,13],[136,103],[130,78],[138,161],[130,43],[128,24],[136,249],[128,157],[138,156],[130,49],[138,117],[130,151],[129,9],[129,235],[129,7],[139,40],[139,172],[131,46],[131,229],[129,80],[137,50],[139,122],[139,150],[131,125],[144,135],[154,252],[146,245],[145,170],[147,65],[147,37],[155,235],[153,52],[145,247],[155,218],[147,86],[132,66],[140,129],[140,79],[134,72],[134,166],[142,3],[134,227],[134,111],[142,175],[132,94],[132,119],[134,250],[142,30],[142,55],[135,10],[143,138],[143,38],[135,33],[135,13],[133,114],[135,62],[156,67],[158,97],[148,88],[148,248],[156,50],[148,118],[148,177],[148,221],[148,155],[156,219],[158,156],[158,210],[150,25],[158,177],[149,105],[159,109],[151,43],[149,182],[149,185],[157,61],[157,87],[168,236],[168,37],[162,172],[162,2],[170,102],[170,143],[170,231],[168,48],[168,122],[168,246],[168,147],[162,20],[170,52],[162,114],[170,242],[162,241],[161,64],[169,10],[161,38],[169,197],[169,207],[161,52],[169,18],[161,250],[171,152],[163,247],[176,6],[176,69],[184,141],[178,132],[184,240],[184,85],[178,118],[186,145],[178,113],[185,192],[185,66],[185,42],[179,140],[179,202],[187,102],[179,15],[177,218],[187,20],[187,246],[179,19],[164,104],[172,44],[172,161],[172,235],[172,199],[164,103],[166,192],[174,224],[166,35],[173,232],[165,204],[167,236],[173,124],[165,26],[165,145],[173,25],[165,151],[180,109],[190,203],[188,58],[188,245],[190,189],[190,243],[181,37],[181,143],[183,104],[191,228],[189,254],[189,157],[181,245],[181,243],[191,176],[183,90],[191,62],[183,57],[191,213],[183,29],[191,53],[183,127],[200,1],[192,165],[194,130],[200,189],[194,252],[202,145],[194,91],[201,68],[193,42],[195,192],[201,122],[193,185],[201,117],[193,247],[203,177],[208,108],[216,135],[208,175],[218,196],[210,12],[218,9],[208,48],[216,148],[208,58],[208,182],[208,117],[210,118],[218,93],[218,53],[210,23],[217,2],[211,232],[211,229],[209,154],[209,246],[209,81],[219,20],[211,62],[211,211],[196,96],[204,167],[198,66],[198,71],[206,231],[196,92],[204,29],[204,53],[198,188],[205,168],[197,12],[197,228],[197,194],[205,45],[205,89],[205,149],[197,147],[199,95],[212,197],[222,136],[214,36],[222,236],[214,226],[222,198],[222,35],[220,220],[220,26],[212,17],[222,84],[214,148],[222,157],[221,129],[213,165],[215,172],[215,102],[223,169],[213,220],[221,31],[223,240],[226,72],[226,232],[226,7],[224,93],[234,245],[235,38],[235,237],[225,82],[225,126],[233,219],[248,6],[240,238],[248,161],[250,0],[250,194],[240,155],[250,244],[250,60],[242,252],[242,189],[242,147],[241,96],[249,236],[241,70],[249,225],[243,72],[243,174],[243,193],[243,139],[243,167],[241,115],[241,151],[243,244],[251,50],[228,7],[230,77],[236,85],[237,192],[237,133],[239,162],[231,78],[229,213],[239,80],[244,34],[244,137],[244,41],[246,106],[254,11],[254,111],[244,149],[244,53],[244,31],[246,176],[245,232],[245,197],[253,35],[255,192],[247,204],[247,233],[245,188],[253,246],[245,217],[253,151],[253,63],[255,156],[255,90],[247,254],[255,17],[247,191]]
+};
+
+
+</script>
 <script>
 /* ================== CÂU HỎI CÓ SẴN: [câu hỏi, đúng, sai, sai, sai] ================== */
 const BO_CAU = {"toan": [["Trong số 778.636, chữ số 8 có giá trị bằng bao nhiêu?", "8.000", "800", "80.000", "8", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Trong số 207.622, chữ số 7 có giá trị bằng bao nhiêu?", "7.000", "700", "70.000", "7", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Trong số 334.130, chữ số 4 có giá trị bằng bao nhiêu?", "4.000", "400", "40.000", "4", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 12 × 13 = ?", "156", "168", "143", "169", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 16 + 2 × 9 = ?", "34", "162", "41", "27", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 12 + 5 × 8 = ?", "52", "136", "68", "25", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 10 + 7 × 7 = ?", "59", "119", "77", "24", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 14 + 3 × 7 = ?", "35", "119", "49", "24", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: (25 − 6) × 6 = ?", "114", "−11", "25", "144", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: (49 − 4) × 6 = ?", "270", "25", "51", "290", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 2² + 7 × 2 = ?", "18", "22", "11", "19", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 4² + 9 × 2 = ?", "34", "50", "26", "25", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 2⁵ là bao nhiêu?", "32", "10", "16", "34", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 3⁴ là bao nhiêu?", "81", "12", "27", "84", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 5³ là bao nhiêu?", "125", "15", "25", "130", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 10⁴ là bao nhiêu?", "10.000", "40", "1.000", "10.010", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 2⁶ là bao nhiêu?", "64", "12", "32", "66", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Giá trị của 4³ là bao nhiêu?", "64", "12", "16", "68", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Viết gọn tích 2 · 2 · 2 · 2 · 2 dưới dạng lũy thừa:", "2⁵", "5²", "2 · 5", "10", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Tính: 3² · 3³ (viết dưới dạng lũy thừa)", "3⁵", "3⁶", "9⁵", "3¹", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 2?", "532", "699", "667", "219", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 2?", "618", "921", "987", "507", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 5?", "530", "677", "924", "689", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 5?", "150", "821", "786", "834", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 3?", "741", "817", "790", "580", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 3?", "831", "658", "673", "511", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 9?", "918", "762", "613", "815", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây chia hết cho 9?", "711", "569", "922", "635", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây là số nguyên tố?", "89", "63", "45", "51", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây là số nguyên tố?", "89", "75", "81", "77", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nào sau đây là số nguyên tố?", "79", "85", "95", "25", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nguyên tố nhỏ nhất là số nào?", "2", "1", "0", "3", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Số nguyên tố chẵn duy nhất là số nào?", "2", "4", "0", "6", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Phân tích 60 ra thừa số nguyên tố được:", "2² · 3 · 5", "2 · 3 · 10", "4 · 15", "2³ · 3 · 5", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["ƯCLN(24, 30) bằng bao nhiêu?", "6", "12", "120", "1", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["ƯCLN(15, 21) bằng bao nhiêu?", "3", "6", "105", "1", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["ƯCLN(48, 60) bằng bao nhiêu?", "12", "24", "240", "1", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["ƯCLN(20, 28) bằng bao nhiêu?", "4", "8", "140", "1", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["ƯCLN(18, 63) bằng bao nhiêu?", "9", "18", "126", "1", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["BCNN(7, 15) bằng bao nhiêu?", "105", "210", "1", "112", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["BCNN(6, 11) bằng bao nhiêu?", "66", "132", "1", "72", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["BCNN(12, 5) bằng bao nhiêu?", "60", "120", "1", "72", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["BCNN(12, 8) bằng bao nhiêu?", "24", "96", "4", "36", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["BCNN(9, 6) bằng bao nhiêu?", "18", "54", "3", "27", "Toán 6 (KNTT) – Chương II. Tính chia hết trong tập hợp các số tự nhiên"], ["Tính: (−20) + 13 = ?", "−7", "7", "−33", "33", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: (−2) + 21 = ?", "19", "−19", "−23", "23", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: (−5) + 25 = ?", "20", "−20", "−30", "30", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: 13 − 18 = ?", "−5", "5", "31", "−31", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: 10 − 19 = ?", "−9", "9", "29", "−29", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: 9 − 25 = ?", "−16", "16", "34", "−34", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: (−7) × 6 = ?", "−42", "42", "−1", "−43", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Tính: (−8) × 8 = ?", "−64", "64", "0", "−65", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Buổi sáng nhiệt độ là −3°C, buổi trưa tăng thêm 7°C. Nhiệt độ buổi trưa là bao nhiêu °C?", "4", "−10", "−4", "7", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Số nào lớn nhất trong các số: −7; −2; −10; −5?", "−2", "−7", "−10", "−5", "Toán 6 (KNTT) – Chương III. Số nguyên"], ["Rút gọn phân số 12/18 đến tối giản được:", "2/3", "1", "6/9", "3/2", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Rút gọn phân số 15/25 đến tối giản được:", "3/5", "4/5", "7/12", "5/3", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Rút gọn phân số 24/36 đến tối giản được:", "2/3", "1", "12/18", "3/2", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Rút gọn phân số 14/21 đến tối giản được:", "2/3", "1", "7/10", "3/2", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Tính: 1/4 + 2/4 = ?", "3/4", "3/8", "-1/4", "1", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Tính: 1/3 + 1/6 = ?", "1/2", "2/9", "1/6", "1", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Tính: 2/5 + 1/10 = ?", "1/2", "3/15", "3/10", "1", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Tính: 3/4 + 1/8 = ?", "7/8", "4/12", "5/8", "1", "Toán 6 (KNTT) – Chương VI. Phân số"], ["2/3 của 18 là bao nhiêu?", "12", "15", "6", "27", "Toán 6 (KNTT) – Chương VI. Phân số"], ["3/4 của 20 là bao nhiêu?", "15", "19", "5", "14", "Toán 6 (KNTT) – Chương VI. Phân số"], ["2/5 của 35 là bao nhiêu?", "14", "19", "7", "13", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Phân số nào lớn nhất: 1/2; 2/3; 3/5; 1/4?", "2/3", "1/2", "3/5", "1/4", "Toán 6 (KNTT) – Chương VI. Phân số"], ["Tính: 2,5 + 1,75 = ?", "4,25", "5,25", "4,15", "4,26", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Tính: 3,6 + 4,25 = ?", "7,85", "8,85", "7,75", "7,86", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Tính: 10,05 + 2,5 = ?", "12,55", "13,55", "12,45", "12,56", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Tính: 1,5 × 4 = ?", "6", "7", "5,5", "0,6", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Tính: 0,25 × 8 = ?", "2", "3", "8,25", "0,2", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Làm tròn số 3,476 đến hàng phần mười được:", "3,5", "3,4", "3,48", "3", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Làm tròn số 12,349 đến hàng phần trăm được:", "12,35", "12,34", "12,3", "12,4", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["10% của 250 là bao nhiêu?", "25", "50", "225", "260", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["25% của 80 là bao nhiêu?", "20", "40", "60", "105", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["50% của 64 là bao nhiêu?", "32", "64", "37", "114", "Toán 6 (KNTT) – Chương VII. Số thập phân"], ["Hình chữ nhật có chiều dài 8 cm, chiều rộng 5 cm. Diện tích là bao nhiêu cm²?", "40", "26", "13", "80", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình chữ nhật có chiều dài 12 cm, chiều rộng 7 cm. Diện tích là bao nhiêu cm²?", "84", "38", "19", "168", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình chữ nhật có chiều dài 9 m, chiều rộng 4 m. Chu vi là bao nhiêu m?", "26", "36", "13", "27", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình vuông có cạnh 6 cm. Diện tích là bao nhiêu cm²?", "36", "24", "12", "42", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình vuông có cạnh 11 cm. Diện tích là bao nhiêu cm²?", "121", "44", "22", "132", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình thoi có hai đường chéo dài 6 cm và 8 cm. Diện tích là bao nhiêu cm²?", "24", "48", "14", "28", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình bình hành có cạnh đáy 10 cm, chiều cao 4 cm. Diện tích là bao nhiêu cm²?", "40", "20", "28", "14", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình thang có hai đáy 6 cm, 10 cm và chiều cao 5 cm. Diện tích là bao nhiêu cm²?", "40", "80", "21", "300", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Hình nào sau đây có tâm đối xứng?", "Hình tròn", "Tam giác đều", "Hình thang cân", "Chữ cái A", "Toán 6 (KNTT) – Chương V. Tính đối xứng của hình phẳng trong tự nhiên"], ["Tam giác đều có mấy trục đối xứng?", "3", "1", "2", "0", "Toán 6 (KNTT) – Chương V. Tính đối xứng của hình phẳng trong tự nhiên"], ["Hình vuông có mấy trục đối xứng?", "4", "2", "1", "8", "Toán 6 (KNTT) – Chương V. Tính đối xứng của hình phẳng trong tự nhiên"], ["Lục giác đều có mấy cạnh?", "6", "5", "8", "4", "Toán 6 (KNTT) – Chương IV. Một số hình phẳng trong thực tiễn"], ["Nếu M là trung điểm của đoạn AB dài 10 cm thì AM dài bao nhiêu cm?", "5", "10", "20", "2", "Toán 6 (KNTT) – Chương VIII. Những hình hình học cơ bản"], ["Tung một đồng xu 20 lần, có 12 lần mặt sấp. Xác suất thực nghiệm mặt sấp là:", "12/20 = 3/5", "8/20", "1/2", "12/8", "Toán 6 (KNTT) – Chương IX. Dữ liệu và xác suất thực nghiệm"], ["Điểm kiểm tra 5 bạn: 7, 8, 9, 6, 10. Điểm trung bình là bao nhiêu?", "8", "7", "9", "40", "Toán 6 (KNTT) – Chương IX. Dữ liệu và xác suất thực nghiệm"], ["Biểu đồ dùng hình ảnh (ví dụ biểu tượng 🍎) để biểu diễn số liệu gọi là gì?", "Biểu đồ tranh", "Biểu đồ cột kép", "Bảng số liệu", "Sơ đồ tư duy", "Toán 6 (KNTT) – Chương IX. Dữ liệu và xác suất thực nghiệm"], ["Góc có số đo 90° gọi là góc gì?", "Góc vuông", "Góc nhọn", "Góc tù", "Góc bẹt", "Toán 6 (KNTT) – Chương VIII. Những hình hình học cơ bản"], ["Góc bẹt có số đo bằng bao nhiêu độ?", "180°", "90°", "360°", "100°", "Toán 6 (KNTT) – Chương VIII. Những hình hình học cơ bản"], ["Số La Mã XIV biểu diễn số nào?", "14", "16", "9", "41", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Cho tập hợp A = {2; 4; 6; 8}. Tập hợp A có bao nhiêu phần tử?", "4", "3", "8", "5", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Cho B = {1; 3; 5}. Cách viết nào đúng?", "3 ∈ B", "3 ∉ B", "2 ∈ B", "5 ∉ B", "Toán 6 (KNTT) – Chương I. Tập hợp các số tự nhiên"], ["Qua hai điểm phân biệt vẽ được bao nhiêu đường thẳng?", "Đúng một đường thẳng", "Hai đường thẳng", "Vô số đường thẳng", "Không vẽ được", "Toán 6 (KNTT) – Chương VIII. Những hình hình học cơ bản"], ["Góc có số đo 120° là góc gì?", "Góc tù", "Góc nhọn", "Góc vuông", "Góc bẹt", "Toán 6 (KNTT) – Chương VIII. Những hình hình học cơ bản"], ["Hình nào có trục đối xứng nhưng KHÔNG có tâm đối xứng?", "Tam giác đều", "Hình vuông", "Hình chữ nhật", "Hình tròn", "Toán 6 (KNTT) – Chương V. Tính đối xứng của hình phẳng trong tự nhiên"]], "van": [["“Bài học đường đời đầu tiên” được trích từ tác phẩm nào?", "Dế Mèn phiêu lưu kí", "Đất rừng phương Nam", "Hoàng tử bé", "Võ sĩ bọ ngựa", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Tác giả của “Dế Mèn phiêu lưu kí” là ai?", "Tô Hoài", "Nguyễn Tuân", "Thạch Lam", "Tạ Duy Anh", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Trong “Bài học đường đời đầu tiên”, Dế Mèn trêu chọc ai khiến Dế Choắt bị hại?", "Chị Cốc", "Chị Nhà Trò", "Bác Xiến Tóc", "Anh Gọng Vó", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["“Bài học đường đời đầu tiên” được kể theo ngôi thứ mấy?", "Ngôi thứ nhất (Dế Mèn xưng “tôi”)", "Ngôi thứ ba", "Ngôi thứ hai", "Không có người kể", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Truyện có nhân vật là loài vật được nhân hóa, viết cho thiếu nhi, gọi là truyện gì?", "Truyện đồng thoại", "Truyền thuyết", "Hồi kí", "Truyện lịch sử", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Ai đã khuyên Dế Mèn: “Ở đời mà có thói hung hăng bậy bạ… thì sớm muộn rồi cũng mang vạ vào mình”?", "Dế Choắt", "Chị Cốc", "Mẹ Dế Mèn", "Bác Xiến Tóc", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["“Nếu cậu muốn có một người bạn…” được trích từ tác phẩm nào?", "Hoàng tử bé", "Không gia đình", "Những tấm lòng cao cả", "Nhóc Ni-cô-la", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Tác giả của “Hoàng tử bé” là ai?", "Xanh-tê-xu-pe-ri (Pháp)", "An-đéc-xen (Đan Mạch)", "Ta-go (Ấn Độ)", "Mô-pa-xăng (Pháp)", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Trong đoạn trích “Nếu cậu muốn có một người bạn…”, con vật trò chuyện với hoàng tử bé là con gì?", "Con cáo", "Con rắn", "Con cừu", "Con chim", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Theo con cáo, “cảm hóa” có nghĩa là gì?", "Tạo ra sự ràng buộc, gắn bó với nhau", "Bắt người khác nghe lời mình", "Đi săn cùng nhau", "Dạy cho ai đó một bài học", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Bài thơ “Bắt nạt” là của tác giả nào?", "Nguyễn Thế Hoàng Linh", "Xuân Quỳnh", "Mai Văn Phấn", "Lâm Thị Mỹ Dạ", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["Bài thơ “Bắt nạt” muốn nhắn nhủ điều gì?", "Đừng bắt nạt, hãy sống thân thiện, chan hòa", "Phải mạnh mẽ để bắt nạt lại", "Nên tránh xa bạn bè", "Chỉ nên chơi với người lớn", "Ngữ văn 6 (KNTT) – Bài 1. Tôi và các bạn"], ["“Chuyện cổ tích về loài người” là bài thơ của ai?", "Xuân Quỳnh", "Tố Hữu", "Trần Đăng Khoa", "Nguyễn Khoa Điềm", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Theo “Chuyện cổ tích về loài người”, trên Trái Đất ai được sinh ra trước nhất?", "Trẻ con", "Mặt trời", "Cây cỏ", "Người mẹ", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["“Chuyện cổ tích về loài người” được viết theo thể thơ nào?", "Thơ năm chữ", "Thơ lục bát", "Thơ bảy chữ", "Thơ tám chữ", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Bài thơ “Mây và sóng” là của nhà thơ nào?", "Ta-go (Ấn Độ)", "Pu-skin (Nga)", "Lý Bạch (Trung Quốc)", "Hô-me (Hy Lạp)", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Trong “Mây và sóng”, vì sao em bé từ chối lời rủ đi chơi của mây và sóng?", "Vì thương mẹ, không muốn xa mẹ", "Vì sợ nước", "Vì bị ốm", "Vì phải đi học", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Trong “Mây và sóng”, em bé nghĩ ra trò chơi nào?", "Con là mây và mẹ là trăng", "Con là chim và mẹ là cây", "Con là gió và mẹ là mây", "Con là thuyền và mẹ là biển", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["“Bức tranh của em gái tôi” là truyện của tác giả nào?", "Tạ Duy Anh", "Tô Hoài", "Thạch Lam", "Nguyễn Nhật Ánh", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Người em gái trong “Bức tranh của em gái tôi” tên là gì?", "Kiều Phương", "Hiên", "Lan", "Mị Nương", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Kiều Phương đã tự chế màu vẽ từ thứ gì?", "Nhọ nồi", "Lá cây khô", "Phấn trắng", "Bột gạo", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Bức tranh đoạt giải của Kiều Phương có tên là gì?", "Anh trai tôi", "Em gái tôi", "Gia đình tôi", "Ngôi nhà của em", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Đứng trước bức tranh em gái vẽ mình, người anh có tâm trạng thế nào?", "Ngỡ ngàng, hãnh diện rồi xấu hổ", "Tức giận, ghen tị", "Vui vẻ, kiêu căng", "Thờ ơ, không quan tâm", "Ngữ văn 6 (KNTT) – Bài 2. Gõ cửa trái tim"], ["Tác giả của truyện “Cô bé bán diêm” là ai?", "An-đéc-xen (Đan Mạch)", "Anh em Grim (Đức)", "Ta-go (Ấn Độ)", "Pu-skin (Nga)", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Câu chuyện “Cô bé bán diêm” diễn ra vào thời điểm nào?", "Đêm giao thừa", "Đêm Trung thu", "Sáng mùng một Tết", "Một buổi trưa hè", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Lần quẹt que diêm đầu tiên, cô bé nhìn thấy gì?", "Một lò sưởi bằng sắt", "Một con ngỗng quay", "Một cây thông Nô-en", "Người bà", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Trong các lần quẹt diêm, người thân nào hiện lên trước mắt cô bé?", "Người bà", "Người mẹ", "Người bố", "Người anh", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["“Gió lạnh đầu mùa” là truyện ngắn của ai?", "Thạch Lam", "Nam Cao", "Tô Hoài", "Nguyễn Tuân", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Nhà văn Thạch Lam là thành viên của nhóm văn chương nào?", "Tự lực văn đoàn", "Xuân Thu nhã tập", "Nhóm Sáng tạo", "Nhóm Văn nghệ quân đội", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Trong “Gió lạnh đầu mùa”, chị em Sơn đã đem cho bé Hiên thứ gì?", "Chiếc áo bông cũ", "Chiếc chăn len", "Đôi giày mới", "Chiếc mũ len", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Chiếc áo bông mà Sơn đem cho Hiên vốn là của ai?", "Em Duyên – em gái đã mất của Sơn", "Chị Lan", "Mẹ của Sơn", "Bé Hiên", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Bài thơ “Con chào mào” là của tác giả nào?", "Mai Văn Phấn", "Xuân Quỳnh", "Huy Cận", "Nguyễn Thế Hoàng Linh", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Trong cụm danh từ “tất cả những học sinh lớp 6”, danh từ trung tâm là từ nào?", "học sinh", "tất cả", "những", "lớp 6", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Cụm từ nào sau đây là cụm động từ?", "đang chạy rất nhanh", "một ngôi nhà đẹp", "rất xanh tươi", "những bông hoa", "Ngữ văn 6 (KNTT) – Bài 3. Yêu thương và chia sẻ"], ["Ca dao Việt Nam thường được sáng tác theo thể thơ nào?", "Lục bát", "Thất ngôn tứ tuyệt", "Thơ năm chữ", "Thơ tự do", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Một cặp câu thơ lục bát gồm những dòng nào?", "Một dòng 6 tiếng và một dòng 8 tiếng", "Hai dòng 6 tiếng", "Hai dòng 8 tiếng", "Một dòng 7 tiếng và một dòng 8 tiếng", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Trong thơ lục bát, tiếng thứ 6 của dòng 6 vần với tiếng thứ mấy của dòng 8?", "Tiếng thứ 6", "Tiếng thứ 8", "Tiếng thứ 4", "Tiếng thứ 2", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Bài thơ “Chuyện cổ nước mình” là của ai?", "Lâm Thị Mỹ Dạ", "Xuân Quỳnh", "Tố Hữu", "Trần Đăng Khoa", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Bài thơ “Chuyện cổ nước mình” được viết theo thể thơ nào?", "Lục bát", "Thơ năm chữ", "Thơ bốn chữ", "Thơ tự do", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["“Cây tre Việt Nam” là bài kí của tác giả nào?", "Thép Mới", "Nguyễn Tuân", "Thạch Lam", "Võ Quảng", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Bài “Cây tre Việt Nam” vốn được viết để làm gì?", "Làm lời bình cho bộ phim tài liệu cùng tên", "Làm lời một bài hát", "Làm kịch bản một vở chèo", "Làm bài phát biểu ở trường", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Theo “Cây tre Việt Nam”, tre là người bạn thân của ai?", "Người nông dân Việt Nam", "Người thợ mỏ", "Người đánh cá", "Người buôn bán", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Từ “chân” trong câu nào được dùng với nghĩa gốc?", "Bé bị đau chân.", "Chân bàn bị gãy.", "Chân núi phủ sương.", "Mây bay cuối chân trời.", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Từ “đường” trong “cân một cân đường” và “con đường làng” có quan hệ gì?", "Từ đồng âm", "Từ đa nghĩa", "Từ trái nghĩa", "Từ láy", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["“Áo chàm đưa buổi phân li” – “áo chàm” chỉ người dân Việt Bắc. Đây là biện pháp tu từ gì?", "Hoán dụ", "Ẩn dụ", "So sánh", "Nhân hóa", "Ngữ văn 6 (KNTT) – Bài 4. Quê hương yêu dấu"], ["Bài kí “Cô Tô” là của nhà văn nào?", "Nguyễn Tuân", "Tô Hoài", "Thép Mới", "Thạch Lam", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Văn bản “Cô Tô” thuộc thể loại nào?", "Kí", "Truyện cổ tích", "Thơ lục bát", "Truyền thuyết", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Quần đảo Cô Tô thuộc tỉnh nào?", "Quảng Ninh", "Hải Phòng", "Quảng Bình", "Khánh Hòa", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Trong “Cô Tô”, mặt trời mọc trên biển được so sánh với gì?", "Lòng đỏ một quả trứng thiên nhiên", "Một quả bóng đỏ", "Một chiếc mâm bạc", "Một ngọn đuốc", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Theo SGK, Hang Én nằm ở tỉnh nào?", "Quảng Bình (nay thuộc tỉnh Quảng Trị)", "Quảng Ninh", "Lào Cai", "Cao Bằng", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Hang Én nằm trong vườn quốc gia nào?", "Phong Nha – Kẻ Bàng", "Cúc Phương", "Cát Tiên", "Ba Vì", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Vì sao hang có tên là Hang Én?", "Vì có rất nhiều chim én sinh sống", "Vì hang có hình con chim én", "Vì người tìm ra hang tên là Én", "Vì hang rất hẹp", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Thể loại ghi chép về chuyến đi, những điều mắt thấy tai nghe ở nơi đến, gọi là gì?", "Du kí", "Hồi kí", "Truyện cổ tích", "Truyền thuyết", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["“Thời thơ ấu của Hon-đa” thuộc thể loại nào?", "Hồi kí", "Truyện đồng thoại", "Thơ", "Truyền thuyết", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Hon-đa (Honda Soichiro) là người sáng lập hãng nào?", "Hãng ô tô, xe máy Honda (Nhật Bản)", "Hãng máy tính Apple (Mỹ)", "Hãng điện thoại Samsung (Hàn Quốc)", "Hãng đồ chơi Lego (Đan Mạch)", "Ngữ văn 6 (KNTT) – Bài 5. Những nẻo đường xứ sở"], ["Truyện “Thánh Gióng” thuộc thể loại nào?", "Truyền thuyết", "Truyện cổ tích", "Truyện ngụ ngôn", "Truyện cười", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Thánh Gióng ra đời vào đời vua Hùng thứ mấy?", "Thứ sáu", "Thứ mười tám", "Thứ nhất", "Thứ ba", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Trong truyện “Thánh Gióng”, giặc nào sang xâm lược nước ta?", "Giặc Ân", "Giặc Minh", "Giặc Nguyên", "Giặc Tống", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Khi roi sắt gãy, Gióng đã dùng gì để đánh giặc?", "Nhổ những cụm tre bên đường", "Dùng tay không", "Dùng gươm báu", "Dùng cung tên", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Đánh tan giặc xong, Gióng cưỡi ngựa bay về trời ở núi nào?", "Núi Sóc", "Núi Tản Viên", "Núi Yên Tử", "Núi Bà Đen", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Hội Gióng (văn bản “Ai ơi mồng 9 tháng 4”) diễn ra vào ngày nào?", "Mồng 9 tháng 4 âm lịch", "Mồng 10 tháng 3 âm lịch", "Rằm tháng Giêng", "Mồng 5 tháng 5 âm lịch", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Truyện “Sơn Tinh, Thủy Tinh” xảy ra vào đời vua Hùng thứ mấy?", "Thứ mười tám", "Thứ sáu", "Thứ nhất", "Thứ mười", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Lễ vật vua Hùng đòi là gì?", "Voi chín ngà, gà chín cựa, ngựa chín hồng mao", "Trâu chín sừng, lợn chín móng, gà chín cựa", "Voi trắng, ngựa đen, gà vàng", "Một trăm ván cơm nếp, một trăm nệp bánh chưng", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Ai mang lễ vật đến trước và cưới được Mị Nương?", "Sơn Tinh", "Thủy Tinh", "Thánh Gióng", "Lạc Long Quân", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Truyện “Sơn Tinh, Thủy Tinh” giải thích hiện tượng tự nhiên nào?", "Lũ lụt xảy ra hằng năm", "Động đất", "Hạn hán", "Mưa đá", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Truyền thuyết khác truyện cổ tích ở điểm nào?", "Thường gắn với nhân vật, sự kiện lịch sử", "Luôn có nhân vật là loài vật", "Luôn gây cười", "Không có yếu tố kì ảo", "Ngữ văn 6 (KNTT) – Bài 6. Chuyện kể về những người anh hùng"], ["Truyện “Thạch Sanh” thuộc thể loại nào?", "Truyện cổ tích", "Truyền thuyết", "Truyện cười", "Truyện ngụ ngôn", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Theo truyện, Thạch Sanh vốn là ai đầu thai xuống trần?", "Thái tử con Ngọc Hoàng", "Con trai vua Thủy Tề", "Con của Lạc Long Quân", "Một vị tướng nhà trời", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Kẻ nhiều lần lừa lọc, hãm hại Thạch Sanh là ai?", "Lý Thông", "Chằn tinh", "Hoàng tử các nước", "Vua Thủy Tề", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Thạch Sanh đã tiêu diệt những quái vật nào?", "Chằn tinh và đại bàng", "Hồ tinh và mộc tinh", "Rắn thần và hổ dữ", "Ngư tinh và quạ thần", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Tiếng đàn thần của Thạch Sanh đã chữa khỏi bệnh gì cho công chúa?", "Bệnh câm", "Bệnh mù", "Bệnh sốt", "Bệnh điếc", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Niêu cơm thần của Thạch Sanh có điều gì kì lạ?", "Ăn mãi không hết", "Tự nấu chín", "Biết nói", "Biến thành vàng", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Trong “Cây khế”, chim thần trả ơn người em bằng cách nào?", "Chở ra đảo lấy vàng", "Tặng một cây đàn", "Dạy phép thần", "Mang về một con trâu", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Trong “Cây khế”, chim dặn người em may túi bao nhiêu gang?", "Ba gang", "Mười hai gang", "Một gang", "Chín gang", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Vì sao người anh trong “Cây khế” bị rơi xuống biển?", "Vì tham lam lấy quá nhiều vàng", "Vì chim bị bệnh", "Vì gặp bão", "Vì người em đẩy xuống", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Truyện “Vua chích chòe” là truyện cổ tích của ai?", "Anh em Grim (Đức)", "An-đéc-xen (Đan Mạch)", "Ta-go (Ấn Độ)", "Ê-dốp (Hy Lạp)", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Truyện cổ tích thường kết thúc thế nào?", "Có hậu: ở hiền gặp lành, ác giả ác báo", "Luôn buồn, không có hậu", "Không có kết thúc", "Nhân vật chính luôn thua", "Ngữ văn 6 (KNTT) – Bài 7. Thế giới cổ tích"], ["Văn bản “Xem người ta kìa!” là của tác giả nào?", "Lạc Thanh", "Thép Mới", "Hồ Thanh Trang", "Ngọc Phú", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["“Xem người ta kìa!” thuộc loại văn bản nào?", "Văn bản nghị luận", "Truyện cổ tích", "Thơ lục bát", "Hồi kí", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Thông điệp chính của “Xem người ta kìa!” là gì?", "Hòa đồng với mọi người nhưng vẫn giữ nét riêng của mình", "Phải làm giống hệt người khác", "Không nên chơi với ai", "Chỉ nghe theo bố mẹ", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Văn bản “Hai loại khác biệt” là của ai?", "Giong-mi Mun", "Gô-xi-nhi", "An-đéc-xen", "Mô-pa-xăng", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Nhân vật chính trong văn bản “Bài tập làm văn” là ai?", "Cậu bé Ni-cô-la", "Hoàng tử bé", "Dế Mèn", "Cô bé bán diêm", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Văn bản nghị luận thường có các yếu tố nào?", "Ý kiến, lí lẽ, bằng chứng", "Nhân vật, cốt truyện, lời thoại", "Vần, nhịp, khổ thơ", "Hình ảnh, âm thanh, màu sắc", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Trong văn nghị luận, “bằng chứng” là gì?", "Những ví dụ cụ thể (sự việc, số liệu…) để chứng minh lí lẽ", "Câu mở đầu bài viết", "Ý kiến riêng không cần chứng minh", "Lời kể của nhân vật", "Ngữ văn 6 (KNTT) – Bài 8. Khác biệt và gần gũi"], ["Văn bản “Trái Đất – cái nôi của sự sống” là của tác giả nào?", "Hồ Thanh Trang", "Lạc Thanh", "Thép Mới", "Hà My", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["“Trái Đất – cái nôi của sự sống” thuộc loại văn bản nào?", "Văn bản thông tin", "Văn bản nghị luận", "Truyện cổ tích", "Thơ năm chữ", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["Theo văn bản, điều gì khiến Trái Đất có sự sống?", "Có nước tồn tại ở thể lỏng", "Có nhiều núi lửa", "Ở xa Mặt Trời nhất", "Không có không khí", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["Văn bản “Các loài chung sống với nhau như thế nào?” là của ai?", "Ngọc Phú", "Hồ Thanh Trang", "Nguyễn Tuân", "Tạ Duy Anh", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["Văn bản thông tin thường dùng phương tiện phi ngôn ngữ nào?", "Hình ảnh, sơ đồ, số liệu", "Vần và nhịp", "Lời thoại nhân vật", "Yếu tố kì ảo", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["Sa-pô của một bài báo là gì?", "Đoạn ngắn dưới nhan đề, tóm tắt nội dung chính", "Lời kết bài", "Tên tác giả", "Hình minh họa", "Ngữ văn 6 (KNTT) – Bài 9. Trái Đất – ngôi nhà chung"], ["Từ nào sau đây là từ láy?", "lấp lánh", "nhà cửa", "sách vở", "quần áo", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["Từ nào sau đây là từ ghép?", "bàn ghế", "xinh xắn", "lung linh", "rì rào", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["“Mặt trời đỏ như quả cầu lửa.” Câu văn dùng biện pháp tu từ gì?", "So sánh", "Ẩn dụ", "Hoán dụ", "Điệp ngữ", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["“Người Cha mái tóc bạc / Đốt lửa cho anh nằm” – “Người Cha” chỉ Bác Hồ. Đây là biện pháp gì?", "Ẩn dụ", "So sánh", "Hoán dụ", "Liệt kê", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["“Tre giữ làng, giữ nước, giữ mái nhà tranh, giữ đồng lúa chín.” Câu văn dùng biện pháp gì?", "Điệp ngữ", "So sánh", "Hoán dụ", "Nói quá", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["“Ông trời mặc áo giáp đen ra trận.” Câu thơ dùng biện pháp tu từ gì?", "Nhân hóa", "So sánh", "Hoán dụ", "Điệp ngữ", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["Dấu ngoặc kép thường được dùng để làm gì?", "Đánh dấu lời dẫn trực tiếp hoặc từ ngữ có ý nghĩa đặc biệt", "Kết thúc câu hỏi", "Ngăn cách các vế câu ghép", "Liệt kê sự vật", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["Dấu chấm phẩy thường dùng để làm gì?", "Đánh dấu ranh giới giữa các bộ phận trong phép liệt kê phức tạp", "Kết thúc câu cảm thán", "Bắt đầu lời thoại", "Thay cho dấu chấm hỏi", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["Từ nào sau đây là từ mượn tiếng Anh?", "in-tơ-nét", "dòng sông", "ngọn núi", "mái nhà", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"], ["“Sáng nay, em đến trường sớm.” Trạng ngữ trong câu là gì?", "Sáng nay", "em", "đến trường", "sớm", "Ngữ văn 6 (KNTT) – Thực hành tiếng Việt"]], "su": [["Lịch sử là gì?", "Những gì đã diễn ra trong quá khứ", "Những việc sẽ xảy ra trong tương lai", "Chỉ là truyện cổ tích", "Những việc đang xảy ra hôm nay", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Học lịch sử giúp chúng ta điều gì?", "Hiểu cội nguồn dân tộc và rút ra bài học cho hiện tại", "Biết trước tương lai", "Chỉ để thuộc nhiều năm tháng", "Không giúp được gì", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Trống đồng Đông Sơn thuộc loại tư liệu lịch sử nào?", "Tư liệu hiện vật", "Tư liệu truyền miệng", "Tư liệu chữ viết", "Tư liệu điện tử", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Truyền thuyết “Thánh Gióng” thuộc loại tư liệu lịch sử nào?", "Tư liệu truyền miệng", "Tư liệu hiện vật", "Tư liệu chữ viết", "Tư liệu hình ảnh", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám thuộc loại tư liệu nào?", "Tư liệu chữ viết", "Tư liệu truyền miệng", "Tư liệu điện tử", "Tư liệu âm thanh", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Tư liệu gốc là gì?", "Tư liệu ra đời vào thời điểm diễn ra sự kiện, liên quan trực tiếp đến sự kiện", "Tư liệu được viết lại rất lâu sau đó", "Truyện do người đời sau sáng tác", "Tranh vẽ minh họa trong sách", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Âm lịch được tính dựa vào chuyển động nào?", "Mặt Trăng quay quanh Trái Đất", "Trái Đất quay quanh Mặt Trời", "Trái Đất tự quay quanh trục", "Mặt Trời quay quanh Trái Đất", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Dương lịch được tính dựa vào chuyển động nào?", "Trái Đất quay quanh Mặt Trời", "Mặt Trăng quay quanh Trái Đất", "Mặt Trăng tự quay", "Các ngôi sao", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Một thế kỉ là bao nhiêu năm?", "100 năm", "10 năm", "1000 năm", "50 năm", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Một thiên niên kỉ là bao nhiêu năm?", "1000 năm", "100 năm", "10 năm", "10 000 năm", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Một thập kỉ là bao nhiêu năm?", "10 năm", "100 năm", "12 năm", "1000 năm", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Năm 2026 thuộc thế kỉ nào?", "Thế kỉ XXI", "Thế kỉ XX", "Thế kỉ XXII", "Thế kỉ XIX", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Năm 40 (khởi nghĩa Hai Bà Trưng) thuộc thế kỉ nào?", "Thế kỉ I", "Thế kỉ IV", "Thế kỉ II", "Thế kỉ X", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Năm 179 TCN cách năm 2026 bao nhiêu năm?", "2205 năm", "1847 năm", "2026 năm", "2195 năm", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Công lịch lấy năm nào làm năm đầu tiên của Công nguyên?", "Năm tương truyền Chúa Giê-su ra đời", "Năm Kim tự tháp được xây", "Năm Trái Đất hình thành", "Năm nước Văn Lang ra đời", "Lịch sử 6 (KNTT) – Chương 1. Vì sao phải học lịch sử?"], ["Quá trình tiến hóa của loài người diễn ra theo thứ tự nào?", "Vượn người → Người tối cổ → Người tinh khôn", "Người tinh khôn → Vượn người → Người tối cổ", "Người tối cổ → Vượn người → Người tinh khôn", "Vượn người → Người tinh khôn → Người tối cổ", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Ở Việt Nam, dấu tích Người tối cổ được tìm thấy ở hang Thẩm Khuyên, Thẩm Hai thuộc tỉnh nào?", "Lạng Sơn", "Thanh Hóa", "Nghệ An", "Hòa Bình", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Di chỉ Núi Đọ – nơi tìm thấy nhiều công cụ đá cũ – thuộc tỉnh nào?", "Thanh Hóa", "Lạng Sơn", "Phú Thọ", "Quảng Ninh", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Tổ chức xã hội đầu tiên của loài người là gì?", "Bầy người nguyên thủy", "Thị tộc", "Bộ lạc", "Nhà nước", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Thị tộc là nhóm người như thế nào?", "Gồm vài thế hệ có chung huyết thống", "Gồm nhiều bộ lạc", "Gồm những người không quen biết", "Gồm vua và quan lại", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Nhiều thị tộc sống gần nhau, có quan hệ họ hàng hợp thành gì?", "Bộ lạc", "Bầy người", "Quốc gia", "Gia đình", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Người nguyên thủy sống chủ yếu bằng cách nào?", "Săn bắt, hái lượm", "Buôn bán đường biển", "Làm việc trong nhà máy", "Trồng cây công nghiệp", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Văn hóa nào sau đây thuộc thời kì đồ đá ở Việt Nam?", "Văn hóa Hòa Bình", "Văn hóa Đông Sơn", "Văn hóa Gò Mun", "Văn hóa Óc Eo", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Kim loại đầu tiên con người phát hiện và sử dụng là gì?", "Đồng đỏ", "Sắt", "Nhôm", "Thép", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Các văn hóa Phùng Nguyên, Đồng Đậu, Gò Mun gắn với thời kì nào ở Việt Nam?", "Thời kì sử dụng đồng", "Thời kì đồ đá cũ", "Thời kì đồ sắt hiện đại", "Thời kì máy móc", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Nhờ công cụ kim loại, xã hội nguyên thủy có chuyển biến gì?", "Sản xuất phát triển, xuất hiện của cải dư thừa và phân hóa giàu nghèo", "Con người quay lại sống trong hang", "Mọi người đều giàu như nhau", "Không có gì thay đổi", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Người tối cổ đã biết làm gì để sưởi ấm, nướng chín thức ăn?", "Sử dụng lửa", "Dùng điện", "Dùng than đá", "Dùng khí đốt", "Lịch sử 6 (KNTT) – Chương 2. Thời kì nguyên thủy"], ["Ai Cập cổ đại hình thành bên dòng sông nào?", "Sông Nin", "Sông Hằng", "Hoàng Hà", "Sông Ti-gơ-rơ", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Lưỡng Hà cổ đại nằm giữa hai con sông nào?", "Ơ-phrát và Ti-gơ-rơ", "Sông Ấn và sông Hằng", "Hoàng Hà và Trường Giang", "Sông Nin và sông Ơ-phrát", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Kim tự tháp Ai Cập được xây dựng để làm gì?", "Làm lăng mộ cho các pha-ra-ông", "Làm cung điện", "Làm chợ", "Làm trường học", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Vua Ai Cập cổ đại được gọi là gì?", "Pha-ra-ông", "Thiên tử", "Hoàng đế", "Ra-gia", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Người Ai Cập cổ đại giỏi hình học vì phải thường xuyên làm việc gì?", "Đo đạc lại ruộng đất sau mỗi mùa lũ sông Nin", "Đi biển buôn bán", "Xây đấu trường", "Viết sử thi", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Người Lưỡng Hà cổ đại sáng tạo hệ đếm lấy số nào làm cơ sở?", "Số 60", "Số 10", "Số 2", "Số 12", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Người Ai Cập cổ đại viết chữ trên vật liệu gì?", "Giấy pa-pi-rút", "Giấy dó", "Thẻ tre", "Lụa", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Chữ viết của người Lưỡng Hà gọi là gì?", "Chữ hình nêm", "Chữ tượng hình", "Chữ Phạn", "Chữ La-tinh", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Bộ luật nổi tiếng của Lưỡng Hà cổ đại là bộ luật nào?", "Luật Ham-mu-ra-bi", "Luật Hồng Đức", "Luật La Mã", "Luật Gia Long", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Công trình “vườn treo Ba-bi-lon” thuộc nền văn minh nào?", "Lưỡng Hà", "Ai Cập", "Ấn Độ", "Hy Lạp", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Ấn Độ cổ đại hình thành bên những dòng sông nào?", "Sông Ấn và sông Hằng", "Sông Nin và Hoàng Hà", "Ơ-phrát và Ti-gơ-rơ", "Sông Hồng và sông Mã", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Trong chế độ đẳng cấp Vác-na ở Ấn Độ, đẳng cấp cao nhất là đẳng cấp nào?", "Bra-man (tăng lữ)", "Su-đra", "Vai-si-a", "Ksa-tri-a", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Đạo Phật ra đời ở đâu?", "Ấn Độ", "Trung Quốc", "Ai Cập", "Hy Lạp", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Người Ấn Độ cổ đại đã có phát minh nổi bật nào về toán học?", "Chữ số 0", "Chữ số La Mã", "Định lí Py-ta-go", "Hệ đếm 60", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Hai bộ sử thi nổi tiếng của Ấn Độ là gì?", "Ma-ha-bha-ra-ta và Ra-ma-y-a-na", "I-li-át và Ô-đi-xê", "Kinh Thi và Sử kí", "Gin-ga-mét và Kinh Thánh", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Văn minh Trung Quốc cổ đại hình thành bên những dòng sông nào?", "Hoàng Hà và Trường Giang", "Sông Ấn và sông Hằng", "Sông Nin", "Sông Mê Công", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Năm 221 TCN, ai đã thống nhất Trung Quốc?", "Tần Thủy Hoàng", "Lưu Bang", "Khổng Tử", "Tùy Văn Đế", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Công trình phòng thủ nổi tiếng của Trung Quốc cổ đại là gì?", "Vạn Lí Trường Thành", "Kim tự tháp", "Đền Pác-tê-nông", "Đấu trường Cô-li-dê", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Phát minh nào sau đây là của người Trung Quốc cổ đại?", "Giấy, la bàn, thuốc súng, kĩ thuật in", "Chữ số 0", "Chữ cái La-tinh", "Giấy pa-pi-rút", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Người sáng lập Nho giáo là ai?", "Khổng Tử", "Tần Thủy Hoàng", "Thích Ca Mâu Ni", "Hô-me", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Tác giả của bộ “Sử kí” nổi tiếng của Trung Quốc là ai?", "Tư Mã Thiên", "Khổng Tử", "Tần Thủy Hoàng", "Lý Bạch", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Ở Hy Lạp cổ đại, thành bang nào nổi tiếng với nền dân chủ?", "A-ten", "Rô-ma", "Ba-bi-lon", "Mem-phít", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Nhà nước La Mã cổ đại ra đời trên bán đảo nào?", "Bán đảo I-ta-li-a", "Bán đảo Ban-căng", "Bán đảo Ả Rập", "Bán đảo Đông Dương", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Nhà bác học Hy Lạp cổ đại nào nổi tiếng với nguyên lí về lực đẩy của nước?", "Ác-si-mét", "Hô-me", "Khổng Tử", "Tư Mã Thiên", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Đền Pác-tê-nông là công trình kiến trúc của nước nào?", "Hy Lạp", "La Mã", "Ai Cập", "Ấn Độ", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Đấu trường Cô-li-dê là công trình nổi tiếng của nước nào?", "La Mã", "Hy Lạp", "Lưỡng Hà", "Trung Quốc", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Thế vận hội Ô-lim-pic bắt nguồn từ đâu?", "Hy Lạp cổ đại", "La Mã cổ đại", "Ai Cập cổ đại", "Trung Quốc cổ đại", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Hai bộ sử thi “I-li-át” và “Ô-đi-xê” là của ai?", "Hô-me", "Py-ta-go", "Ác-si-mét", "Khổng Tử", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Hệ chữ cái nào của người La Mã đang được nhiều nước, kể cả Việt Nam, sử dụng?", "Chữ cái La-tinh", "Chữ hình nêm", "Chữ tượng hình", "Chữ Phạn", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Nhà toán học nào sau đây là người Hy Lạp cổ đại?", "Py-ta-go", "Khổng Tử", "Tư Mã Thiên", "Tần Thủy Hoàng", "Lịch sử 6 (KNTT) – Chương 3. Xã hội cổ đại"], ["Ngành kinh tế chính của cư dân Đông Nam Á thời cổ là gì?", "Trồng lúa nước", "Chăn nuôi du mục", "Khai thác dầu mỏ", "Công nghiệp chế tạo", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Quốc gia sơ kì nào sau đây từng tồn tại trên lãnh thổ Việt Nam ngày nay?", "Phù Nam", "Sri Vi-giay-a", "Ma-ga-đa", "Ba-bi-lon", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Đền Ăng-co Vát là công trình nổi tiếng của nước nào?", "Cam-pu-chia", "Thái Lan", "In-đô-nê-xi-a", "Lào", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Khu đền Bô-rô-bu-đua nằm ở nước nào?", "In-đô-nê-xi-a", "Cam-pu-chia", "Mi-an-ma", "Ma-lai-xi-a", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Vương quốc Sri Vi-giay-a ra đời ở đảo Xu-ma-tra thuộc nước nào ngày nay?", "In-đô-nê-xi-a", "Phi-líp-pin", "Thái Lan", "Việt Nam", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Các dân tộc Đông Nam Á tiếp thu tôn giáo nào từ Ấn Độ?", "Phật giáo và Hin-đu giáo", "Thiên chúa giáo", "Hồi giáo trước tiên", "Đạo giáo", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Chữ viết cổ của nhiều dân tộc Đông Nam Á (như chữ Chăm cổ, Khơ-me cổ) được sáng tạo dựa trên chữ nào?", "Chữ Phạn của Ấn Độ", "Chữ Hán", "Chữ La-tinh", "Chữ hình nêm", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Đông Nam Á tiếp thu văn hóa Ấn Độ và Trung Quốc theo cách nào?", "Chọn lọc và sáng tạo cho phù hợp với văn hóa của mình", "Sao chép nguyên vẹn", "Hoàn toàn từ chối", "Bỏ hết văn hóa bản địa", "Lịch sử 6 (KNTT) – Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp Công nguyên đến thế kỉ X"], ["Nhà nước Văn Lang ra đời vào khoảng thời gian nào?", "Thế kỉ VII TCN", "Thế kỉ I", "Thế kỉ X", "Năm 938", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Kinh đô của nước Văn Lang ở đâu?", "Phong Châu (Phú Thọ)", "Cổ Loa (Hà Nội)", "Hoa Lư (Ninh Bình)", "Thăng Long", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Người đứng đầu nhà nước Văn Lang là ai?", "Hùng Vương", "An Dương Vương", "Lạc tướng", "Bồ chính", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Giúp việc cho vua Hùng trong triều là ai?", "Lạc hầu, Lạc tướng", "Thừa tướng, Thái úy", "Tri huyện, Tri phủ", "Bồ chính", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Người đứng đầu các chiềng, chạ thời Văn Lang gọi là gì?", "Bồ chính", "Lạc tướng", "Lạc hầu", "Thái thú", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Nước Văn Lang được chia thành bao nhiêu bộ?", "15 bộ", "12 bộ", "10 bộ", "20 bộ", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Ai là người lập ra nước Âu Lạc?", "Thục Phán (An Dương Vương)", "Hùng Vương", "Triệu Đà", "Lý Bí", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Công trình quân sự nổi tiếng của nước Âu Lạc là gì?", "Thành Cổ Loa", "Thành nhà Hồ", "Hoàng thành Thăng Long", "Thành Đại La", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Di tích thành Cổ Loa nay thuộc địa phương nào?", "Thành phố Hà Nội", "Tỉnh Phú Thọ", "Tỉnh Ninh Bình", "Tỉnh Bắc Ninh", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Vũ khí nổi tiếng của quân Âu Lạc là gì?", "Nỏ Liên Châu (bắn nhiều mũi tên)", "Súng thần công", "Giáo mác bằng sắt hiện đại", "Đại bác", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Năm 179 TCN, nước Âu Lạc rơi vào tay ai?", "Triệu Đà", "Tô Định", "Lưu Hoằng Tháo", "Tần Thủy Hoàng", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Phong tục nào sau đây có từ thời Văn Lang – Âu Lạc?", "Ăn trầu, nhuộm răng, làm bánh chưng bánh giầy", "Đón Nô-en", "Ăn bánh mì", "Mặc com-lê", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Các triều đại phong kiến phương Bắc thực hiện chính sách gì về văn hóa đối với người Việt?", "Đồng hóa: truyền bá chữ Hán, Nho giáo", "Bảo tồn tiếng Việt", "Dạy chữ Quốc ngữ", "Khuyến khích lễ hội dân gian", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Chính quyền đô hộ phương Bắc nắm độc quyền những mặt hàng nào?", "Sắt và muối", "Lúa và gạo", "Vải và lụa", "Trầu và cau", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Khởi nghĩa Hai Bà Trưng nổ ra vào năm nào?", "Năm 40", "Năm 248", "Năm 542", "Năm 938", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Khởi nghĩa Hai Bà Trưng chống lại ách đô hộ của triều đại nào?", "Nhà Hán", "Nhà Ngô", "Nhà Lương", "Nhà Đường", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Khởi nghĩa Bà Triệu nổ ra năm 248 ở vùng núi Nưa thuộc tỉnh nào?", "Thanh Hóa", "Hà Nội", "Nghệ An", "Phú Thọ", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Năm 544, Lý Bí lên ngôi và đặt tên nước là gì?", "Vạn Xuân", "Đại Việt", "Đại Cồ Việt", "Văn Lang", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Lý Bí lên ngôi vua, xưng là gì?", "Lý Nam Đế", "Mai Hắc Đế", "Bố Cái Đại vương", "An Dương Vương", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Triệu Quang Phục lấy nơi nào làm căn cứ kháng chiến chống quân Lương?", "Đầm Dạ Trạch", "Núi Nưa", "Hát Môn", "Sông Bạch Đằng", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Mai Thúc Loan khởi nghĩa năm 713 và được gọi là gì?", "Mai Hắc Đế", "Lý Nam Đế", "Bố Cái Đại vương", "Triệu Việt Vương", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Phùng Hưng được nhân dân tôn là gì?", "Bố Cái Đại vương", "Mai Hắc Đế", "Lý Nam Đế", "An Dương Vương", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Trong hơn 1000 năm Bắc thuộc, người Việt vẫn giữ được điều gì?", "Tiếng nói và phong tục tập quán của dân tộc", "Chữ La-tinh", "Đạo Thiên chúa", "Tiền giấy", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Năm 905, ai đã nhân cơ hội nhà Đường suy yếu, giành quyền tự chủ?", "Khúc Thừa Dụ", "Ngô Quyền", "Dương Đình Nghệ", "Phùng Hưng", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Năm 931, ai đã đánh đuổi quân Nam Hán, làm chủ thành Đại La?", "Dương Đình Nghệ", "Khúc Thừa Dụ", "Ngô Quyền", "Lý Bí", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Chiến thắng Bạch Đằng của Ngô Quyền diễn ra năm nào?", "Năm 938", "Năm 40", "Năm 544", "Năm 1288", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Trong trận Bạch Đằng năm 938, Ngô Quyền đã dùng cách đánh nào?", "Cắm cọc gỗ đầu bịt sắt dưới lòng sông, lợi dụng thủy triều", "Đắp đê chặn sông", "Đốt thuyền giặc bằng tên lửa", "Đào hầm chông trên bộ", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Chiến thắng Bạch Đằng năm 938 có ý nghĩa gì?", "Chấm dứt hơn 1000 năm Bắc thuộc, mở ra thời kì độc lập", "Lập ra nước Văn Lang", "Thống nhất Trung Quốc", "Mở đầu thời kì Bắc thuộc", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Quân xâm lược bị Ngô Quyền đánh bại trên sông Bạch Đằng năm 938 là quân nào?", "Quân Nam Hán", "Quân Nguyên Mông", "Quân Tống", "Quân Minh", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Năm 939, Ngô Quyền xưng vương và đóng đô ở đâu?", "Cổ Loa", "Phong Châu", "Hoa Lư", "Thăng Long", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Thể chế chính trị nổi bật của thành bang A-ten cổ đại là gì?", "Nền dân chủ cổ đại", "Quân chủ chuyên chế", "Chế độ phong kiến", "Chế độ thực dân", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Vương quốc Chăm-pa được hình thành từ khoảng thế kỉ nào?", "Thế kỉ II", "Thế kỉ VII TCN", "Thế kỉ X", "Thế kỉ XV", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Khu di tích tháp Chăm nổi tiếng – Thánh địa Mỹ Sơn – nằm ở tỉnh nào?", "Quảng Nam (nay thuộc TP Đà Nẵng)", "An Giang", "Ninh Bình", "Phú Thọ", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Vương quốc Phù Nam hình thành vào khoảng thế kỉ I ở vùng nào?", "Nam Bộ Việt Nam", "Bắc Bộ Việt Nam", "Tây Nguyên", "Bắc Trung Bộ", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"], ["Cảng thị Óc Eo của vương quốc Phù Nam nay thuộc tỉnh nào?", "An Giang", "Thanh Hóa", "Khánh Hòa", "Cà Mau", "Lịch sử 6 (KNTT) – Chương 5. Việt Nam từ khoảng thế kỉ VII TCN đến đầu thế kỉ X"]], "dia": [["Kinh tuyến gốc (0°) đi qua đài thiên văn nào?", "Grin-uých (Luân Đôn, Anh)", "Pa-ri (Pháp)", "Bắc Kinh (Trung Quốc)", "Oa-sinh-tơn (Hoa Kỳ)", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Vĩ tuyến gốc (0°) còn được gọi là gì?", "Xích đạo", "Chí tuyến Bắc", "Vòng cực Bắc", "Kinh tuyến gốc", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Vĩ tuyến là gì?", "Vòng tròn trên bề mặt Địa Cầu song song với Xích đạo", "Đường nối cực Bắc với cực Nam", "Đường đi của tàu biển", "Đường biên giới", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Các vĩ tuyến nằm từ Xích đạo đến cực Bắc gọi là gì?", "Vĩ tuyến Bắc", "Vĩ tuyến Nam", "Kinh tuyến Đông", "Kinh tuyến Tây", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Tỉ lệ bản đồ cho biết điều gì?", "Mức độ thu nhỏ khoảng cách trên bản đồ so với thực tế", "Nhiệt độ của vùng đất", "Số dân của vùng đất", "Màu sắc của các vùng", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Kinh tuyến là gì?", "Đường nối cực Bắc với cực Nam trên bề mặt quả Địa Cầu", "Vòng tròn song song với Xích đạo", "Đường bờ biển", "Đường biên giới quốc gia", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Tọa độ địa lí của một điểm gồm những gì?", "Kinh độ và vĩ độ", "Độ cao và độ sâu", "Nhiệt độ và độ ẩm", "Diện tích và dân số", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Trên bản đồ có tỉ lệ 1 : 100 000, 1 cm trên bản đồ ứng với bao nhiêu ngoài thực tế?", "1 km", "100 m", "10 km", "100 km", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Trên bản đồ tỉ lệ 1 : 200 000, khoảng cách 5 cm ứng với bao nhiêu km ngoài thực tế?", "10 km", "1 km", "20 km", "100 km", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Trên bản đồ, đầu phía trên của kinh tuyến thường chỉ hướng nào?", "Hướng Bắc", "Hướng Nam", "Hướng Đông", "Hướng Tây", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Kí hiệu bản đồ có những dạng chính nào?", "Kí hiệu điểm, đường, diện tích", "Kí hiệu tròn, vuông, tam giác", "Kí hiệu chữ, số, màu", "Kí hiệu sông, núi, biển", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Phần nào của bản đồ giải thích ý nghĩa các kí hiệu?", "Bảng chú giải", "Tỉ lệ bản đồ", "Tên bản đồ", "Lưới kinh, vĩ tuyến", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Lược đồ trí nhớ là gì?", "Bản vẽ đơn giản về một nơi hay đường đi, vẽ theo trí nhớ", "Bản đồ in trong sách giáo khoa", "Ảnh chụp từ vệ tinh", "Quả Địa Cầu thu nhỏ", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Bản đồ có tỉ lệ nào sau đây thể hiện chi tiết nhất?", "1 : 10 000", "1 : 1 000 000", "1 : 500 000", "1 : 5 000 000", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Đường đồng mức trên bản đồ là đường nối các điểm như thế nào?", "Có cùng độ cao", "Có cùng nhiệt độ", "Có cùng lượng mưa", "Có cùng dân số", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Trên lược đồ địa hình, các đường đồng mức càng sát nhau thì sườn núi thế nào?", "Càng dốc", "Càng thoải", "Càng thấp", "Càng bằng phẳng", "Địa lí 6 (KNTT) – Chương 1. Bản đồ – phương tiện thể hiện bề mặt Trái Đất"], ["Theo thứ tự xa dần Mặt Trời, Trái Đất đứng ở vị trí thứ mấy?", "Thứ ba", "Thứ nhất", "Thứ hai", "Thứ tư", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Hệ Mặt Trời có bao nhiêu hành tinh?", "8 hành tinh", "9 hành tinh", "7 hành tinh", "10 hành tinh", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Trái Đất có dạng hình gì?", "Hình cầu", "Hình tròn dẹt", "Hình vuông", "Hình trụ", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Bán kính Trái Đất ở Xích đạo dài khoảng bao nhiêu?", "6 378 km", "637 km", "63 780 km", "1 000 km", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Trái Đất tự quay quanh trục theo hướng nào?", "Từ tây sang đông", "Từ đông sang tây", "Từ bắc xuống nam", "Từ nam lên bắc", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Trái Đất tự quay một vòng quanh trục hết bao lâu?", "24 giờ", "12 giờ", "365 ngày", "30 ngày", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Hệ quả nào do Trái Đất tự quay quanh trục sinh ra?", "Ngày và đêm luân phiên nhau", "Các mùa trong năm", "Ngày đêm dài ngắn theo mùa", "Động đất", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Bề mặt Trái Đất được chia thành bao nhiêu khu vực giờ?", "24 khu vực giờ", "12 khu vực giờ", "36 khu vực giờ", "60 khu vực giờ", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Việt Nam nằm ở khu vực giờ số mấy?", "Số 7", "Số 0", "Số 9", "Số 12", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Trái Đất chuyển động một vòng quanh Mặt Trời hết bao lâu?", "365 ngày 6 giờ", "24 giờ", "30 ngày", "366 ngày 12 giờ", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Khi chuyển động quanh Mặt Trời, trục Trái Đất nghiêng một góc bao nhiêu so với mặt phẳng quỹ đạo?", "66°33′", "90°", "23°27′", "45°", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Hệ quả nào do Trái Đất chuyển động quanh Mặt Trời sinh ra?", "Hiện tượng các mùa trong năm", "Ngày đêm luân phiên", "Sự lệch hướng của vật chuyển động", "Giờ khác nhau giữa các nơi", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Vào những ngày nào, mọi nơi trên Trái Đất có ngày và đêm dài bằng nhau?", "21/3 và 23/9", "22/6 và 22/12", "1/1 và 31/12", "1/6 và 1/9", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Ngày 22/6, ở bán cầu Bắc có đặc điểm gì?", "Ngày dài nhất, đêm ngắn nhất", "Ngày ngắn nhất, đêm dài nhất", "Ngày đêm bằng nhau", "Không có ban ngày", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Ngày 22/12, ở bán cầu Bắc có đặc điểm gì?", "Ngày ngắn nhất, đêm dài nhất", "Ngày dài nhất, đêm ngắn nhất", "Ngày đêm bằng nhau", "Không có ban đêm", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Do Trái Đất tự quay, ở bán cầu Bắc các vật chuyển động bị lệch về phía nào (nhìn theo hướng chuyển động)?", "Bên phải", "Bên trái", "Lên trên", "Không bị lệch", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Ngoài thực tế, buổi sáng nếu em đứng dang tay phải về phía Mặt Trời mọc thì trước mặt em là hướng nào?", "Hướng Bắc", "Hướng Nam", "Hướng Đông", "Hướng Tây", "Địa lí 6 (KNTT) – Chương 2. Trái Đất – hành tinh của hệ Mặt Trời"], ["Cấu tạo bên trong của Trái Đất gồm những lớp nào?", "Vỏ Trái Đất, man-ti, nhân", "Vỏ, lõi, đá", "Đất, nước, không khí", "Núi, đồng bằng, biển", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Lớp nào của Trái Đất mỏng nhất?", "Vỏ Trái Đất", "Man-ti", "Nhân ngoài", "Nhân trong", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Vỏ Trái Đất có độ dày khoảng bao nhiêu?", "Từ 5 km đến 70 km", "Từ 500 km đến 700 km", "Khoảng 3 000 km", "Dưới 1 km", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Lớp nào của Trái Đất có nhiệt độ cao nhất?", "Nhân", "Vỏ Trái Đất", "Man-ti trên", "Lớp đất", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Vỏ Trái Đất được cấu tạo bởi các mảng lớn gọi là gì?", "Mảng kiến tạo", "Lục địa", "Hòn đảo", "Thềm lục địa", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Quá trình nội sinh xảy ra ở đâu?", "Bên trong Trái Đất", "Trên bề mặt Trái Đất", "Trong khí quyển", "Trong đại dương", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Hiện tượng nào do quá trình nội sinh gây ra?", "Núi lửa, động đất", "Gió thổi mòn đá", "Nước chảy xói mòn đất", "Sóng biển đánh vào bờ", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Quá trình ngoại sinh có tác động gì đến địa hình?", "Phá hủy, bào mòn, bồi tụ, làm địa hình bớt gồ ghề", "Nâng cao núi", "Tạo ra núi lửa", "Gây động đất", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Vành đai núi lửa lớn nhất thế giới bao quanh đại dương nào?", "Thái Bình Dương", "Đại Tây Dương", "Ấn Độ Dương", "Bắc Băng Dương", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Độ lớn của động đất thường được đo bằng thang nào?", "Thang Rích-te", "Thang độ C", "Thang Bô-pho", "Thang mét", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Núi là dạng địa hình có độ cao so với mực nước biển từ bao nhiêu trở lên?", "500 m", "200 m", "100 m", "1000 m", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Đồi là dạng địa hình có độ cao tương đối thường không quá bao nhiêu mét?", "200 m", "500 m", "1000 m", "50 m", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Dạng địa hình rộng lớn, bề mặt bằng phẳng hoặc gợn sóng, có sườn dốc, cao trên 500 m là gì?", "Cao nguyên", "Đồng bằng", "Đồi", "Thung lũng", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Đồng bằng thường có độ cao tuyệt đối như thế nào?", "Dưới 200 m", "Trên 500 m", "Trên 1 000 m", "Từ 500 m đến 1 000 m", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Than đá, dầu mỏ thuộc nhóm khoáng sản nào?", "Khoáng sản năng lượng", "Khoáng sản kim loại", "Khoáng sản phi kim loại", "Khoáng sản quý hiếm", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Đá vôi, a-pa-tít thuộc nhóm khoáng sản nào?", "Khoáng sản phi kim loại", "Khoáng sản năng lượng", "Khoáng sản kim loại", "Khoáng sản nhiên liệu", "Địa lí 6 (KNTT) – Chương 3. Cấu tạo của Trái Đất. Vỏ Trái Đất"], ["Thành phần khí chiếm tỉ lệ lớn nhất trong không khí là khí nào?", "Khí ni-tơ (khoảng 78%)", "Khí ô-xy (khoảng 21%)", "Hơi nước", "Khí các-bô-níc", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Khí ô-xy chiếm khoảng bao nhiêu phần trăm không khí?", "21%", "78%", "1%", "50%", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Tầng khí quyển sát mặt đất, nơi xảy ra các hiện tượng mây, mưa, sấm chớp, là tầng nào?", "Tầng đối lưu", "Tầng bình lưu", "Các tầng cao", "Tầng ô-dôn", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Tầng ô-dôn có vai trò gì?", "Ngăn cản phần lớn tia tử ngoại (cực tím) có hại", "Tạo ra mưa", "Sinh ra gió", "Làm Trái Đất nóng lên", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Dụng cụ dùng để đo khí áp là gì?", "Khí áp kế", "Nhiệt kế", "Vũ kế", "Ẩm kế", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Dụng cụ dùng để đo nhiệt độ không khí là gì?", "Nhiệt kế", "Vũ kế", "Khí áp kế", "Phong kế", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Khi không khí đã bão hòa mà vẫn được cung cấp thêm hơi nước hoặc bị lạnh đi thì xảy ra hiện tượng gì?", "Hơi nước ngưng tụ, tạo thành mây, mưa", "Hơi nước biến mất", "Không khí nóng lên", "Xảy ra động đất", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Dụng cụ dùng để đo lượng mưa là gì?", "Vũ kế", "Nhiệt kế", "Khí áp kế", "La bàn", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Càng lên cao, nhiệt độ không khí thay đổi thế nào?", "Càng giảm", "Càng tăng", "Không đổi", "Lúc tăng lúc giảm đều đặn", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Gió là sự chuyển động của không khí từ nơi nào đến nơi nào?", "Từ khu khí áp cao về khu khí áp thấp", "Từ khu khí áp thấp về khu khí áp cao", "Từ biển vào núi luôn luôn", "Từ cực về Xích đạo luôn luôn", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Gió thổi quanh năm từ khoảng vĩ độ 30° về Xích đạo gọi là gió gì?", "Gió Mậu dịch (Tín phong)", "Gió Tây ôn đới", "Gió Đông cực", "Gió mùa", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Trên Trái Đất có mấy đới khí hậu chính?", "5 đới: 1 nhiệt đới, 2 ôn đới, 2 hàn đới", "3 đới", "4 đới", "7 đới", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Việt Nam nằm trong đới khí hậu nào?", "Nhiệt đới", "Ôn đới", "Hàn đới", "Cận cực", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Thời tiết khác khí hậu ở điểm nào?", "Thời tiết diễn ra trong thời gian ngắn; khí hậu là quy luật lặp lại trong nhiều năm", "Thời tiết chỉ có ở vùng núi", "Khí hậu thay đổi từng giờ", "Hai khái niệm giống hệt nhau", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Biểu hiện nào sau đây là của biến đổi khí hậu?", "Nhiệt độ Trái Đất tăng, mực nước biển dâng", "Ngày đêm luân phiên", "Trái Đất tự quay", "Có bốn mùa", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Nguyên nhân chủ yếu của biến đổi khí hậu hiện nay là gì?", "Con người thải nhiều khí nhà kính", "Mặt Trăng đến gần Trái Đất", "Trái Đất ngừng quay", "Số lượng núi tăng lên", "Địa lí 6 (KNTT) – Chương 4. Khí hậu và biến đổi khí hậu"], ["Trên Trái Đất, nước mặn chiếm khoảng bao nhiêu phần trăm tổng lượng nước?", "Khoảng 97%", "Khoảng 50%", "Khoảng 30%", "Khoảng 3%", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Phần lớn nước ngọt trên Trái Đất tồn tại ở dạng nào?", "Băng và tuyết", "Nước sông", "Nước hồ", "Hơi nước", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Vòng tuần hoàn lớn của nước gồm các giai đoạn nào?", "Bốc hơi → ngưng tụ thành mây → mưa → dòng chảy về biển", "Mưa → bốc hơi → đóng băng → tan", "Nước ngầm → núi lửa → mây", "Sông → hồ → giếng", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Sông nhỏ đổ nước vào sông chính gọi là gì?", "Phụ lưu", "Chi lưu", "Thượng nguồn", "Cửa sông", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Sông làm nhiệm vụ thoát nước cho sông chính gọi là gì?", "Chi lưu", "Phụ lưu", "Lưu vực", "Hồ", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Diện tích đất đai cung cấp nước thường xuyên cho một con sông gọi là gì?", "Lưu vực sông", "Hệ thống sông", "Phụ lưu", "Thung lũng", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Nước ngầm là gì?", "Nước nằm trong các lớp đất đá dưới mặt đất", "Nước trong biển", "Nước mưa đọng trên lá", "Nước trong ao hồ", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Căn cứ vào nguồn gốc, hồ được chia thành những loại nào?", "Hồ tự nhiên và hồ nhân tạo", "Hồ nóng và hồ lạnh", "Hồ to và hồ nhỏ", "Hồ trên núi và hồ dưới biển", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Độ muối trung bình của nước biển và đại dương là bao nhiêu?", "35‰", "5‰", "100‰", "0‰", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Nguyên nhân chủ yếu sinh ra sóng biển là gì?", "Gió", "Động đất dưới đáy biển luôn luôn", "Sức hút của Mặt Trăng", "Dòng sông đổ ra biển", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Thủy triều sinh ra chủ yếu do đâu?", "Sức hút của Mặt Trăng và Mặt Trời", "Gió mùa", "Núi lửa", "Mưa lớn", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Đại dương nào rộng lớn nhất thế giới?", "Thái Bình Dương", "Đại Tây Dương", "Ấn Độ Dương", "Bắc Băng Dương", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Dòng biển có nhiệt độ cao hơn nhiệt độ vùng nước xung quanh gọi là gì?", "Dòng biển nóng", "Dòng biển lạnh", "Sóng thần", "Thủy triều", "Địa lí 6 (KNTT) – Chương 5. Nước trên Trái Đất"], ["Thành phần nào chiếm tỉ lệ lớn nhất trong lớp đất?", "Thành phần khoáng", "Chất hữu cơ", "Nước", "Không khí", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Thành phần nào tạo nên độ phì cho đất?", "Chất hữu cơ", "Cát sỏi", "Đá mẹ", "Muối", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Đất tốt cho cây trồng cần có những thành phần nào?", "Đủ chất khoáng, chất hữu cơ, nước và không khí", "Chỉ cần cát", "Chỉ cần nước", "Chỉ cần đá", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Nhân tố nào là nguồn gốc sinh ra thành phần khoáng trong đất?", "Đá mẹ", "Sinh vật", "Khí hậu", "Con người", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Các nhân tố hình thành đất gồm những gì?", "Đá mẹ, khí hậu, sinh vật, địa hình, thời gian", "Chỉ có nước mưa", "Chỉ có con người", "Gió và sóng biển", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Rừng mưa nhiệt đới lớn nhất thế giới là rừng nào?", "Rừng A-ma-dôn (Nam Mỹ)", "Rừng Cúc Phương", "Rừng Tai-ga (Nga)", "Rừng Sác (Cần Giờ)", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Rừng nhiệt đới có đặc điểm cấu trúc nào?", "Nhiều tầng cây, rất nhiều loài sinh vật", "Chỉ có một loại cây", "Cây thấp, thưa thớt", "Chủ yếu là rêu và địa y", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Trên Trái Đất có những đới thiên nhiên nào?", "Đới nóng, đới ôn hòa, đới lạnh", "Đới khô, đới ướt", "Đới núi, đới biển", "Đới sáng, đới tối", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Ở đới lạnh, thực vật chủ yếu là gì?", "Rêu, địa y, cây bụi thấp", "Rừng rậm nhiệt đới", "Cây ăn quả nhiệt đới", "Rừng ngập mặn", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Rừng nhiệt đới có vai trò gì đối với con người và Trái Đất?", "Điều hòa khí hậu, cung cấp ô-xy, là nơi sống của nhiều loài", "Gây ra động đất", "Làm tăng khí nhà kính", "Không có vai trò gì", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Hoạt động nào giúp bảo vệ rừng nhiệt đới?", "Trồng rừng, chống chặt phá và đốt rừng", "Khai thác gỗ không kiểm soát", "Đốt rừng làm nương rẫy", "Săn bắt động vật hoang dã", "Địa lí 6 (KNTT) – Chương 6. Đất và sinh vật trên Trái Đất"], ["Năm 2022, dân số thế giới đạt khoảng bao nhiêu người?", "8 tỉ người", "1 tỉ người", "4 tỉ người", "20 tỉ người", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Mật độ dân số được tính như thế nào?", "Số dân chia cho diện tích (người/km²)", "Diện tích chia cho số dân", "Số dân nhân với diện tích", "Số trẻ em chia cho số người lớn", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Một vùng có 1 000 000 người, diện tích 2 000 km². Mật độ dân số là bao nhiêu?", "500 người/km²", "2 000 người/km²", "200 người/km²", "50 người/km²", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Châu lục nào đông dân nhất thế giới?", "Châu Á", "Châu Âu", "Châu Phi", "Châu Đại Dương", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Dân cư thường tập trung đông ở những nơi nào?", "Đồng bằng, ven biển, khí hậu thuận lợi", "Vùng hoang mạc khô hạn", "Vùng núi cao băng giá", "Vùng cực", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Đô thị có số dân từ 10 triệu người trở lên gọi là gì?", "Siêu đô thị", "Thị trấn", "Làng xã", "Thị tứ", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Tài nguyên nào sau đây là tài nguyên có thể tái tạo?", "Năng lượng Mặt Trời, gió", "Than đá", "Dầu mỏ", "Khí đốt", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Tài nguyên nào sau đây KHÔNG thể tái tạo (có thể bị cạn kiệt)?", "Dầu mỏ", "Năng lượng gió", "Năng lượng Mặt Trời", "Sức nước", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["“Khai thác thông minh” tài nguyên thiên nhiên nghĩa là gì?", "Khai thác hợp lí, tiết kiệm, kết hợp bảo vệ và phục hồi", "Khai thác càng nhiều càng tốt", "Ngừng sử dụng mọi tài nguyên", "Chỉ khai thác than đá", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Việc làm nào của học sinh góp phần bảo vệ tự nhiên?", "Tiết kiệm điện nước, phân loại rác, trồng cây", "Vứt rác xuống sông", "Bẻ cành cây xanh", "Dùng nhiều túi ni-lông", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"], ["Con người tác động tiêu cực đến thiên nhiên qua việc nào?", "Chặt phá rừng, xả rác thải gây ô nhiễm", "Trồng rừng phòng hộ", "Xây vườn quốc gia", "Dùng năng lượng sạch", "Địa lí 6 (KNTT) – Chương 7. Con người và thiên nhiên"]], "ai": [["Muốn AI thêm tính năng mà không làm hỏng web cũ, câu lệnh nên có:", "Giữ nguyên trang web, chỉ thêm…", "Làm lại web cho đẹp", "Xóa phần cũ đi", "Viết web mới"], ["Phần “Bạn là lập trình viên web” trong câu lệnh gọi là:", "Vai trò", "Định dạng", "Tiêu chí", "Bối cảnh"], ["“Trình bày thành bảng 3 cột” thuộc phần nào của câu lệnh?", "Định dạng", "Vai trò", "Bối cảnh", "Nhiệm vụ"], ["“Mình là học sinh lớp 6, đã có web quán ăn” là phần:", "Bối cảnh", "Tiêu chí", "Vai trò", "Định dạng"], ["“Không ghi số điện thoại, chữ to dễ đọc” là phần:", "Tiêu chí", "Nhiệm vụ", "Vai trò", "Bối cảnh"], ["AI trả code bị cắt giữa chừng, em nên gõ:", "Viết tiếp phần còn thiếu", "Sai rồi", "Tắt máy", "Làm web khác"], ["AI viết xong code, việc đầu tiên nên làm là:", "Chạy thử từng tính năng", "Nộp ngay", "Đăng lên mạng", "Xóa câu lệnh"], ["Câu lệnh nào RÕ RÀNG nhất?", "Thêm nút cam “Đặt món” dưới mỗi món", "Làm web đẹp hơn", "Thêm gì hay hay", "Sửa web đi"], ["Câu trả lời của AI thì:", "Có thể sai, cần kiểm tra", "Luôn đúng 100%", "Không bao giờ lỗi", "Chỉ sai khi mất mạng"], ["Nhờ AI sửa lỗi, em nên gửi kèm:", "Mô tả lỗi + đoạn code lỗi", "Chỉ chữ “lỗi rồi”", "Ảnh selfie", "Mật khẩu"], ["Thẻ HTML dùng để chèn ảnh là:", "<img>", "<a>", "<p>", "<h1>"], ["Thẻ HTML tạo đường link là:", "<a>", "<img>", "<li>", "<div>"], ["Thẻ tiêu đề LỚN nhất là:", "<h1>", "<h6>", "<p>", "<title>"], ["Thẻ <p> dùng để viết:", "Đoạn văn", "Ảnh", "Nút bấm", "Bảng"], ["Thẻ tạo nút bấm là:", "<button>", "<b>", "<br>", "<body>"], ["Thẻ <b>…</b> làm chữ:", "In đậm", "In nghiêng", "Gạch chân", "Biến mất"], ["Thẻ <br> dùng để:", "Xuống dòng", "In đậm", "Chèn ảnh", "Tạo link"], ["Thuộc tính alt của ảnh dùng để:", "Mô tả ảnh bằng chữ", "Đổi màu ảnh", "Phóng to ảnh", "Xóa ảnh"], ["Ảnh không hiện, lỗi hay gặp nhất là:", "Sai tên tệp ảnh", "Màn hình bẩn", "Thiếu thẻ h1", "Chữ quá to"], ["Tệp trang web thường có đuôi:", ".html", ".mp3", ".docx", ".exe"], ["Thẻ <ul> và <li> dùng để tạo:", "Danh sách", "Ảnh", "Video", "Nút bấm"], ["CSS dùng để:", "Trang trí giao diện web", "Tính toán", "Lưu mật khẩu", "Gửi email"], ["Thuộc tính CSS đổi màu chữ là:", "color", "colour", "font", "size"], ["Thuộc tính CSS đổi màu nền là:", "background", "color", "border", "margin"], ["Thuộc tính CSS đổi cỡ chữ là:", "font-size", "text-big", "size", "zoom"], ["“margin: 10” chưa chạy vì thiếu:", "Đơn vị px", "Dấu chấm than", "Màu sắc", "Thẻ h1"], ["Thuộc tính CSS bo tròn góc là:", "border-radius", "round", "corner", "circle"], ["CSS thường đặt trong thẻ:", "<style>", "<script>", "<img>", "<a>"], ["JavaScript giúp trang web:", "Có tương tác, xử lý khi bấm", "Có màu đẹp hơn", "Có nhiều chữ hơn", "Tắt máy tính"], ["JavaScript thường đặt trong thẻ:", "<script>", "<style>", "<p>", "<head1>"], ["Bấm nút không chạy vì onclick gọi sai:", "Tên hàm", "Màu nút", "Cỡ chữ", "Tên ảnh"], ["let gia = \"35000\"; dấu ngoặc kép làm máy hiểu là:", "Chữ (chuỗi)", "Số", "Ảnh", "Màu"], ["\"35000\" + 15000 cho ra kết quả:", "3500015000", "50000", "20000", "Lỗi tắt máy"], ["Lệnh alert(\"Xin chào\") sẽ:", "Hiện hộp thông báo", "Xóa trang", "Đổi màu nền", "Phát nhạc"], ["getElementById(\"tong\") tìm phần tử có:", "id là tong", "class là tong", "màu tong", "ảnh tong"], ["2 gà rán giá 35.000đ/miếng, tổng là:", "70.000đ", "35.000đ", "37.000đ", "60.000đ"], ["Đơn 200.000đ giảm 10% thì còn:", "180.000đ", "190.000đ", "100.000đ", "210.000đ"], ["Ví có 500.000đ, trả 350.000đ thì còn:", "150.000đ", "250.000đ", "850.000đ", "100.000đ"], ["3 cốc trà sữa 30.000đ/cốc, tổng là:", "90.000đ", "33.000đ", "60.000đ", "120.000đ"], ["20% của 100.000đ là:", "20.000đ", "2.000đ", "80.000đ", "200.000đ"], ["Tin nhắn “Trúng iPhone, gửi mã OTP” – em nên:", "Không gửi, báo người lớn", "Gửi mã ngay", "Bấm link", "Chuyển cho bạn"], ["Mật khẩu nào MẠNH nhất?", "Gio!Ran_2026#Bong", "123456", "bong2014", "matkhau"], ["Mục “Về tác giả” nên ghi:", "Biệt danh, lớp, sở thích", "Địa chỉ nhà", "Số điện thoại", "Mật khẩu"], ["Thông tin nào KHÔNG được đăng lên web?", "Số điện thoại của mẹ", "Sở thích vẽ tranh", "Học sinh lớp 6", "Món ăn yêu thích"], ["Dùng ảnh do AI tạo trên web, nên:", "Ghi chú “Ảnh tạo bằng AI”", "Nói là tự chụp", "Không ghi gì", "Xóa ảnh khác"], ["Bạn thân xin mượn mật khẩu game, em nên:", "Không cho mượn", "Cho mượn luôn", "Cho mượn 1 tuần", "Đăng lên nhóm lớp"], ["Người lạ trên game hẹn gặp ngoài đời, em nên:", "Từ chối, kể với bố mẹ", "Đi gặp một mình", "Gửi ảnh trước", "Cho địa chỉ nhà"], ["Thấy video lạ có thể do AI làm giả, em nên:", "Kiểm tra nguồn tin", "Chia sẻ ngay", "Tin luôn", "Bình luận chê"], ["Quy tắc an toàn khi gặp tin lạ:", "Dừng – Kiểm – Hỏi", "Bấm – Gửi – Quên", "Chạy – Trốn – Im", "Like – Share – Đi"], ["Máy học (AI) học từ:", "Dữ liệu ví dụ", "Phép màu", "Pin điện thoại", "Màu màn hình"], ["Muốn máy phân biệt mèo và chó, cần chuẩn bị:", "Nhiều ảnh mèo và chó", "Máy thật mạnh", "Tên thật hay", "Một con mèo"], ["Máy báo “Lon 95%” nghĩa là:", "Khá chắc là lon, vẫn có thể sai", "Chắc 100% là lon", "95% lon tái chế", "Học xong 95%"], ["Máy chỉ học ảnh chó vàng, gặp chó đen nhận sai vì:", "Dữ liệu thiếu đa dạng", "Máy ghét chó đen", "Camera hỏng", "Trời tối"], ["Bấm “Train” trong Teachable Machine là:", "Cho máy học", "Xóa dữ liệu", "Tải ảnh mạng", "Tắt máy"], ["Thứ nào CÓ dùng AI?", "Mở khóa bằng khuôn mặt", "Đèn pin công tắc", "Cái kéo", "Thước kẻ"], ["Chatbot trả lời tự tin nhưng sai gọi là:", "AI “bịa” (ảo giác)", "AI hết pin", "AI ngủ", "AI bị cảm"], ["Kiểm tra mô hình AI nên dùng ảnh:", "Mới, máy chưa thấy", "Đã dùng để dạy", "Toàn màu đen", "Không cần ảnh"], ["Thứ nào CÓ dùng AI?", "Gợi ý video YouTube", "Quạt điện số 3", "Ấm siêu tốc", "Bút bi"], ["Thêm lớp “Không có gì” cho mô hình giúp:", "Máy biết khi không có vật", "Máy chạy nhanh", "Ảnh đẹp hơn", "Tốn pin hơn"], ["Lệnh delay(1000) chờ:", "1 giây", "1000 giây", "1 phút", "10 giây"], ["Lệnh delay(500) chờ:", "Nửa giây", "500 giây", "5 giây", "5 phút"], ["digitalWrite(13, HIGH) có nghĩa là:", "Bật chân 13", "Tắt chân 13", "Đọc chân 13", "Chờ 13 giây"], ["digitalWrite(13, LOW) có nghĩa là:", "Tắt chân 13", "Bật chân 13", "Đọc chân 13", "Chờ 13 giây"], ["Đèn LED cần mắc thêm gì để không cháy?", "Điện trở", "Loa", "Thêm LED", "Nút bấm"], ["Cảm biến ánh sáng nối vào chân:", "A0 (analog)", "Chân nguồn 5V", "Chân GND", "Cổng USB"], ["Đèn tự bật khi TRỜI tối, điều kiện đúng là:", "anhSang < NGUONG", "anhSang > NGUONG", "anhSang = 0", "delay(1000)"], ["analogRead(A0) dùng để:", "Đọc giá trị cảm biến", "Bật đèn", "Chờ", "Phát nhạc"], ["Xem giá trị cảm biến trong Tinkercad dùng:", "Serial Monitor", "Paint", "Word", "Máy ảnh"], ["Hàm lặp đi lặp lại mãi trong Arduino là:", "loop()", "setup()", "start()", "end()"], ["Hàm chạy MỘT lần khi bật Arduino là:", "setup()", "loop()", "delay()", "repeat()"], ["Đèn nhấp nháy cần trong loop():", "Bật – chờ – tắt – chờ", "Chỉ bật", "Chỉ tắt", "Chỉ chờ"], ["Trí tuệ nhân tạo (AI) là gì?", "Khả năng máy móc thực hiện việc cần trí thông minh như học, nhận biết", "Một loại robot luôn có hình người", "Một trò chơi điện tử", "Một loại pin"], ["“Dữ liệu huấn luyện” là gì?", "Các ví dụ dùng để dạy cho mô hình AI", "Phần mềm diệt virus", "Mật khẩu máy tính", "Dây điện"], ["Chatbot là gì?", "Chương trình có thể trò chuyện với con người", "Robot hút bụi", "Máy in 3D", "Bàn phím không dây"], ["Nhận diện khuôn mặt là ví dụ của lĩnh vực AI nào?", "Thị giác máy tính", "Xử lí âm thanh", "Robot công nghiệp", "In ấn"], ["Trợ lí giọng nói hiểu lời nói nhờ công nghệ gì?", "Nhận dạng giọng nói", "Máy ảnh", "Bóng đèn", "Ổ cứng"], ["Khi AI tạo ảnh từ câu lệnh, ta gọi là gì?", "AI tạo sinh", "AI điều khiển xe", "AI chơi cờ", "AI tính tiền"], ["Câu nào đúng về AI?", "AI có thể sai, con người cần kiểm tra lại", "AI luôn đúng tuyệt đối", "AI có cảm xúc như người", "AI không cần dữ liệu"], ["“Thiên kiến” (bias) trong AI là gì?", "Mô hình đối xử không công bằng do dữ liệu lệch", "AI chạy quá nhanh", "AI hết pin", "AI bị rơi"], ["Vì sao không nên gửi ảnh, thông tin cá nhân cho chatbot lạ?", "Vì thông tin có thể bị lưu lại, lộ ra ngoài", "Vì chatbot sẽ buồn", "Vì ảnh sẽ đẹp hơn", "Vì máy sẽ chạy chậm"], ["Deepfake là gì?", "Video, giọng nói giả được tạo bằng AI", "Một loại game", "Một loại virus máy tính", "Máy quay dưới nước"], ["Khi dùng AI làm bài tập, cách đúng là…", "Dùng để học, hiểu bài rồi tự làm", "Chép nguyên văn nộp bài", "Nhờ AI làm hết", "Không cần đọc lại"], ["“Câu lệnh” (prompt) là gì?", "Lời yêu cầu ta gửi cho AI", "Một loại dây cáp", "Tên một con robot", "Mật khẩu Wi-Fi"], ["Teachable Machine là công cụ của hãng nào?", "Google", "Apple", "Samsung", "Sony"], ["Trong Teachable Machine, mỗi “lớp” (class) là gì?", "Một nhóm đối tượng mà máy cần phân biệt", "Một lớp học thật", "Một bài kiểm tra", "Một màu sắc"], ["Xe tự lái dùng AI để làm gì?", "Nhận biết đường, biển báo, người đi bộ", "Phát nhạc", "Đổ xăng", "Rửa xe"], ["AI gợi ý video trên YouTube dựa vào gì?", "Lịch sử xem và sở thích của người dùng", "Màu áo của người dùng", "Giờ đi ngủ", "Cân nặng"], ["Máy học (Machine Learning) là gì?", "Cách để máy tự tìm quy luật từ dữ liệu", "Máy học bài trên lớp", "Robot đi học", "Máy in sách giáo khoa"], ["Robot hút bụi tự tránh vật cản nhờ…", "Cảm biến và chương trình điều khiển", "Phép thuật", "Người điều khiển từ xa luôn luôn", "Nam châm"], ["Điều gì quan trọng nhất khi đánh giá một câu trả lời của AI?", "Kiểm tra nguồn tin đáng tin cậy", "Câu trả lời dài", "Có nhiều biểu tượng cảm xúc", "Trả lời nhanh"], ["Học sinh dưới 13 tuổi nên dùng các công cụ AI như thế nào?", "Có bố mẹ hoặc thầy cô hướng dẫn", "Tự đăng kí bằng thông tin giả", "Dùng thoải mái không cần ai", "Cho bạn bè mượn tài khoản"], ["Mô hình nhận dạng chữ viết tay cần loại dữ liệu nào?", "Nhiều ảnh chữ viết tay khác nhau", "Âm thanh tiếng chim", "Nhiệt độ phòng", "Bản đồ"], ["AI có thể giúp nông dân như thế nào?", "Phát hiện sâu bệnh qua ảnh lá cây", "Thay đất trồng", "Làm mưa nhân tạo ngay", "Tạo ra hạt giống từ không khí"], ["Ảnh do AI tạo ra khi đăng lên mạng nên…", "Ghi rõ là ảnh tạo bằng AI", "Nói là ảnh thật", "Giấu đi nguồn gốc", "Gắn tên bạn khác"], ["Khi AI dịch văn bản, việc nên làm là…", "Đọc lại và sửa những chỗ chưa đúng", "Tin hoàn toàn", "Không cần đọc", "Xóa bản gốc"], ["Từ nào chỉ máy móc tự động thực hiện công việc theo chương trình?", "Robot", "Bút chì", "Cục tẩy", "Sách"], ["AI trong điện thoại giúp chụp ảnh đẹp hơn bằng cách…", "Tự nhận biết cảnh và điều chỉnh ánh sáng", "Thay ống kính", "Tăng dung lượng pin", "Đổi màu vỏ máy"], ["“Mô hình” trong AI là gì?", "Kết quả sau khi máy học từ dữ liệu, dùng để dự đoán", "Đồ chơi mô hình", "Người mẫu", "Bản vẽ nhà"], ["Vì sao cần dữ liệu đa dạng khi dạy AI?", "Để AI nhận đúng trong nhiều tình huống khác nhau", "Để tốn bộ nhớ", "Để AI chậm lại", "Không cần thiết"], ["AI chơi cờ vua giỏi vì…", "Học và tính toán từ rất nhiều ván cờ", "Biết đọc suy nghĩ đối thủ", "Gian lận", "May mắn"]]};
@@ -264,7 +1629,7 @@ const BO_CAU = {"toan": [["Trong số 778.636, chữ số 8 có giá trị bằn
 const $ = (id) => document.getElementById(id);
 const tron = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
+const hien = (id) => { ["man-cau-hinh", "man-dau", "man-cho", "man-tran", "man-nhap-xem", "man-ket", "man-lop", "man-the", "man-bode"].forEach((x) => $(x).classList.toggle("an", x !== id)); };
 const CHU = ["A", "B", "C", "D"], MAU_LC = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
 const thamSo = new URLSearchParams(location.search), CHE_DO_THU = thamSo.has("thu"), MA_XEM = thamSo.get("xem");
 let amBat = true, am = null;
@@ -290,6 +1655,7 @@ class KenhFirebase {
   async taoMoi(p, v) { const r = await this.db.ref(p).transaction((cu) => (cu === null ? v : undefined)); return r.committed; }
   nghe(p, cb) { const r = this.db.ref(p), f = (s) => cb(s.val()); r.on("value", f); return () => r.off("value", f); }
   khiRoi(p, v) { const d = this.db.ref(p).onDisconnect(); return v === null ? d.remove() : d.set(v); }
+  capNhatGoc(o) { return this.db.ref().update(o); }
   ketNoi(cb) { this.db.ref(".info/connected").on("value", (s) => cb(!!s.val())); }
 }
 class KenhThu {
@@ -301,6 +1667,7 @@ class KenhThu {
   async ghi(p, v) { const c = this.cay(); this.dat(c, p, v); this.luu(c); }
   async capNhat(p, o) { const c = this.cay(); for (const [k, v] of Object.entries(o)) this.dat(c, p + "/" + k, v); this.luu(c); }
   async doc(p) { return this.lay(this.cay(), p); }
+  async capNhatGoc(o) { const c = this.cay(); for (const [k, v] of Object.entries(o)) this.dat(c, k, v); this.luu(c); }
   async taoMoi(p, v) { const c = this.cay(); if (this.lay(c, p)) return false; this.dat(c, p, v); this.luu(c); return true; }
   nghe(p, cb) { const l = { p, cb, cu: undefined }; this.ds.push(l); setTimeout(() => this.goi(l)); return () => { this.ds = this.ds.filter((x) => x !== l); }; }
   goi(l) { const v = JSON.stringify(this.lay(this.cay(), l.p)); if (v !== l.cu) { l.cu = v; l.cb(JSON.parse(v)); } }
@@ -1568,9 +2935,23 @@ function ketLopChieu(p) {
   const ds = xepHang(p); keu("thang");
   $("lop-tran").classList.add("an"); const k = $("lop-ket"); k.classList.remove("an");
   k.innerHTML = `<h1>🏆 Kết quả cả lớp</h1><p style="font-size:19px">${ds.length} bạn tham gia · ${(p.cauHinh && p.cauHinh.soCau) || ""} câu hỏi</p>${ds.length ? bucVinhDanh(ds) : ""}${bangLop(ds, null, 40)}
-    <div class="hang-nut" style="margin-top:14px">${LOP.laChu ? `<button class="nut xanh" id="lop-lai">🔁 Chơi lại (cùng phòng)</button>` : ""}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
-  if (LOP.laChu) $("lop-lai").onclick = () => { LP = null; KENH.capNhat(goc(), { trangThai: "cho", cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null, dua: null }); };
+    <div class="hang-nut" style="margin-top:14px">${LOP.laChu ? `<button class="nut xanh" id="lop-lai">🔁 ${p.the ? "Chơi ván mới" : "Chơi lại (cùng phòng)"}</button><button class="nut lam" id="lop-csv">⬇️ Tải bảng điểm (Excel)</button>` : ""}<button class="nut" onclick="location.reload()">↻ Về màn đầu</button></div>`;
+  if (LOP.laChu) {
+    $("lop-lai").onclick = () => { if (p.the) { veManThe(); return; } LP = null; KENH.capNhat(goc(), { trangThai: "cho", cau: null, tl: null, giai: null, diem: null, kq: null, ketThuc: null, dua: null }); };
+    $("lop-csv").onclick = () => taiBangDiem(p, ds);
+  }
 }
+
+// bảng điểm CSV (mở bằng Excel): hạng, số thẻ, tên, điểm, số câu đúng
+function taiBangDiem(p, ds) {
+  const q = (x) => `"${String(x).replace(/"/g, '""')}"`, tong = (p.cauHinh && p.cauHinh.soCau) || "";
+  const dong = [["Hạng", ...(p.the ? ["Số thẻ"] : []), "Tên", "Điểm", "Số câu đúng", "Tổng số câu"].map(q).join(",")];
+  ds.forEach((r, k) => dong.push([k + 1, ...(p.the ? [r.vao] : []), r.ten, r.d, r.dg, tong].map(q).join(",")));
+  const a = document.createElement("a"), ngay = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + dong.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `Bang_diem_cuoc_dua_${ngay}.csv`; document.body.appendChild(a); a.click(); a.remove();
+}
+$("lop-cong-bo").onclick = () => { if (LP && !LP.daGiai) lpGiai(); };
 
 /* ---------- MÁY HỌC SINH ---------- */
 async function vaoLop(ma, p) {
@@ -1646,10 +3027,319 @@ async function moXemLop(ma) {
   KENH.nghe("phong/" + ma, (p) => { PHONG = p; LOP.p = p; if (!p) { $("lop-so-hs").textContent = "Phòng đã đóng."; return; } veManLop(p); });
 }
 
+/* ================== CẢ LỚP BẰNG THẺ MÃ (một máy có camera, không cần Internet) ==================
+   Mỗi học sinh giơ một thẻ ArUco in sẵn (số 1–60). Xoay chữ đáp án lên TRÊN CÙNG, máy quay đọc cả lớp cùng lúc.
+   Tên học sinh gắn với số thẻ được nhập ngay trong phần mềm (lưu theo từng lớp trên máy này).
+   Phần chấm điểm, bảng xếp hạng, phi thuyền top 5 dùng chung với chế độ Cả lớp. */
+// Thẻ 1–40 trùng với bộ thẻ "Lớp học đại chiến" đã in; thẻ 41–60 là các mã thêm (ảnh gương không trùng thẻ nào)
+const MA_THE = [1,2,4,6,7,11,12,13,15,18,19,20,22,23,26,27,28,29,30,33,36,39,40,41,43,44,45,46,48,49,55,56,60,61,67,68,70,71,75,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97];
+const THE_CUA_MA = {}; MA_THE.forEach((ma, k) => (THE_CUA_MA[ma] = k + 1));
+const DOC_THE = 3000;   // thời gian đọc câu hỏi trước khi nhận thẻ
+const MAU_DA = ["#7b5cff", "#e8590c", "#0ca678", "#d6336c"];
+const THE = { luong: null, dangChoi: false, kx: document.createElement("canvas"), ds: {}, lop: "", diemDanh: {}, cho: {}, nhan: {}, cauI: -1, kq: [] };
+THE.cx = THE.kx.getContext("2d", { willReadFrequently: true });
+let DETECTOR = null; try { DETECTOR = new AR.Detector({ dictionaryName: "ARUCO_4X4_1000", maxHammingDistance: 0 }); } catch (e) {}
+// Cạnh trên của mã (góc 0 → góc 1) chỉ hướng nào thì biết chữ nào đang ở trên cùng
+function huongThanhDapAn(goc) {
+  const [p0, p1] = goc, a = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
+  if (a > -45 && a <= 45) return 0; if (a > -135 && a <= -45) return 1; if (a > 45 && a <= 135) return 3; return 2;
+}
+const soTheDung = () => Math.max(1, Math.min(60, +$("the-so").value || 40));
+const tenThe = (n) => ((THE.ds[n] || "").trim() || `Thẻ ${n}`);
+
+/* ---------- danh sách lớp: tên ↔ số thẻ, lưu trên máy ---------- */
+function docKho() { try { return JSON.parse(localStorage.getItem("dk-the-lop") || "null") || { lop: {}, chon: "" }; } catch (e) { return { lop: {}, chon: "" }; } }
+function ghiKho(k) { try { localStorage.setItem("dk-the-lop", JSON.stringify(k)); } catch (e) {} }
+function napLop() {
+  const k = docKho(); if (!Object.keys(k.lop).length) { k.lop["Lớp của tôi"] = { so: 40, ten: {} }; k.chon = "Lớp của tôi"; ghiKho(k); }
+  if (!k.lop[k.chon]) k.chon = Object.keys(k.lop)[0];
+  $("the-lop").innerHTML = Object.keys(k.lop).map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(""); $("the-lop").value = k.chon;
+  THE.lop = k.chon; THE.ds = { ...k.lop[k.chon].ten }; $("the-so").value = k.lop[k.chon].so || 40; veBangTen();
+}
+function luuLop() { const k = docKho(); k.lop[THE.lop] = { so: soTheDung(), ten: THE.ds }; k.chon = THE.lop; ghiKho(k); }
+function veBangTen() {
+  const n = soTheDung();
+  $("the-ds").innerHTML = Array.from({ length: n }, (_, k) => `<label class="${THE.diemDanh[k + 1] ? "thay" : ""}" id="the-o-${k + 1}"><b>${k + 1}</b><input data-n="${k + 1}" maxlength="24" placeholder="Tên học sinh" value="${esc(THE.ds[k + 1] || "")}"></label>`).join("");
+  $("the-ds").querySelectorAll("input").forEach((o) => (o.oninput = () => { THE.ds[+o.dataset.n] = o.value; luuLop(); }));
+}
+$("the-lop").onchange = () => { const k = docKho(); k.chon = $("the-lop").value; ghiKho(k); napLop(); };
+$("the-nut-lop-moi").onclick = () => { const t = $("the-lop-moi").value.trim(); if (!t) { $("the-lop-moi").focus(); return; } const k = docKho(); if (!k.lop[t]) k.lop[t] = { so: 40, ten: {} }; k.chon = t; ghiKho(k); $("the-lop-moi").value = ""; napLop(); };
+$("the-nut-xoa-lop").onclick = () => hopThoai(`Xóa danh sách lớp <b>${esc(THE.lop)}</b>?`, [["🗑 Xóa", "", () => { const k = docKho(); delete k.lop[THE.lop]; k.chon = Object.keys(k.lop)[0] || ""; ghiKho(k); dongHop(); napLop(); }], ["Giữ lại", "lam", dongHop]]);
+$("the-so").onchange = () => { $("the-so").value = soTheDung(); luuLop(); veBangTen(); };
+$("the-nut-dan").onclick = () => {
+  let stt = 1;
+  $("the-dan").value.split(/\n/).map((d) => d.trim()).filter(Boolean).forEach((d) => {
+    const m = d.match(/^(\d+)[\s.:,\-–)\t]+(.+)$/); const n = m ? +m[1] : stt; const ten = (m ? m[2] : d).trim().slice(0, 24);
+    if (n >= 1 && n <= 60) { THE.ds[n] = ten; stt = n + 1; }
+  });
+  const lon = Math.max(soTheDung(), ...Object.keys(THE.ds).filter((n) => (THE.ds[n] || "").trim()).map(Number)); $("the-so").value = Math.min(60, lon);
+  luuLop(); veBangTen(); $("the-dan").value = "";
+};
+// In thẻ: chỉ có số thẻ, in một lần dùng mãi (2 thẻ mỗi trang A4)
+$("the-nut-in").onclick = () => {
+  if (!DETECTOR) return;
+  const tu = Math.max(1, +$("the-in-tu").value || 1), den = Math.min(60, Math.max(tu, +$("the-in-den").value || 60));
+  const the = []; for (let n = tu; n <= den; n++) the.push(`<div class="the"><div class="so">Thẻ số ${n}</div><div class="chu a">A</div><div class="chu b">B</div><div class="chu c">C</div><div class="chu d">D</div><div class="ma">${DETECTOR.dictionary.generateSVG(MA_THE[n - 1])}</div><div class="hd">Chọn đáp án nào thì xoay chữ đó lên TRÊN CÙNG, mặt mã hướng về máy quay. Giữ thẳng, đừng che mã.</div><div class="so2">${n}</div></div>`);
+  const w = window.open("", "in-the"); if (!w) { alert("Trình duyệt đã chặn cửa sổ bật lên – hãy cho phép rồi bấm lại."); return; }
+  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Thẻ mã ${tu}–${den}</title><style>
+    @page { size: A4; margin: 10mm; } body { margin: 0; font-family: Arial, sans-serif; }
+    .trang { height: 275mm; overflow: hidden; } .trang:not(:last-child) { page-break-after: always; } .the { position: relative; height: 137mm; box-sizing: border-box; } .the:first-child { border-bottom: 1px dashed #aaa; }
+    
+    .ma { position: absolute; left: 50%; top: 50%; width: 92mm; height: 92mm; transform: translate(-50%, -50%); } .ma svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+    .chu { position: absolute; font-size: 15mm; font-weight: 700; line-height: 1; } .a { left: 50%; top: 3mm; transform: translateX(-50%); } .c { left: 50%; bottom: 3mm; transform: translateX(-50%) rotate(180deg); }
+    .b { right: 12mm; top: 50%; transform: translateY(-50%) rotate(90deg); } .d { left: 12mm; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+    .so { position: absolute; left: 4mm; top: 4mm; font-size: 6mm; font-weight: 700; } .so2 { position: absolute; right: 6mm; bottom: 6mm; font-size: 5mm; transform: rotate(180deg); }
+    .hd { position: absolute; left: 4mm; bottom: 6mm; width: 62mm; font-size: 2.6mm; color: #555; }
+  </style></head><body>${the.map((x, k) => (k % 2 ? "" : `<div class="trang">${x}${the[k + 1] || ""}</div>`)).join("")}<script>window.onload = () => setTimeout(() => window.print(), 300);<\/script></body></html>`);
+  w.document.close();
+};
+
+/* ---------- máy quay ---------- */
+async function batCamThe(deviceId) {
+  const v = $("the-video");
+  try {
+    if (THE.luong) THE.luong.getTracks().forEach((t) => t.stop());
+    const rong = +$("the-res").value;
+    THE.luong = await navigator.mediaDevices.getUserMedia({ video: { deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: rong }, height: { ideal: Math.round(rong * 9 / 16) } }, audio: false });
+    v.srcObject = THE.luong; await v.play(); $("the-cam-trong").classList.add("an");
+    const ds = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    if (ds.length > 1) { $("the-chon-cam").innerHTML = ds.map((d, k) => `<option value="${d.deviceId}">${esc(d.label || "Camera " + (k + 1))}</option>`).join(""); $("the-chon-cam").value = THE.luong.getVideoTracks()[0].getSettings().deviceId || ""; $("the-chon-cam").classList.remove("an"); }
+    $("the-nut-cam").textContent = "🔄 Bật lại máy quay"; $("the-loi").textContent = "";
+  } catch (e) {
+    $("the-cam-trong").classList.remove("an");
+    $("the-cam-trong").innerHTML = "⚠️ Không mở được máy quay. Hãy cho phép trình duyệt dùng camera (biểu tượng 🎥 trên thanh địa chỉ), đóng ứng dụng khác đang dùng camera rồi thử lại.<br><small>" + esc(e.name || e) + "</small>";
+  }
+}
+$("the-nut-cam").onclick = () => batCamThe($("the-chon-cam").value || undefined);
+$("the-chon-cam").onchange = () => batCamThe($("the-chon-cam").value);
+$("the-res").onchange = () => { if (THE.luong) batCamThe($("the-chon-cam").value || undefined); };
+function veKhungCam(cv, kq, rong, cao, nhoGon) {
+  const c = cv.getContext("2d"), W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  c.drawImage(THE.kx, 0, 0, W, H); const sx = W / rong, sy = H / cao;
+  c.lineWidth = nhoGon ? 2 : 3; c.font = `bold ${nhoGon ? 11 : 15}px sans-serif`;
+  for (const m of kq) {
+    c.strokeStyle = MAU_DA[m.dapAn]; c.beginPath(); m.goc.forEach((p, k) => (k ? c.lineTo(p.x * sx, p.y * sy) : c.moveTo(p.x * sx, p.y * sy))); c.closePath(); c.stroke();
+    if (!nhoGon) { const p = m.goc[0], nhan = `${m.id}·${CHU[m.dapAn]}`; c.fillStyle = "rgba(0,0,0,.7)"; c.fillRect(p.x * sx - 2, p.y * sy - 19, c.measureText(nhan).width + 8, 19); c.fillStyle = "#fff"; c.fillText(nhan, p.x * sx + 2, p.y * sy - 5); }
+  }
+}
+function vongQuetThe() {
+  setTimeout(vongQuetThe, 110);
+  const v = $("the-video"); if (!THE.luong || !DETECTOR || v.readyState < 2 || !v.videoWidth) return;
+  const trenManCai = !$("man-the").classList.contains("an"); if (!trenManCai && !THE.dangChoi) return;
+  const rong = Math.min(v.videoWidth, +$("the-res").value), cao = Math.round(rong * v.videoHeight / v.videoWidth);
+  if (THE.kx.width !== rong) { THE.kx.width = rong; THE.kx.height = cao; }
+  if ($("the-guong").checked) { THE.cx.setTransform(-1, 0, 0, 1, rong, 0); THE.cx.drawImage(v, 0, 0, rong, cao); THE.cx.setTransform(1, 0, 0, 1, 0, 0); } else THE.cx.drawImage(v, 0, 0, rong, cao);
+  let kq = []; const so = soTheDung();
+  try { kq = DETECTOR.detect(THE.cx.getImageData(0, 0, rong, cao)).map((m) => ({ id: THE_CUA_MA[m.id], dapAn: huongThanhDapAn(m.corners), goc: m.corners })).filter((m) => m.id && m.id <= so); } catch (e) {}
+  if (trenManCai) {
+    veKhungCam($("the-cv-cai"), kq, rong, cao, false);
+    $("the-dang-thay").innerHTML = kq.length ? `✅ Đang thấy <b>${kq.length} thẻ</b>: ` + kq.sort((a, b) => a.id - b.id).map((m) => `${m.id}<b>${CHU[m.dapAn]}</b>`).join(" · ") : "Giơ thử vài thẻ trước máy quay để kiểm tra. Nếu máy thấy rõ thẻ mà không nhận ra, thử bật “Camera bị lật gương”.";
+    for (const m of kq) if (!THE.diemDanh[m.id]) { THE.diemDanh[m.id] = true; const o = $("the-o-" + m.id); if (o) o.classList.add("thay"); }
+    $("the-so-dd").textContent = Object.keys(THE.diemDanh).length;
+  } else { veKhungCam($("the-cv-nho"), kq, rong, cao, true); $("the-nho-chu").textContent = `📷 thấy ${kq.length} thẻ`; nhanTheTrongTran(kq); }
+}
+vongQuetThe();
+
+/* ---------- trong trận: nhận đáp án ---------- */
+function nhanTheTrongTran(kq) {
+  const p = PHONG; if (!p || p.kieu !== "lop") return;
+  const upd = {};
+  for (const m of kq) { const id = "t" + m.id; if ((!p.nguoi || !p.nguoi[id]) && !upd["nguoi/" + id]) upd["nguoi/" + id] = { ten: tenThe(m.id), online: true, vao: m.id }; }   // bạn chưa điểm danh: giơ thẻ là vào lớp
+  if (Object.keys(upd).length) KENH.capNhat(goc(), upd);
+  if (p.trangThai !== "choi" || !p.cau) return;
+  const i = p.cau.i; if (THE.cauI !== i) { THE.cauI = i; THE.cho = {}; THE.nhan = {}; THE.docXong = false; }
+  const troi = gioChung() - p.cau.bd;
+  // 3 giây đầu để cả lớp đọc câu hỏi (thẻ còn giơ từ câu trước không bị tính nhầm)
+  if (troi < DOC_THE) { THE.cho = {}; $("the-dem").textContent = `⏳ Đọc câu hỏi… ${Math.ceil((DOC_THE - troi) / 1000)} giây nữa mới giơ thẻ`; return; }
+  if (!THE.docXong) { THE.docXong = true; $("the-dem").textContent = "🙋 GIƠ THẺ LÊN!"; keu("len"); }
+  if (troi > p.cau.giay * 1000) return;
+  const daCo = (p.tl && p.tl[i]) || {};
+  for (const m of kq) {
+    const id = "t" + m.id; if (daCo[id] || THE.nhan[id]) continue;
+    const c = THE.cho[id];
+    // đọc được CÙNG một đáp án 2 lần liên tiếp mới chốt (tránh lúc đang xoay thẻ)
+    if (c && c.k === m.dapAn) { c.lan++; if (c.lan >= 2) { THE.nhan[id] = true; KENH.ghi(goc() + "/tl/" + i + "/" + id, { k: m.dapAn, luc: c.t0 - DOC_THE }); keu("chem"); } }
+    else THE.cho[id] = { k: m.dapAn, lan: 1, t0: gioChung() };
+  }
+}
+// lưới thẻ trên màn chung: ai đã giơ thẻ (không lộ đáp án), lúc công bố thì tô đúng/sai
+function veLuoiThe(p) {
+  if (!p.the) return;
+  const hs = dsHocSinh(p).sort((a, b) => a.vao - b.vao), c = p.cau, g = p.giai, tl = (c && p.tl && p.tl[c.i]) || {};
+  $("the-dem").textContent = `${hs.length} bạn đã điểm danh`;
+  $("the-luoi").innerHTML = hs.map((h) => {
+    let lop = ""; const d = p.diem && p.diem[h.id];
+    if (g && p.trangThai !== "choi" && d && d.i === g.i) lop = d.them > 0 ? "dung" : d.k >= 0 ? "sai" : "";
+    else if (p.trangThai === "choi" && tl[h.id]) lop = "da";
+    return `<span class="${lop}"><b>${h.vao}</b> ${esc(h.ten)}</span>`;
+  }).join("");
+}
+
+/* ---------- vào chế độ & bắt đầu ---------- */
+$("nut-the").onclick = () => {
+  if (!DETECTOR) { $("loi-dau").textContent = "Không nạp được bộ nhận diện thẻ."; return; }
+  hien("man-the"); napLop();
+  if (!$("the-bo").options.length) $("the-bo").innerHTML = [...$("bo-cau").options].filter((o) => o.value !== "tu").map((o) => `<option value="${o.value}">${o.textContent}</option>`).join("");
+  if (!THE.luong) batCamThe();
+};
+$("the-bat-dau").onclick = async () => {
+  if (!THE.luong) { $("the-loi").textContent = "Hãy bật máy quay trước."; return; }
+  luuLop();
+  KENH = new KenhNoiBo(); LECH_GIO = 0; MA = "the"; VAI = "chu-lop"; LOP.laChu = true; SO_NGUOI = 99; THE.dangChoi = true; THE.cauI = -1;
+  LOP.seed = null; LOP.sims.clear(); LOP.ketChieu = false; LOP.cauChieu = -1; LOP.giaiChieu = -1; $("lop-ten").innerHTML = ""; $("lop-bxh").innerHTML = "";
+  const nguoi = {}; Object.keys(THE.diemDanh).forEach((n) => (nguoi["t" + n] = { ten: tenThe(+n), online: true, vao: +n }));
+  await KENH.ghi(goc(), { taoLuc: Date.now(), kieu: "lop", the: true, trangThai: "cho", nguoi });
+  moManLop(); $("nut-chieu").classList.add("an"); $("the-tran").classList.remove("an"); $("the-cam-hop").classList.remove("an");
+  $("lop-bo").value = $("the-bo").value; $("lop-so").value = $("the-so-cau").value; $("lop-giay").value = $("the-giay").value;
+  KENH.nghe(goc(), (p) => { PHONG = p; LOP.p = p; if (!p) return; veManLop(p); veLuoiThe(p); if (LP && !LP.daKetThuc) lpKiemTra(p); });
+  $("lop-bat-dau").disabled = false; $("lop-bat-dau").click();
+};
+function veManThe() {   // chơi ván mới: quay lại màn thiết lập (giữ máy quay, danh sách lớp, điểm danh)
+  LP = null; THE.dangChoi = false; $("the-cam-hop").classList.add("an"); $("the-tran").classList.add("an"); $("lop-ket").classList.add("an");
+  hien("man-the"); veBangTen();
+}
+
+/* ================== BỘ ĐỀ ONLINE (Firebase) ==================
+   Bộ đề lưu ở bode/{khoá} = { ten, cau: { mãCâu: [câu, đúng, sai1, sai2, sai3, nguồn] }, soCau, capNhat }.
+   Tải lên trùng tên bộ cũ → cập nhật (câu trùng nội dung thì sửa, câu mới thì thêm). Tên mới → tạo bộ mới.
+   Mật khẩu KHÔNG nằm trong trang này: Firebase tự kiểm tra bằng Rules (xem hướng dẫn trong màn Quản lý bộ đề). */
+const BO_GOC = {}; Object.keys(BO_CAU).forEach((k) => (BO_GOC[k] = BO_CAU[k]));      // 5 bộ có sẵn trong trang
+const TEN_BO_GOC = { toan: "Toán 6 – Kết nối tri thức", van: "Ngữ văn 6 – Kết nối tri thức", su: "Lịch sử 6 – Kết nối tri thức", dia: "Địa lí 6 – Kết nối tri thức", ai: "AI và Tin học – CLB" };
+const BO_ONLINE = {};   // khoá → { ten, cau: {...}, soCau, capNhat }
+const chuanHoa = (t) => String(t || "").normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+const maCau = (de) => { let h = 5381; for (const ch of chuanHoa(de)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return "c" + h.toString(36); };
+const khoaTuTen = (ten) => { const goc = Object.keys(TEN_BO_GOC).find((k) => chuanHoa(TEN_BO_GOC[k]) === chuanHoa(ten)); if (goc) return goc;
+  return "b-" + chuanHoa(ten).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "b-" + maCau(ten); };
+const tenBo = (k) => (BO_ONLINE[k] && BO_ONLINE[k].ten) || TEN_BO_GOC[k] || k;
+// gộp bộ có sẵn + phần làm giàu online → BO_CAU, rồi cập nhật các ô chọn bộ câu hỏi
+function gopBoDe() {
+  const tat = new Set([...Object.keys(BO_GOC), ...Object.keys(BO_ONLINE)]);
+  for (const k of tat) {
+    const m = new Map(); (BO_GOC[k] || []).forEach((q, i) => { const ma = maCau(q[0]); m.set(m.has(ma) ? ma + "_" + i : ma, q); });   // giữ nguyên mọi câu có sẵn
+    Object.entries((BO_ONLINE[k] && BO_ONLINE[k].cau) || {}).forEach(([ma, q]) => { if (Array.isArray(q) && q.length >= 5) m.set(ma, q); });
+    BO_CAU[k] = [...m.values()];
+  }
+  const tuyChon = [...tat].map((k) => `<option value="${esc(k)}">${esc(tenBo(k))} (${BO_CAU[k].length} câu)</option>`).join("") + `<option value="tron">Trộn tất cả (${Object.values(BO_CAU).flat().length} câu)</option>`;
+  for (const id of ["bo-cau", "lop-bo", "the-bo"]) { const s = $(id); if (!s) continue; const cu = s.value; s.innerHTML = tuyChon + (id === "bo-cau" ? `<option value="tu">Tự nhập câu hỏi</option>` : ""); if ([...s.options].some((o) => o.value === cu)) s.value = cu; }
+  veDsBoDe();
+}
+async function napBoDeOnline() {
+  if (!CO_MANG || !KENH || !KENH.doc) return;
+  try { const d = (await KENH.doc("bode")) || {}; Object.keys(BO_ONLINE).forEach((k) => delete BO_ONLINE[k]); Object.assign(BO_ONLINE, d); $("bd-loi-doc").textContent = ""; gopBoDe(); }
+  catch (e) { $("bd-loi-doc").textContent = "⚠️ Chưa đọc được bộ đề online (" + (e.code || e.message || e) + "). Kiểm tra Rules của Firebase theo hướng dẫn bên dưới."; }
+}
+
+/* ---------- đọc file Excel / CSV / dán ---------- */
+let XLSX_LIB = null;
+function napXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (XLSX_LIB) return XLSX_LIB;
+  XLSX_LIB = new Promise((ok, loi) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = () => ok(window.XLSX); s.onerror = () => { XLSX_LIB = null; loi(new Error("Không tải được thư viện đọc Excel – kiểm tra Internet.")); }; document.head.appendChild(s); });
+  return XLSX_LIB;
+}
+function tachCSV(t) {   // CSV có dấu ngoặc kép
+  const dong = []; let o = "", d = [], ngoac = false;
+  const sep = (t.split(/\r?\n/)[0].match(/;/g) || []).length > (t.split(/\r?\n/)[0].match(/,/g) || []).length ? ";" : ",";
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (ngoac) { if (c === '"' && t[i + 1] === '"') { o += '"'; i++; } else if (c === '"') ngoac = false; else o += c; }
+    else if (c === '"') ngoac = true; else if (c === sep) { d.push(o); o = ""; } else if (c === "\n") { d.push(o); dong.push(d); d = []; o = ""; } else if (c !== "\r") o += c; }
+  if (o || d.length) { d.push(o); dong.push(d); }
+  return dong;
+}
+function hangThanhCau(hang) {
+  const ok = [], loi = [];
+  hang.forEach((h, k) => {
+    const o = (h || []).map((x) => String(x == null ? "" : x).trim());
+    if (!o.some(Boolean)) return;
+    if (k === 0 && /câu hỏi|cau hoi/i.test(o[0])) return;      // bỏ dòng tiêu đề
+    const [de, d, s1, s2, s3, nguon] = o;
+    if (!de || !d || !s1 || !s2 || !s3) { loi.push(`Dòng ${k + 1}: thiếu câu hỏi hoặc đủ 4 đáp án`); return; }
+    if (new Set([d, s1, s2, s3].map(chuanHoa)).size < 4) { loi.push(`Dòng ${k + 1}: có 2 đáp án giống nhau`); return; }
+    ok.push([de.slice(0, 300), d.slice(0, 120), s1.slice(0, 120), s2.slice(0, 120), s3.slice(0, 120), (nguon || "").slice(0, 160)]);
+  });
+  return { ok, loi };
+}
+const BD = { cau: [], loi: [] };
+async function docNguon() {
+  const f = $("bd-file").files[0], dan = $("bd-dan").value.trim();
+  let hang = [];
+  if (f) {
+    if (/\.(xlsx|xls|ods)$/i.test(f.name)) { const X = await napXlsx(); const wb = X.read(await f.arrayBuffer()); hang = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false }); }
+    else hang = tachCSV((await f.text()).replace(/^﻿/, ""));
+  } else if (dan) hang = dan.split(/\r?\n/).map((d) => (d.includes("\t") ? d.split("\t") : d.split("|")));
+  const { ok, loi } = hangThanhCau(hang);
+  const ngMacDinh = $("bd-nguon").value.trim(); if (ngMacDinh) ok.forEach((q) => { if (!q[5]) q[5] = ngMacDinh; });
+  BD.cau = ok; BD.loi = loi; veXemTruoc();
+}
+function veXemTruoc() {
+  const ten = $("bd-ten").value.trim(), k = ten ? khoaTuTen(ten) : null, cu = k ? BO_CAU[k] || [] : [];
+  const coSan = new Set(cu.map((q) => maCau(q[0]))), moi = BD.cau.filter((q) => !coSan.has(maCau(q[0]))).length, sua = BD.cau.length - moi;
+  $("bd-che-do").innerHTML = !ten ? "Nhập tên bộ đề (chọn tên có sẵn để <b>làm giàu</b> bộ đó, hoặc gõ tên mới để <b>tạo bộ mới</b>)."
+    : cu.length ? `🔁 <b>Cập nhật</b> bộ “${esc(tenBo(k))}” (đang có ${cu.length} câu)` : `🆕 <b>Tạo bộ mới</b> “${esc(ten)}”`;
+  $("bd-tom-tat").innerHTML = BD.cau.length || BD.loi.length ? `Đọc được <b>${BD.cau.length}</b> câu hợp lệ${ten ? ` → thêm mới <b>${moi}</b>, sửa <b>${sua}</b> câu trùng` : ""}.${BD.loi.length ? ` <span class="loi">${BD.loi.length} dòng lỗi:</span> ${BD.loi.slice(0, 5).map(esc).join("; ")}${BD.loi.length > 5 ? "…" : ""}` : ""}` : "";
+  $("bd-bang").innerHTML = BD.cau.length ? `<table class="bd-bang"><tr><th>#</th><th>Câu hỏi</th><th>Đúng</th><th>Sai 1</th><th>Sai 2</th><th>Sai 3</th><th>Nguồn</th></tr>${BD.cau.slice(0, 8).map((q, i) => `<tr><td>${i + 1}</td>${q.map((x, j) => `<td class="${j === 1 ? "dung" : ""}">${esc(x)}</td>`).join("")}</tr>`).join("")}${BD.cau.length > 8 ? `<tr><td colspan="7">… và ${BD.cau.length - 8} câu nữa</td></tr>` : ""}</table>` : "";
+  $("bd-luu").disabled = !(ten && BD.cau.length);
+}
+$("bd-file").onchange = () => { $("bd-dan").value = ""; docNguon().catch((e) => ($("bd-tom-tat").innerHTML = `<span class="loi">${esc(e.message)}</span>`)); };
+$("bd-dan").oninput = () => { $("bd-file").value = ""; docNguon(); };
+$("bd-ten").oninput = veXemTruoc; $("bd-nguon").oninput = () => docNguon();
+
+/* ---------- lưu lên Firebase ---------- */
+$("bd-luu").onclick = async () => {
+  const ten = $("bd-ten").value.trim(), mk = $("bd-mk").value, k = khoaTuTen(ten);
+  if (!mk) { $("bd-kq").innerHTML = `<span class="loi">Nhập mật khẩu để tải bộ đề lên.</span>`; $("bd-mk").focus(); return; }
+  if (!CO_MANG) { $("bd-kq").innerHTML = `<span class="loi">Chưa kết nối Firebase nên chưa lưu online được.</span>`; return; }
+  $("bd-luu").disabled = true; $("bd-kq").textContent = "⏳ Đang lưu…";
+  try {
+    const cu = (await KENH.doc("bode/" + k)) || {}, cau = { ...(cu.cau || {}) };
+    let moi = 0, sua = 0; for (const q of BD.cau) { const ma = maCau(q[0]); if (cau[ma] || (BO_GOC[k] || []).some((x) => maCau(x[0]) === ma)) sua++; else moi++; cau[ma] = q; }
+    // Firebase chỉ cho ghi khi khoaGhi.mk đúng mật khẩu VÀ được gửi cùng lúc (cùng dấu thời gian máy chủ)
+    const T = typeof KenhFirebase !== "undefined" && KENH instanceof KenhFirebase ? firebase.database.ServerValue.TIMESTAMP : Date.now();
+    const ban = { ten: cu.ten || TEN_BO_GOC[k] || ten, cau, soCau: Object.keys(cau).length, capNhat: T };
+    await KENH.capNhatGoc({ ["bode/" + k]: ban, khoaGhi: { mk, t: T } });
+    BD.cau = []; $("bd-file").value = ""; $("bd-dan").value = ""; await napBoDeOnline(); veXemTruoc();
+    $("bd-kq").innerHTML = `✅ Đã lưu bộ “${esc(ban.ten)}”: thêm <b>${moi}</b> câu mới, sửa <b>${sua}</b> câu. Bộ này giờ có <b>${(BO_CAU[k] || []).length}</b> câu – đã có ngay trong mục chọn bộ câu hỏi.`;
+  } catch (e) {
+    const tuChoi = /permission|denied|PERMISSION/i.test(String(e.code || e.message || e));
+    $("bd-kq").innerHTML = `<span class="loi">${tuChoi ? "❌ Sai mật khẩu (hoặc Rules của Firebase chưa được cập nhật theo hướng dẫn)." : "❌ Không lưu được: " + esc(e.message || e)}</span>`;
+    $("bd-luu").disabled = false;
+  }
+};
+
+/* ---------- danh sách bộ đề, tải về, file mẫu ---------- */
+function veDsBoDe() {
+  const el = $("bd-ds"); if (!el) return;
+  const ks = Object.keys(BO_CAU);
+  el.innerHTML = ks.map((k) => { const o = BO_ONLINE[k], them = o ? Object.keys(o.cau || {}).length : 0;
+    return `<div class="bd-the"><b>${esc(tenBo(k))}</b><span>${BO_CAU[k].length} câu${BO_GOC[k] ? (them ? ` · có sẵn ${BO_GOC[k].length} + online ${them}` : " · có sẵn") : " · online"}${o && o.capNhat ? ` · cập nhật ${new Date(o.capNhat).toLocaleDateString("vi-VN")}` : ""}</span><button class="nut nho lam" data-k="${esc(k)}">⬇️ Tải về Excel</button></div>`; }).join("");
+  el.querySelectorAll("button").forEach((b) => (b.onclick = () => taiExcel(tenBo(b.dataset.k), BO_CAU[b.dataset.k])));
+  $("bd-goi-y").innerHTML = ks.map((k) => `<option value="${esc(tenBo(k))}">`).join("");
+}
+async function taiExcel(ten, ds) {
+  const tieuDe = ["Câu hỏi", "Đáp án ĐÚNG", "Đáp án sai 1", "Đáp án sai 2", "Đáp án sai 3", "Nguồn (không bắt buộc)"];
+  const tenTep = ("Bo_de_" + ten).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^A-Za-z0-9]+/g, "_").slice(0, 60);
+  try {
+    const X = await napXlsx(), wb = X.utils.book_new();
+    const ws = X.utils.aoa_to_sheet([tieuDe, ...ds.map((q) => [q[0], q[1], q[2], q[3], q[4], q[5] || ""])]); ws["!cols"] = [{ wch: 60 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 40 }];
+    X.utils.book_append_sheet(wb, ws, "Cau hoi");
+    const hd = X.utils.aoa_to_sheet([["HƯỚNG DẪN NHẬP BỘ ĐỀ – Cuộc đua vũ trụ"], [""], ["1. Mỗi dòng ở trang “Cau hoi” là một câu hỏi. Giữ nguyên dòng tiêu đề."], ["2. Cột B luôn là đáp án ĐÚNG; cột C, D, E là 3 đáp án sai. Trò chơi tự trộn thứ tự khi chơi."], ["3. 4 đáp án phải khác nhau. Cột Nguồn (bài/chương SGK) có thể để trống."], ["4. Vào trò chơi → 📚 Quản lý bộ đề → chọn tệp này → nhập tên bộ đề → nhập mật khẩu → Lưu lên mạng."], ["5. Trùng tên bộ cũ: câu trùng nội dung được sửa, câu mới được thêm. Tên mới: tạo bộ mới."]]);
+    hd["!cols"] = [{ wch: 100 }]; X.utils.book_append_sheet(wb, hd, "Huong dan");
+    X.writeFile(wb, tenTep + ".xlsx");
+  } catch (e) {   // không có Internet để tải thư viện Excel → tải CSV
+    const q = (x) => `"${String(x).replace(/"/g, '""')}"`, a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + [tieuDe, ...ds].map((r) => r.slice(0, 6).map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = tenTep + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+const MAU_CAU = [["Thủ đô của Việt Nam là thành phố nào?", "Hà Nội", "Đà Nẵng", "Huế", "Thành phố Hồ Chí Minh", "Địa lí"], ["7 × 8 = ?", "56", "54", "64", "48", "Toán 6 (KNTT) – Chương I"], ["Ai là tác giả của “Dế Mèn phiêu lưu kí”?", "Tô Hoài", "Nguyễn Tuân", "Thạch Lam", "Tạ Duy Anh", "Ngữ văn 6 (KNTT) – Bài 1"]];
+$("bd-mau").onclick = () => taiExcel("Mau_nhap_cau_hoi", MAU_CAU);
+$("nut-bode").onclick = () => { hien("man-bode"); gopBoDe(); napBoDeOnline(); $("bd-ket-noi").innerHTML = CO_MANG ? "🟢 Đã kết nối Firebase – bộ đề online sẽ được tải vào trò chơi." : "🔴 Chưa kết nối Firebase: vẫn xem/tải về được bộ có sẵn, nhưng chưa lưu online được."; };
+
 /* ================== KHỞI ĐỘNG ================== */
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
 if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
-else { CO_MANG = khoiTaoKenh(); hien("man-dau"); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-lop", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
+else { CO_MANG = khoiTaoKenh(); hien("man-dau"); gopBoDe(); napBoDeOnline(); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-lop", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
 </script>
 </body>
 </html>
