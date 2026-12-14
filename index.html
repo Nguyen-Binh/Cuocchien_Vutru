@@ -2298,57 +2298,84 @@ function veDuaChung(S, c, W, H, FONT) {
 const QV = [
   { than: "#ff7a9c", dam: "#d6336c", bung: "#ffe0e8", phu: "#ffd43b", kieu: 0 },
   { than: "#5cc8ff", dam: "#1c7ed6", bung: "#dbf1ff", phu: "#b197fc", kieu: 1 },
-  { than: "#7bd88f", dam: "#2f9e44", bung: "#ebfbee", phu: "#ffa94d", kieu: 1 },
-  { than: "#ffd43b", dam: "#e67700", bung: "#fff9db", phu: "#ff6b6b", kieu: 0 },
+  { than: "#7bd88f", dam: "#2f9e44", bung: "#ebfbee", phu: "#ffa94d", kieu: 2 },
+  { than: "#ffd43b", dam: "#e67700", bung: "#fff9db", phu: "#ff6b6b", kieu: 3 },
 ];
 const nayLen = (u, a, b) => (u <= a ? u / a : u <= b ? 1 : Math.max(0, 1 - (u - b) / (1 - b)));   // lao tới – giữ – quay về
 // vẽ một quái vật dễ thương. tu: { tay, chan, mong, dau, choang, vui, xoay, hao }
 function veQuaiVat(c, x, y, r, p, huong, tu, tick) {
-  const M = QV[p], k = r;
+  const M = QV[p], k = r, kieu = M.kieu;
   c.save(); c.translate(x, y); if (tu.xoay) c.rotate(tu.xoay * huong); c.scale(huong, 1);
   // bóng
   c.save(); c.scale(1, .25); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.arc(0, 0, k * .9, 0, 6.283); c.fill(); c.restore();
-  const tho = tu.choang ? 0 : Math.sin(tick * .12 + p * 2) * k * .03, by = -k * .95 + tho;
+  const tho = tu.choang ? 0 : Math.sin(tick * .12 + p * 2) * k * .03, by = (kieu === 2 ? -k * 1.02 : -k * .95) + tho;
+  const rx = [.86, .86, .78, .92][kieu] * k, ry = [.8, .8, .92, .74][kieu] * k;
   if (tu.hao) { c.shadowColor = M.phu; c.shadowBlur = k * tu.hao; }
   // chân (chân trước có thể đá)
-  c.fillStyle = M.dam;
-  c.beginPath(); c.ellipse(-k * .38, -k * .14, k * .24, k * .16, 0, 0, 6.283); c.fill();
-  if (tu.chan) { c.save(); c.translate(k * .3, -k * .35); c.rotate(-1.2 * tu.chan); c.beginPath(); c.ellipse(k * .1 + k * .45 * tu.chan, 0, k * (.24 + .1 * tu.chan), k * .17, 0, 0, 6.283); c.fill(); c.restore(); }
-  else { c.beginPath(); c.ellipse(k * .38, -k * .14, k * .24, k * .16, 0, 0, 6.283); c.fill(); }
-  // đuôi / phụ kiện sau lưng
-  c.strokeStyle = M.dam; c.lineWidth = k * .14; c.lineCap = "round"; c.beginPath();
-  if (M.kieu === 0) { c.moveTo(-k * .75, by + k * .35); c.quadraticCurveTo(-k * 1.25, by + k * .2, -k * 1.1, by - k * .25); c.stroke(); c.fillStyle = M.phu; c.beginPath(); c.moveTo(-k * 1.1, by - k * .5); c.lineTo(-k * .98, by - k * .22); c.lineTo(-k * 1.24, by - k * .24); c.fill(); }
-  else { c.moveTo(-k * .7, by + k * .4); c.quadraticCurveTo(-k * 1.15, by + k * .55, -k * 1.05, by + k * .1); c.stroke(); c.fillStyle = "#fff"; c.beginPath(); c.arc(-k * 1.05, by + k * .08, k * .17, 0, 6.283); c.fill(); }
+  c.fillStyle = kieu === 3 ? "#3b2f1e" : M.dam;
+  const cr = kieu === 2 ? [.27, .18] : kieu === 3 ? [.17, .12] : [.24, .16];
+  c.beginPath(); c.ellipse(-k * .38, -k * .14, k * cr[0], k * cr[1], 0, 0, 6.283); c.fill();
+  if (tu.chan) { c.save(); c.translate(k * .3, -k * .35); c.rotate(-1.2 * tu.chan); c.beginPath(); c.ellipse(k * .1 + k * .45 * tu.chan, 0, k * (cr[0] + .1 * tu.chan), k * (cr[1] + .01), 0, 0, 6.283); c.fill(); c.restore(); }
+  else { c.beginPath(); c.ellipse(k * .38, -k * .14, k * cr[0], k * cr[1], 0, 0, 6.283); c.fill(); }
+  // phụ kiện sau lưng
+  c.strokeStyle = M.dam; c.lineWidth = k * .14; c.lineCap = "round"; c.lineJoin = "round";
+  if (kieu === 0) {   // rồng: đuôi mũi tên + đôi cánh dơi nhỏ
+    c.beginPath(); c.moveTo(-k * .75, by + k * .35); c.quadraticCurveTo(-k * 1.25, by + k * .2, -k * 1.1, by - k * .25); c.stroke();
+    c.fillStyle = M.phu; c.beginPath(); c.moveTo(-k * 1.1, by - k * .5); c.lineTo(-k * .98, by - k * .22); c.lineTo(-k * 1.24, by - k * .24); c.fill();
+    const vo = Math.sin(tick * .25 + p) * .15; c.save(); c.translate(-k * .35, by - k * .45); c.rotate(-.5 + vo); c.fillStyle = "#9c36b5";
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-k * .35, -k * .55, -k * .75, -k * .45); c.quadraticCurveTo(-k * .6, -k * .25, -k * .62, -k * .1); c.quadraticCurveTo(-k * .45, -k * .12, -k * .38, k * .05); c.quadraticCurveTo(-k * .2, -k * .02, 0, k * .12); c.fill(); c.restore();
+  } else if (kieu === 1) {   // mèo: đuôi bông
+    c.beginPath(); c.moveTo(-k * .7, by + k * .4); c.quadraticCurveTo(-k * 1.15, by + k * .55, -k * 1.05, by + k * .1); c.stroke(); c.fillStyle = "#fff"; c.beginPath(); c.arc(-k * 1.05, by + k * .08, k * .17, 0, 6.283); c.fill();
+  } else if (kieu === 2) {   // khủng long: đuôi to thon + hàng vây gai sau lưng
+    c.fillStyle = M.dam; c.beginPath(); c.moveTo(-k * .55, by + k * .55); c.quadraticCurveTo(-k * 1.1, by + k * .75, -k * 1.45, by + k * .35); c.quadraticCurveTo(-k * 1.05, by + k * .42, -k * .62, by + k * .05); c.fill();
+    c.fillStyle = M.phu; for (let j = 0; j < 5; j++) { const a = -2.75 + j * .38, ox = Math.cos(a) * rx, oy = by + Math.sin(a) * ry, nx = Math.cos(a), ny = Math.sin(a), h = k * (.26 + .06 * Math.sin(j * 1.7));
+      c.beginPath(); c.moveTo(ox - ny * k * .12, oy + nx * k * .12); c.lineTo(ox + nx * h, oy + ny * h); c.lineTo(ox + ny * k * .12, oy - nx * k * .12); c.fill(); }
+  } else {   // ong: kim châm + đôi cánh trong suốt vỗ nhanh
+    c.fillStyle = "#3b2f1e"; c.beginPath(); c.moveTo(-k * .86, by + k * .02); c.lineTo(-k * 1.22, by + k * .14); c.lineTo(-k * .84, by + k * .26); c.fill();
+    const vo = Math.sin(tick * .9 + p) * .35; c.fillStyle = "rgba(220,240,255,.75)"; c.strokeStyle = "rgba(120,170,220,.9)"; c.lineWidth = k * .03;
+    for (const [ox, gl, s] of [[-k * .15, -1.9, 1], [k * .1, -1.35, .85]]) { c.save(); c.translate(ox, by - k * .55); c.rotate(gl + vo); c.beginPath(); c.ellipse(k * .38 * s, 0, k * .42 * s, k * .2 * s, 0, 0, 6.283); c.fill(); c.stroke(); c.restore(); }
+  }
   // tay sau
-  c.fillStyle = M.dam; c.beginPath(); c.ellipse(-k * .78, by + k * .15, k * .17, k * .24, .5, 0, 6.283); c.fill();
+  c.fillStyle = kieu === 3 ? "#3b2f1e" : M.dam; c.beginPath(); c.ellipse(-k * .78, by + k * .15, k * .17, k * .24, .5, 0, 6.283); c.fill();
   // thân
   const g = c.createRadialGradient(-k * .3, by - k * .35, k * .1, 0, by, k * 1.05); g.addColorStop(0, "#fff"); g.addColorStop(.18, M.than); g.addColorStop(1, M.dam);
-  c.fillStyle = g; c.beginPath(); c.ellipse(0, by, k * .86, k * .8, 0, 0, 6.283); c.fill(); c.shadowBlur = 0;
-  c.fillStyle = M.bung; c.beginPath(); c.ellipse(k * .1, by + k * .28, k * .48, k * .38, 0, 0, 6.283); c.fill();
+  c.fillStyle = g; c.beginPath(); c.ellipse(0, by, rx, ry, 0, 0, 6.283); c.fill(); c.shadowBlur = 0;
+  if (kieu === 3) {   // sọc ong
+    c.save(); c.beginPath(); c.ellipse(0, by, rx, ry, 0, 0, 6.283); c.clip(); c.fillStyle = "#3b2f1e";
+    for (const ox of [-.62, -.3]) { c.beginPath(); c.ellipse(k * ox, by, k * .09, ry * 1.1, .12, 0, 6.283); c.fill(); } c.restore();
+  }
+  if (kieu === 2) { c.fillStyle = M.bung; c.beginPath(); c.ellipse(k * .12, by + k * .3, k * .42, k * .5, 0, 0, 6.283); c.fill();
+    c.strokeStyle = "rgba(47,158,68,.35)"; c.lineWidth = k * .03; for (let j = 0; j < 3; j++) { c.beginPath(); c.moveTo(-k * .18, by + k * (.12 + j * .17)); c.quadraticCurveTo(k * .12, by + k * (.2 + j * .17), k * .42, by + k * (.12 + j * .17)); c.stroke(); } }
+  else if (kieu !== 3) { c.fillStyle = M.bung; c.beginPath(); c.ellipse(k * .1, by + k * .28, k * .48, k * .38, 0, 0, 6.283); c.fill(); }
   // trang trí đầu
-  if (M.kieu === 0) { c.fillStyle = M.phu; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .32 + k * .05, by - k * .68); c.lineTo(b * k * .48 + k * .08, by - k * 1.12); c.lineTo(b * k * .14 + k * .05, by - k * .76); c.fill(); } }
-  else { c.fillStyle = M.dam; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .55, by - k * .45); c.lineTo(b * k * .62, by - k * 1.0); c.lineTo(b * k * .18, by - k * .7); c.fill(); }
+  if (kieu === 0) { c.fillStyle = M.phu; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .32 + k * .05, by - k * .68); c.lineTo(b * k * .48 + k * .08, by - k * 1.12); c.lineTo(b * k * .14 + k * .05, by - k * .76); c.fill(); } }
+  else if (kieu === 1) { c.fillStyle = M.dam; for (const b of [-1, 1]) { c.beginPath(); c.moveTo(b * k * .55, by - k * .45); c.lineTo(b * k * .62, by - k * 1.0); c.lineTo(b * k * .18, by - k * .7); c.fill(); }
     c.strokeStyle = M.dam; c.lineWidth = k * .05; c.beginPath(); c.moveTo(k * .05, by - k * .8); c.quadraticCurveTo(k * .2, by - k * 1.2, k * .35, by - k * 1.2); c.stroke(); c.fillStyle = M.phu; c.beginPath(); c.arc(k * .38, by - k * 1.2, k * .1, 0, 6.283); c.fill(); }
-  // mắt
-  const ex = k * .12, ey = by - k * .2;
-  if (tu.choang) { c.strokeStyle = "#222"; c.lineWidth = k * .045; for (const b of [-1, 1]) { c.beginPath(); for (let a = 0; a < 12; a += .4) { const rr = a * k * .012; c.lineTo(ex + b * k * .28 + Math.cos(a + tick * .3) * rr, ey + Math.sin(a + tick * .3) * rr); } c.stroke(); } }
-  else if (tu.dau) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const b of [-1, 1]) { const cx = ex + b * k * .28; c.beginPath(); c.moveTo(cx - k * .1 * b, ey - k * .1); c.lineTo(cx + k * .08 * b, ey); c.lineTo(cx - k * .1 * b, ey + k * .1); c.stroke(); } }
-  else if (tu.vui) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const b of [-1, 1]) { c.beginPath(); c.arc(ex + b * k * .28, ey + k * .04, k * .11, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
-  else for (const b of [-1, 1]) {
-    const cx = ex + b * k * .28; c.fillStyle = "#fff"; c.beginPath(); c.ellipse(cx, ey, k * .17, k * .2, 0, 0, 6.283); c.fill();
-    c.fillStyle = "#1b1b2f"; c.beginPath(); c.arc(cx + k * .05, ey + k * .02, k * .11, 0, 6.283); c.fill();
-    c.fillStyle = "#fff"; c.beginPath(); c.arc(cx + k * .01, ey - k * .05, k * .045, 0, 6.283); c.fill();
+  else if (kieu === 2) { c.fillStyle = M.phu; c.beginPath(); c.moveTo(k * .02, by - ry * .96); c.lineTo(k * .12, by - ry * 1.32); c.lineTo(k * .26, by - ry * .9); c.fill(); }
+  else { c.strokeStyle = "#3b2f1e"; c.lineWidth = k * .045; for (const b of [-1, 1]) { const ax = k * (.12 + b * .2); c.beginPath(); c.moveTo(ax, by - ry * .9); c.quadraticCurveTo(ax + b * k * .12, by - k * 1.15, ax + b * k * .25, by - k * 1.2); c.stroke(); c.fillStyle = M.phu; c.beginPath(); c.arc(ax + b * k * .25, by - k * 1.2, k * .08, 0, 6.283); c.fill(); } }
+  // mắt (khủng long chỉ có một mắt to)
+  const ex = k * .12, ey = by - k * (kieu === 2 ? .3 : .2), MAT = kieu === 2 ? [[0, 1.5]] : [[-1, 1], [1, 1]];
+  if (tu.choang) { c.strokeStyle = "#222"; c.lineWidth = k * .045; for (const [b, s] of MAT) { c.beginPath(); for (let a = 0; a < 12; a += .4) { const rr = a * k * .012 * s; c.lineTo(ex + b * k * .28 + Math.cos(a + tick * .3) * rr, ey + Math.sin(a + tick * .3) * rr); } c.stroke(); } }
+  else if (tu.dau) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const [b, s] of MAT) { const cx = ex + b * k * .28, d = b || 1; c.beginPath(); c.moveTo(cx - k * .1 * d * s, ey - k * .1 * s); c.lineTo(cx + k * .08 * d * s, ey); c.lineTo(cx - k * .1 * d * s, ey + k * .1 * s); c.stroke(); } }
+  else if (tu.vui) { c.strokeStyle = "#222"; c.lineWidth = k * .06; for (const [b, s] of MAT) { c.beginPath(); c.arc(ex + b * k * .28, ey + k * .04, k * .11 * s, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
+  else for (const [b, s] of MAT) {
+    const cx = ex + b * k * .28; c.fillStyle = "#fff"; c.beginPath(); c.ellipse(cx, ey, k * .17 * s, k * .2 * s, 0, 0, 6.283); c.fill();
+    if (kieu === 2) { c.strokeStyle = M.dam; c.lineWidth = k * .04; c.stroke(); }
+    c.fillStyle = "#1b1b2f"; c.beginPath(); c.arc(cx + k * .05 * s, ey + k * .02 * s, k * .11 * s, 0, 6.283); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(cx + k * .01 * s, ey - k * .05 * s, k * .045 * s, 0, 6.283); c.fill();
   }
   // má hồng + miệng
   c.fillStyle = "rgba(255,120,160,.55)"; for (const b of [-1, 1]) { c.beginPath(); c.ellipse(ex + b * k * .45, by + k * .05, k * .1, k * .06, 0, 0, 6.283); c.fill(); }
+  const my = kieu === 2 ? by + k * .06 : by;
   c.strokeStyle = "#3b1f2b"; c.lineWidth = k * .045; c.fillStyle = "#7a1f3d";
-  if (tu.dau || tu.choang) { c.beginPath(); c.ellipse(ex, by + k * .12, k * .08, k * .1, 0, 0, 6.283); c.fill(); }
-  else if (tu.mong) { c.beginPath(); c.arc(ex, by + k * .08, k * .13, 0, Math.PI); c.fill(); c.fillStyle = "#fff"; c.fillRect(ex - k * .09, by + k * .08, k * .05, k * .05); c.fillRect(ex + k * .04, by + k * .08, k * .05, k * .05); }
-  else { c.beginPath(); c.arc(ex, by + k * .06, k * .1, .2, Math.PI - .2); c.stroke(); }
+  if (tu.dau || tu.choang) { c.beginPath(); c.ellipse(ex, my + k * .12, k * .08, k * .1, 0, 0, 6.283); c.fill(); }
+  else if (tu.mong) { c.beginPath(); c.arc(ex, my + k * .08, k * .13, 0, Math.PI); c.fill(); c.fillStyle = "#fff"; c.fillRect(ex - k * .09, my + k * .08, k * .05, k * .05); c.fillRect(ex + k * .04, my + k * .08, k * .05, k * .05); }
+  else if (kieu === 2) { c.beginPath(); c.arc(ex, my + k * .04, k * .16, .25, Math.PI - .25); c.stroke(); c.fillStyle = "#fff"; c.beginPath(); c.moveTo(ex - k * .1, my + k * .13); c.lineTo(ex - k * .06, my + k * .2); c.lineTo(ex - k * .02, my + k * .14); c.fill(); }
+  else { c.beginPath(); c.arc(ex, my + k * .06, k * .1, .2, Math.PI - .2); c.stroke(); }
   // tay trước (đấm / chém)
-  const tay = tu.tay || 0, tx = k * .72 + tay * k * .7, ty = by + k * .12 - tay * k * .1;
-  if (tay > .05) { c.strokeStyle = M.dam; c.lineWidth = k * .2; c.lineCap = "round"; c.beginPath(); c.moveTo(k * .6, by + k * .12); c.lineTo(tx, ty); c.stroke(); }
-  c.fillStyle = M.dam; c.beginPath(); c.ellipse(tx, ty, k * (.18 + .08 * tay), k * (.22 + .02 * tay), -.4 * tay, 0, 6.283); c.fill();
+  const mauTay = kieu === 3 ? "#3b2f1e" : M.dam, tay = tu.tay || 0, tx = k * .72 + tay * k * .7, ty = by + k * .12 - tay * k * .1;
+  if (tay > .05) { c.strokeStyle = mauTay; c.lineWidth = k * .2; c.lineCap = "round"; c.beginPath(); c.moveTo(k * .6, by + k * .12); c.lineTo(tx, ty); c.stroke(); }
+  c.fillStyle = mauTay; c.beginPath(); c.ellipse(tx, ty, k * (.18 + .08 * tay), k * (.22 + .02 * tay), -.4 * tay, 0, 6.283); c.fill();
   if (tu.vuot) { c.strokeStyle = "#fff"; c.lineWidth = k * .05; for (let j = -1; j <= 1; j++) { c.beginPath(); c.moveTo(tx + k * .12, ty + j * k * .09); c.lineTo(tx + k * .34, ty + j * k * .12 - k * .05); c.stroke(); } }
   c.restore();
 }
