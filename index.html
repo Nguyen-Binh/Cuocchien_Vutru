@@ -102,7 +102,7 @@ const FIREBASE_CONFIG = {
     body.dang-choi #man-tran:not(.ngang) > .dau-truong { flex: none; }
     body.dang-choi #man-tran:not(.ngang) > #phan-choi:not(.an) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
     body.dang-choi #man-tran:not(.ngang) .cot-cau { flex: none; }
-    body.dang-choi #man-tran:not(.ngang) canvas.chem { flex: 1 1 0; min-height: 150px; height: auto; }   /* vùng chém kéo dài tới đáy, bằng chân cột menu */
+    body.dang-choi #man-tran:not(.ngang) canvas.chem { flex: 1 1 0; min-height: 110px; height: auto; }   /* vùng chém kéo dài tới đáy, bằng chân cột menu */
   }
   .the-dc { flex: none; margin-left: auto; display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); line-height: 1; }
   span:has(> .the-dc)::after { display: none !important; }
@@ -116,6 +116,25 @@ const FIREBASE_CONFIG = {
   .cq-ds button span { font-weight: 800; font-size: 15px; } .cq-ds button small { font-size: 12px; color: #a5d8ff; min-height: 1.3em; }
   @keyframes rungBom { 0%, 100% { transform: none; } 20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); } 60% { transform: translate(-5px, -3px); } 80% { transform: translate(4px, 3px); } }
   canvas.chem.rung-bom { animation: rungBom .45s; }
+  /* cả lớp – màn giáo viên & màn chiếu: vừa khít một màn hình, chữ co giãn theo chiều cao */
+  body.lop .khung:has(#lop-tran:not(.an)) { height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+  body.lop .khung:has(#lop-tran:not(.an)) > * { flex: none; }
+  body.lop .khung:has(#lop-tran:not(.an)) > #man-lop { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  body.lop .khung:has(#lop-tran:not(.an)) #lop-tran { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  body.lop .khung:has(#lop-tran:not(.an)) #lop-tran > .dau-truong { flex: none; margin: .6vh 0; }
+  body.lop .khung:has(#lop-tran:not(.an)) canvas.dua.lop { height: 24vh !important; aspect-ratio: auto; max-height: none; min-height: 0; }
+  body.lop .khung:has(#lop-tran:not(.an)) .lop-giua { flex: 1 1 0; min-height: 0; overflow: hidden; }
+  body.lop .khung:has(#lop-tran:not(.an)) .lop-giua > div:first-child { min-height: 0; overflow: auto; }
+  body.lop .khung:has(#lop-tran:not(.an)) #man-lop .xem-cau { font-size: clamp(18px, 4.4vh, 60px); padding: 1.1vh 1.6vw; }
+  body.lop .khung:has(#lop-tran:not(.an)) #man-lop .lop-lc div { font-size: clamp(16px, 4vh, 52px); min-height: 7vh; }
+  body.lop .khung:has(#lop-tran:not(.an)) .lop-bxh-hop { min-height: 0; overflow: hidden; }
+  .lop-vai { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 10px 0 2px; font-size: 17px; }
+  .lop-vai label { background: #fffdf6; border: 2px solid #e8d3a8; border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+  .lop-vai label:has(input:checked) { border-color: #2b8a3e; background: #ebfbee; }
+  .lop-vai input[type=text] { font: inherit; padding: 5px 10px; border-radius: 10px; border: 2px solid #b98a4a; width: 190px; }
+  #khung-hs { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; z-index: 60; background: #fff; }
+  #nut-dieu-khien { position: fixed; z-index: 61; left: 6px; bottom: 6px; width: 86px; box-sizing: border-box; padding: 7px 4px; font-size: 13px; line-height: 1.2; white-space: normal; text-align: center; border-radius: 12px; }
+  body.nhung #nut-nha { display: none !important; }
   .nguon { display: block; font-size: .62em; font-weight: 700; color: #1864ab; margin-top: 2px; }
   .nguon:empty { display: none; }
   .cau .gio { font-size: 30px; color: var(--son); min-width: 60px; text-align: right; }
@@ -466,6 +485,7 @@ const FIREBASE_CONFIG = {
     <video id="the-video" playsinline muted style="display:none"></video>
   </div>
 
+  <button class="nut nho lam an" id="nut-dieu-khien" title="Ẩn/hiện màn chơi của học sinh trên máy này">🎛️ Bảng điều khiển</button>
   <div id="man-lop" class="an">
     <div id="lop-cho" class="giay giua">
       <h1>🏫 Cả lớp cùng đua</h1>
@@ -480,6 +500,11 @@ const FIREBASE_CONFIG = {
           <label>Thời gian mỗi câu:<br><select id="lop-giay"><option value="20">20 giây</option><option value="15">15 giây</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label>
         </div>
         <p class="goi">Mỗi câu mỗi bạn chém <b>một lần</b>. Đúng: 500–1000 điểm tuỳ độ nhanh · đúng liên tiếp thưởng thêm +100 mỗi câu (tối đa +500). Màn chung hiện phi thuyền của 5 bạn dẫn đầu và bảng xếp hạng trực tiếp.</p>
+        <div class="lop-vai"><b>Máy này là:</b>
+          <label><input type="radio" name="lop-vai" value="gv" checked> 👩‍🏫 <b>Giáo viên</b> – điều khiển &amp; chiếu</label>
+          <label><input type="radio" name="lop-vai" value="hs"> 🧑‍🎓 <b>Học sinh</b> – vừa điều khiển vừa chơi</label>
+          <span id="lop-vai-hs" class="an"><input type="text" id="lop-ten-hs" maxlength="20" placeholder="Tên của bạn"> <button class="nut nho xanh" id="lop-vao-hs">✔ Vào chơi</button> <span id="lop-vai-tt"></span></span>
+        </div>
         <div class="hang-nut"><button class="nut xanh" id="lop-bat-dau" disabled>🚀 Bắt đầu</button></div>
       </div>
       <p id="lop-cho-xem" class="an" style="font-size:20px;font-weight:800">⏳ Chờ thầy cô bấm bắt đầu…</p>
@@ -3535,7 +3560,7 @@ async function taoPhongLop() {
   if (!MA) { $("loi-dau").textContent = "Không tạo được mã phòng, thử lại nhé."; document.querySelectorAll("#man-dau .nut").forEach((b) => (b.disabled = false)); return; }
   KENH.khiRoi(goc(), null);
   hienThanhDau(); moManLop(); $("nut-chieu").classList.remove("an");
-  KENH.nghe(goc(), (p) => { PHONG = p; LOP.p = p; if (!p) return; veManLop(p); if (LP && !LP.daKetThuc) lpKiemTra(p); });
+  KENH.nghe(goc(), (p) => { PHONG = p; LOP.p = p; if (!p) return; veManLop(p); capNhatKhungHs(p); if (LP && !LP.daKetThuc) lpKiemTra(p); });
 }
 $("nut-lop").onclick = taoPhongLop;
 $("lop-bat-dau").onclick = async () => {
@@ -3585,6 +3610,33 @@ async function lpKetThuc() {
 }
 $("lop-ket-som").onclick = () => hopThoai("Kết thúc trận và công bố kết quả ngay?", [["✔ Kết thúc", "xanh", () => { dongHop(); lpKetThuc(); }], ["Chơi tiếp", "lam", dongHop]]);
 
+
+/* ---------- MÁY CHỦ PHÒNG LÀ HỌC SINH: vừa điều khiển vừa chơi (khung chơi nhúng trên cùng máy) ---------- */
+const HSCHU = { khung: null, ten: "", anTay: false };
+document.querySelectorAll('input[name="lop-vai"]').forEach((r) => (r.onchange = () => {
+  const hs = document.querySelector('input[name="lop-vai"]:checked').value === "hs";
+  $("lop-vai-hs").classList.toggle("an", !hs);
+  if (hs && !$("lop-ten-hs").value) $("lop-ten-hs").value = $("o-ten").value || "";
+  if (!hs) boKhungHs();
+}));
+function boKhungHs() { if (HSCHU.khung) { HSCHU.khung.remove(); HSCHU.khung = null; } HSCHU.ten = ""; $("lop-vai-tt").textContent = ""; $("nut-dieu-khien").classList.add("an"); }
+$("lop-vao-hs").onclick = () => {
+  const ten = $("lop-ten-hs").value.trim().slice(0, 20); if (!ten) { $("lop-ten-hs").focus(); return; }
+  boKhungHs(); HSCHU.ten = ten;
+  const f = document.createElement("iframe"); f.id = "khung-hs"; f.title = "Màn chơi của " + ten; f.allow = "fullscreen; autoplay";
+  f.src = location.pathname + "?vao=" + MA + "&ten=" + encodeURIComponent(ten) + "&nhung=1" + (CHE_DO_THU ? "&thu=1" : "");
+  f.style.display = "none"; document.body.appendChild(f); HSCHU.khung = f;
+  $("lop-vai-tt").innerHTML = "✅ <b>" + esc(ten) + "</b> đã vào phòng – vào trận máy này sẽ hiện màn chơi";
+};
+$("nut-dieu-khien").onclick = () => { HSCHU.anTay = !HSCHU.anTay; capNhatKhungHs(PHONG); };
+function capNhatKhungHs(p) {   // đang thi: hiện màn chơi; chờ / kết thúc: hiện bảng điều khiển
+  if (!HSCHU.khung) return;
+  const thi = p && ["dem", "choi", "giai"].includes(p.trangThai);
+  if (!thi) HSCHU.anTay = false;
+  HSCHU.khung.style.display = thi && !HSCHU.anTay ? "block" : "none";
+  $("nut-dieu-khien").classList.toggle("an", !thi);
+  $("nut-dieu-khien").textContent = HSCHU.anTay ? "🎮 Về màn chơi" : "🎛️ Bảng điều khiển";
+}
 /* ---------- MÀN CHUNG (máy thầy cô và màn chiếu) ---------- */
 function moManLop() {
   hien("man-lop"); document.body.classList.add("lop");
@@ -4211,7 +4263,9 @@ document.querySelectorAll(".nh-mo").forEach((b) => (b.onclick = () => moNH(b.dat
 
 /* ================== KHỞI ĐỘNG ================== */
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
+if (thamSo.has("nhung")) document.body.classList.add("nhung");
 if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
+else if (thamSo.get("vao")) { CO_MANG = khoiTaoKenh(); hien("man-dau"); gopBoDe(); $("o-ten").value = thamSo.get("ten") || ""; $("o-ma").value = thamSo.get("vao"); setTimeout(() => $("nut-vao").click(), 150); }
 else { CO_MANG = khoiTaoKenh(); hien("man-dau"); gopBoDe(); napBoDeOnline(); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-lop", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
 </script>
 </body>
