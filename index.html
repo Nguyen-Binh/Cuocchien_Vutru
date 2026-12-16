@@ -17,14 +17,17 @@
 @media(prefers-reduced-motion:reduce){#cdtt-loading-screen .cdtt-loading-fill{animation:none}#cdtt-loading-screen{transition:none}}
 </style>
 <script>
-(function(){
+(function(){var isProjector=new URLSearchParams(location.search).has('xem');var loadingKey='cdtt:loaded:v1:'+location.pathname;try{if(!isProjector&&sessionStorage.getItem(loadingKey)==='1')return;}catch(e){}
   var screen=document.createElement('div');
   screen.id='cdtt-loading-screen';
   screen.setAttribute('role','status');
   screen.setAttribute('aria-live','polite');
   screen.innerHTML='<div class="cdtt-loading-card"><div class="cdtt-loading-title">Cuộc đua tri thức</div><div class="cdtt-loading-track" role="progressbar" aria-label="Đang tải trò chơi"><div class="cdtt-loading-fill"></div></div><p class="cdtt-loading-text">Đang tải dữ liệu trò chơi, vui lòng chờ…</p></div>';
+  if(isProjector)screen.querySelector('.cdtt-loading-text').textContent='Đang tải dữ liệu màn chiếu, vui lòng chờ…';
   document.documentElement.appendChild(screen);
-  window.addEventListener('load',function(){
+  window.addEventListener('load',async function(){
+    if(isProjector&&window.__cdttProjectorReady){try{await window.__cdttProjectorReady;}catch(e){}}
+    try{if(!isProjector)sessionStorage.setItem(loadingKey,'1');}catch(e){}
     screen.classList.add('cdtt-loading-done');
     screen.querySelector('.cdtt-loading-text').textContent='Đã tải xong!';
     screen.querySelector('.cdtt-loading-track').setAttribute('aria-valuenow','100');
@@ -5704,7 +5707,7 @@ document.querySelectorAll(".nh-mo").forEach((b) => (b.onclick = () => moNH(b.dat
 apDungChuDe(CHU_DE);
 try { $("o-ten").value = localStorage.getItem("dk-ten") || ""; } catch (e) {}
 if (thamSo.has("nhung")) document.body.classList.add("nhung");
-if (MA_XEM) { if (khoiTaoKenh()) moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
+if (MA_XEM) { if (khoiTaoKenh()) window.__cdttProjectorReady = moManXem(MA_XEM.replace(/\D/g, "").slice(0, 4)); else hien("man-cau-hinh"); }
 else if (thamSo.get("vao")) { CO_MANG = khoiTaoKenh(); hien("man-dau"); gopBoDe(); $("o-ten").value = thamSo.get("ten") || ""; $("o-ma").value = thamSo.get("vao"); setTimeout(() => $("nut-vao").click(), 150); }
 else { CO_MANG = khoiTaoKenh(); hien("man-dau"); gopBoDe(); napBoDeOnline(); if (!CO_MANG) ["nut-tao", "nut-tao4", "nut-lop", "nut-vao-hien"].forEach((id) => ($(id).title = "Cần cấu hình Firebase để chơi nhiều người")); }
 </script>
