@@ -4,6 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hà Nội – Điện Biên Phủ trên không | Cuộc đua tri thức</title>
+<!-- Màn hình chờ tải: độc lập với mã trò chơi -->
+<style>
+#cdtt-loading-screen{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#244f80,#081731 75%);color:#fff;font-family:system-ui,Segoe UI,Arial,sans-serif;padding:24px;box-sizing:border-box;transition:opacity .25s ease}
+#cdtt-loading-screen .cdtt-loading-card{width:min(440px,100%);text-align:center}
+#cdtt-loading-screen .cdtt-loading-title{font-size:clamp(25px,5vw,38px);font-weight:800;color:#ffe8a3;margin:0 0 22px;text-shadow:0 2px 8px #0008}
+#cdtt-loading-screen .cdtt-loading-track{height:14px;border:1px solid #86b9e5;border-radius:20px;background:#07142b;overflow:hidden;box-shadow:0 0 18px #74c0fc33}
+#cdtt-loading-screen .cdtt-loading-fill{height:100%;width:35%;border-radius:20px;background:linear-gradient(90deg,#ffb52e,#fff1a0,#ffb52e);animation:cdtt-loading-sweep 1.35s ease-in-out infinite alternate}
+#cdtt-loading-screen .cdtt-loading-text{font-size:15px;line-height:1.5;margin:16px 0 0;color:#e7f5ff}
+#cdtt-loading-screen.cdtt-loading-done .cdtt-loading-fill{width:100%;transform:none;animation:none}
+@keyframes cdtt-loading-sweep{from{transform:translateX(-35%)}to{transform:translateX(220%)}}
+@media(prefers-reduced-motion:reduce){#cdtt-loading-screen .cdtt-loading-fill{animation:none}#cdtt-loading-screen{transition:none}}
+</style>
+<script>
+(function(){
+  var screen=document.createElement('div');
+  screen.id='cdtt-loading-screen';
+  screen.setAttribute('role','status');
+  screen.setAttribute('aria-live','polite');
+  screen.innerHTML='<div class="cdtt-loading-card"><div class="cdtt-loading-title">Cuộc đua tri thức</div><div class="cdtt-loading-track" role="progressbar" aria-label="Đang tải trò chơi"><div class="cdtt-loading-fill"></div></div><p class="cdtt-loading-text">Đang tải dữ liệu trò chơi, vui lòng chờ…</p></div>';
+  document.documentElement.appendChild(screen);
+  window.addEventListener('load',function(){
+    screen.classList.add('cdtt-loading-done');
+    screen.querySelector('.cdtt-loading-text').textContent='Đã tải xong!';
+    screen.querySelector('.cdtt-loading-track').setAttribute('aria-valuenow','100');
+    setTimeout(function(){screen.style.opacity='0';screen.style.pointerEvents='none';setTimeout(function(){screen.remove();},250);},150);
+  },{once:true});
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Lobster&display=swap" rel="stylesheet">
